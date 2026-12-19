@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>词兽要塞 · 远征版（核心玩法原型 v2）</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0f1a;font-family:"PingFang SC",sans-serif;touch-action:manipulation;color:#e8eef7}
+  #app{max-width:820px;margin:0 auto;padding:12px}
+  .frame{border:3px solid #000;border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.5);background:#0e1622;position:relative}
+  canvas{display:block;width:100%;height:auto}
+  .hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:800;font-size:14px;pointer-events:none;text-shadow:0 2px 4px rgba(0,0,0,.8)}
+  .hearts span{color:#FF6B6B;font-size:16px}
+  .hud .right{display:flex;gap:10px;align-items:center;pointer-events:auto}
+  .mute{background:rgba(0,0,0,.4);color:#9fc;border:2px solid #345;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .mapbtn{background:rgba(0,0,0,.4);color:#cfe4ff;border:2px solid #345;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px;text-decoration:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .mute:active,.mapbtn:active{transform:scale(0.97)}
+  .qbox{background:rgba(255,255,255,.06);border-radius:12px;padding:14px;margin-top:12px}
+  .wavechip{display:inline-block;background:#1d2f45;border:2px solid #345;border-radius:8px;padding:3px 10px;font-size:12px;color:#8FD0EC;font-weight:700;margin-bottom:8px}
+  .meaning{font-size:22px;font-weight:800}
+  .phon{color:#8FD0EC;font-size:13px;margin-top:2px}
+  .blanks{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:5px;color:#FFD84D;margin-top:8px;min-height:24px}
+  input{width:100%;box-sizing:border-box;font-size:20px;padding:12px;border-radius:10px;border:3px solid #000;background:#F7EDD3;color:#222;margin-top:10px;spellcheck:false}
+  input:focus{outline:3px solid #FFD84D}
+  .fire{width:100%;margin-top:10px;font-size:17px;font-weight:800;padding:12px;background:#3E9B4F;color:#fff;border:3px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000;cursor:pointer}
+  .fire:active{transform:translate(2px,2px);box-shadow:none}
+  .fire:disabled{opacity:.55;transform:none}
+  .fire.charge{background:linear-gradient(180deg,#FFD84D,#E8A020);color:#222;text-shadow:none}
+  .skip{width:100%;margin-top:8px;font-size:14px;font-weight:700;padding:10px;background:#16233a;color:#B6E3A8;border:2px dashed #3E9B4F;border-radius:10px;cursor:pointer;display:none}
+  .feedback{min-height:46px;margin-top:8px;font-size:14px;font-weight:600;line-height:1.5}
+  .bad{color:#FF9B9B}.good{color:#B6E3A8}.hint{color:#FFD84D}.why{color:#c9d6e8;font-weight:400}
+  .end{position:absolute;inset:0;background:rgba(6,10,18,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:22px}
+  .end h2{font-size:28px;margin:0}
+  .wordlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}
+  .wordlist b{background:#1d2f45;border:2px solid #000;border-radius:6px;padding:4px 8px;font-size:13px}
+  .wordlist b.miss{border-color:#D64545;color:#FFB3B3}
+  .wordlist b.again{border-color:#D6A545;color:#FFE3B3}
+  .wordlist b.got{border-color:#3E9B4F;color:#B6E3A8}
+  button.ghost{background:#F7EDD3;color:#222;border:3px solid #000;border-radius:10px;padding:10px 20px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000}
+  .note{font-size:11.5px;color:#8fa3b8;margin-top:10px}
+  .story{position:absolute;inset:0;background:rgba(4,8,16,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:30;text-align:center;padding:24px}
+  .story .line{font-size:22px;font-weight:700;color:#e8eef7;text-shadow:0 2px 8px rgba(0,0,0,.9);max-width:34em;line-height:1.6}
+  .story .storyskip{position:absolute;right:14px;bottom:14px;min-width:92px;min-height:44px;padding:10px 18px;background:#22344a;color:#cfe4ff;border:2px solid #456;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+  .story .storyskip:hover{background:#2c4460}
+  .story .prog{display:flex;gap:8px}
+  .story .prog i{width:10px;height:10px;border-radius:50%;background:#345}
+  .story .prog i.on{background:#FFD84D}
+  .story .again{background:transparent;color:#8FD0EC;border:none;font-size:12.5px;cursor:pointer;text-decoration:underline;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="frame">
+    <canvas id="field"></canvas>
+    <div class="hud">
+      <div>🏰 词兽要塞</div>
+      <div class="hearts" id="hearts"></div>
+      <div id="wave">第 1 波</div>
+      <div class="right"><a class="mapbtn" href="../world/index.html#map">🗺 谷</a><button class="mute" id="mute">🔊 音效开</button></div>
+    </div>
+    <div class="story" id="story" style="display:none">
+      <div class="line" id="storyLine"></div>
+      <div class="prog" id="storyProg"></div>
+      <button class="again" id="storyAgain">↻ 重看这句</button>
+      <button class="storyskip" id="storySkip">跳过 ⏭</button>
+    </div>
+    <div class="end" id="end" style="display:none"></div>
+  </div>
+  <div class="qbox">
+    <div class="wavechip" id="beastname">侦查兽 · 距离 380m</div>
+    <div class="meaning" id="meaning"></div>
+    <div class="phon" id="phon"></div>
+    <div class="blanks" id="blanks"></div>
+    <input id="input" placeholder="拼出单词并回车——你在射箭" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button class="fire" id="fire">🏹 拉弓发射</button>
+    <button class="skip" id="skip">🪂 先跳过这个词（不扣心，结算页再练）</button>
+    <div class="feedback" id="fb"></div>
+  </div>
+  <div class="note">无金币、无抽卡、无签到。一局 3 波 8 词约 6 分钟，结束画面即自然终点。连中 3 箭会充能下一箭（这是你挣来的，不是抽到的）。错词存入错词本，下次优先出现。</div>
+</div>
+<script src="world/story-data.js"></script>
+<script>
+'use strict';
+/* ============================================================
+ * 词兽要塞 · 远征版（v2）
+ * 用户反馈(2026-12-15): rev2 原型"太简单、毫无吸引力"——红队趣味性 11-12/20 已量化同一问题。
+ * 本版只重做表现层与节奏,学习内核(经 rt-spell/rt-educverify 对抗验证)原样保留:
+ *   recall=攻击动作 / 首错零信息 / 渐进提示 / ≥4 错跳过阀 / 错词本持久化 / 三态退出 / 双击锁定。
+ * 炫酷的来源(对齐 E10 chill 探索偏好与 P4 红线):
+ *   - Canvas 全场景渲染:星空/远山视差/昼夜推移/程序化词兽/箭矢拖尾/粒子爆裂/屏幕震动/飘字
+ *   - WebAudio 程序合成音效(零素材,首次手势后启用,可一键静音)
+ *   - 3 波次节奏 + 精英兽/重甲兽/Boss(最长词),一局仍是 8 词、自然终局
+ *   - 充能箭 = 连中 3 词的确定性强化(技能挣来的,非随机掉落,守住 P4)
+ * 红线自查:无金币/抽卡/签到/连登/无限关卡;波次有上限;结束画面=自然终点。
+ * ============================================================ */
+var WORDS = [
+  { w:'letter',   m:'信,字母',  p:'/ˈletə/',      lv:1 },
+  { w:'winter',   m:'冬天',     p:'/ˈwɪntə/',     lv:1 },
+  { w:'number',   m:'数字',     p:'/ˈnʌmbə/',     lv:1 },
+  { w:'monster',  m:'怪物',     p:'/ˈmɒnstə/',    lv:1 },
+  { w:'danger',   m:'危险',     p:'/ˈdeɪndʒə/',   lv:2 },
+  { w:'corner',   m:'角落',     p:'/ˈkɔːnə/',     lv:2 },
+  { w:'market',   m:'市场',     p:'/ˈmɑːkɪt/',    lv:2 },
+  { w:'wonder',   m:'好奇,奇迹', p:'/ˈwʌndə/',     lv:2 },
+  { w:'journey',  m:'旅程',     p:'/ˈdʒɜːni/',    lv:2 },
+  { w:'weather',  m:'天气',     p:'/ˈweðə/',      lv:2 },
+  { w:'village',  m:'村庄',     p:'/ˈvɪlɪdʒ/',    lv:2 },
+  { w:'surprise', m:'惊喜',     p:'/səˈpraɪz/',   lv:2 },
+  { w:'umbrella', m:'雨伞',     p:'/ʌmˈbrelə/',   lv:2 },
+  { w:'decide',   m:'决定',     p:'/dɪˈsaɪd/',    lv:2 },
+  { w:'describe', m:'描述',     p:'/dɪˈskraɪb/',  lv:3 },
+  { w:'prefer',   m:'更喜欢',   p:'/prɪˈfɜː/',    lv:3 },
+  { w:'suggest',  m:'建议',     p:'/səˈdʒest/',   lv:3 },
+  { w:'rescue',   m:'营救',     p:'/ˈreskjuː/',   lv:3 },
+  { w:'measure',  m:'测量',     p:'/ˈmeʒə/',      lv:3 },
+  { w:'creature', m:'生物',     p:'/ˈkriːtʃə/',   lv:3 },
+  { w:'language', m:'语言',     p:'/ˈlæŋɡwɪdʒ/',  lv:3 },
+  { w:'knowledge',m:'知识',     p:'/ˈnɒlɪdʒ/',    lv:3 },
+  { w:'instrument',m:'乐器',    p:'/ˈɪnstrəmənt/',lv:3 },
+  { w:'furniture',m:'家具',     p:'/ˈfɜːnɪtʃə/',  lv:3 },
+  { w:'sister',   m:'姐妹',     p:'/ˈsɪstə/',     lv:1 },
+  { w:'water',    m:'水',       p:'/ˈwɔːtə/',     lv:1 },
+  { w:'table',    m:'桌子',     p:'/ˈteɪbl/',     lv:1 },
+  { w:'paper',    m:'纸',       p:'/ˈpeɪpə/',     lv:1 },
+  { w:'tiger',    m:'老虎',     p:'/ˈtaɪɡə/',     lv:1 },
+  { w:'under',    m:'在下面',   p:'/ˈʌndə/',      lv:1 },
+  { w:'garden',   m:'花园',     p:'/ˈɡɑːdn/',     lv:2 },
+  { w:'basket',   m:'篮子',     p:'/ˈbɑːskɪt/',   lv:2 },
+  { w:'chicken',  m:'小鸡',     p:'/ˈtʃɪkɪn/',    lv:2 },
+  { w:'morning',  m:'早晨',     p:'/ˈmɔːnɪŋ/',    lv:2 },
+  { w:'present',  m:'礼物',     p:'/ˈpreznt/',    lv:2 },
+  { w:'holiday',  m:'假期',     p:'/ˈhɒlədeɪ/',   lv:2 },
+  { w:'castle',   m:'城堡',     p:'/ˈkɑːsl/',     lv:2 },
+  { w:'engine',   m:'发动机',   p:'/ˈendʒɪn/',    lv:2 },
+  { w:'planet',   m:'行星',     p:'/ˈplænɪt/',    lv:2 },
+  { w:'picture',  m:'图画',     p:'/ˈpɪktʃə/',    lv:3 },
+  { w:'future',   m:'未来',     p:'/ˈfjuːtʃə/',   lv:3 },
+  { w:'nature',   m:'自然',     p:'/ˈneɪtʃə/',    lv:3 },
+  { w:'kitchen',  m:'厨房',     p:'/ˈkɪtʃɪn/',    lv:3 },
+  { w:'knife',    m:'刀',       p:'/naɪf/',       lv:3 },
+  { w:'island',   m:'岛屿',     p:'/ˈaɪlənd/',    lv:3 },
+  { w:'friend',   m:'朋友',     p:'/frend/',      lv:3 },
+  { w:'thought',  m:'想法',     p:'/θɔːt/',       lv:3 },
+  { w:'through',  m:'穿过',     p:'/θruː/',       lv:3 }
+];
+/* lv 轴 = 正字法难度(易错拼法),非 CEFR 频率轴 */
+var ROUND = 8, MAXD = 480, WALLD = 60, BOOKKEY = 'sf-miss-book';
+/* ===== 叙事层(R1):数据见 world/story-data.js,契约见 design/STORY-CONTRACT.md =====
+ * 硬约束:题中静默(playing 且非 waveBreak 时 story 屏绝不显示);开场各屏可跳;跳过钮 92×44;
+ * 章末结算镜像玩家真实拼对的词(≤2);失败非惩罚;预览纯文本非按钮。 */
+var STORY_SRC = (typeof STORY !== 'undefined') ? STORY : null;
+if (!STORY_SRC) {
+  /* 兜底:静态服务未提供 world/story-data.js 时(如 e2e 单文件模式),内联最小数据
+   * 注意:正式 dist 由构建脚本内联完整 story-data.js,此处不会触发 */
+  STORY_SRC = null;
+}
+var storyEl = $('story'), storyTimers = [];
+/* R2:结算叠层——叙事浮在结算屏上方,点任意处或 6s 收起;绝不挡结算数据超过一屏 */
+function storyOverlay(lines, opts){
+  opts = opts || {};
+  storyHide();
+  if (!STORY_SRC || !lines || !lines.length) return;
+  storyEl.style.display = 'flex';
+  var i = 0;
+  var prog = $('storyProg'); prog.innerHTML = '';
+  function show(k){
+    var raw = lines[k].t;
+    if (raw.indexOf('{w1}') >= 0 || raw.indexOf('{w2}') >= 0) {
+      var picks = (opts.mirrorWords || []).slice(0, 2);
+      raw = raw.replace('{w1}', picks[0] || '一个词').replace('{w2}', picks[1] || '另一个词');
+    }
+    $('storyLine').textContent = raw;
+    storyTimers.push(setTimeout(function(){ storyHide(); }, 6000));
+  }
+  $('storySkip').onclick = function(){ storyHide(); };
+  $('storyAgain').onclick = function(){ show(0); };
+  storyEl.onclick = function(e){ if (e.target !== $('storySkip') && e.target !== $('storyAgain')) storyHide(); };
+  show(0);
+}
+function storyClear(){ storyTimers.forEach(clearTimeout); storyTimers = []; }
+function storyHide(){ storyClear(); storyEl.style.display = 'none'; $('fb').textContent = ''; }
+/* playLines:逐屏播 lines;onDone 在最后一屏结束后或跳过时调用;context='intro'/'wave'/'outro' */
+function storyPlay(lines, onDone, opts){
+  opts = opts || {};
+  storyHide();
+  if (!STORY_SRC || !lines || !lines.length) { if (onDone) onDone(); return; }
+  storyEl.style.display = 'flex';
+  var i = 0;
+  var prog = $('storyProg'); prog.innerHTML = lines.map(function(_, k){ return '<i' + (k === 0 ? ' class="on"' : '') + '></i>'; }).join('');
+  function show(k){
+    var raw = lines[k].t;
+    if (raw.indexOf('{w1}') >= 0 || raw.indexOf('{w2}') >= 0) {
+      var picks = (opts.mirrorWords || []).slice(0, 2);
+      raw = raw.replace('{w1}', picks[0] || '一个词').replace('{w2}', picks[1] || '另一个词');
+    }
+    $('storyLine').textContent = raw;
+    var dots = prog.querySelectorAll('i'); dots.forEach(function(d, j){ d.className = j <= k ? 'on' : ''; });
+    storyTimers.push(setTimeout(function(){ next(k); }, lines[k].d));
+  }
+  function next(k){ if (k + 1 >= lines.length) { finish(); return; } show(k + 1); }
+  function finish(){ storyHide(); if (onDone) onDone(); }
+  $('storySkip').onclick = function(){ storyHide(); if (onDone) onDone(); };
+  $('storyAgain').onclick = function(){ /* 重读当前屏:清计时重播,不推进 */
+    storyTimers.forEach(clearTimeout); storyTimers = [];
+    var cur = 0; var dots = prog.querySelectorAll('i'); dots.forEach(function(d, j){ if (d.className.indexOf('on') >= 0) cur = j; });
+    show(cur);
+  };
+  show(0);
+}
+function storyChapterData(){ return STORY_SRC && STORY_SRC.chapters && STORY_SRC.chapters.spell ? STORY_SRC.chapters.spell.ch1 : null; }
+var storySealed = false; // 本局开场是否已放过(重玩=同内容再排,不再重复开场)
+
+var WAVES = [3, 3, 2]; // 每波词数,合计 8
+
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function loadBook(){ try { var v = JSON.parse(localStorage.getItem(BOOKKEY) || '[]'); return Array.isArray(v) ? v.filter(function(x){ return typeof x === 'string'; }) : []; } catch (e) { return []; } }
+function saveBook(list){ try { localStorage.setItem(BOOKKEY, JSON.stringify(list)); } catch (e) {} }
+
+var book = loadBook();
+var pool = (function(){
+  var known = shuffle(WORDS.filter(function(w){ return book.indexOf(w.w) >= 0; })).slice(0, 3);
+  var fresh = shuffle(WORDS.filter(function(w){ return book.indexOf(w.w) < 0; }));
+  var all = known.concat(fresh).slice(0, ROUND).sort(function(a, b){ return a.lv - b.lv; });
+  // R8(心流通道):lv1 热身 ≤2 且只出现在前 2 位——开局可胜任但迅速进入通道
+  var l1 = all.filter(function(w){ return w.lv === 1; });
+  var rest = all.filter(function(w){ return w.lv !== 1; });
+  var hot = l1.slice(0, 2);
+  var extra = l1.slice(2).length ? rest.concat(l1.slice(2)) : rest;
+  return hot.concat(extra.sort(function(a, b){ return a.lv - b.lv; }));
+})();
+/* 波次编排:第 3 波最后一词 = 词库中最长词(Boss,强制换到 idx 7) */
+var bossIdx = ROUND - 1;
+(function(){ if (pool[6] && pool[7] && pool[6].w.length >= pool[7].w.length) { var t = pool[7]; pool[7] = pool[6]; pool[6] = t; } bossIdx = 7; })();
+function beastTypeOf(i){
+  if (i === bossIdx) return 'boss';
+  if (i >= WAVES[0] + WAVES[1] - 1) return 'elite';
+  if (i >= WAVES[0]) return 'brute';
+  return 'scout';
+}
+var TYPE_INFO = {
+  scout: { name:'侦查兽', color:'#58B34A', dark:'#2E6B24', size: 40, knock: 90, rush: 70 },
+  brute: { name:'重甲兽', color:'#8A63C9', dark:'#4A2F7A', size: 52, knock: 60, rush: 70 },
+  elite: { name:'疾行兽', color:'#3FA8C9', dark:'#1F5F7A', size: 44, knock: 90, rush: 80 },
+  boss:  { name:'词兽之王', color:'#D6584A', dark:'#7A1F1F', size: 66, knock: 110, rush: 90 }
+};
+
+var idx = 0, hearts = 3, misses = [], got = [];
+var ended = false, locked = false, nextTimer = null, waveTimer = null, waveBreak = false;
+var streak = 0, streakHard = 0; // 连中计数;streakHard=其中 lv2+ 词数(充能需 3 连中且 ≥1 个 lv2+)
+var beastD = 380;             // < MAXD:开局命中即可见击退
+var beastDShown = beastD;     // 渲染用平滑值
+var hurtFlash = 0;            // 命中闪白
+var state = 'playing';        // playing | wavebreak | ended
+
+function $(id){ return document.getElementById(id); }
+function missCountOf(w){ var n = 0; for (var i = 0; i < misses.length; i++) if (misses[i] === w) n++; return n; }
+function curType(){ return beastTypeOf(idx); }
+function curInfo(){ return TYPE_INFO[curType()]; }
+function waveOf(i){ var c = 0, w = 1; for (var k = 0; k < WAVES.length; k++) { c += WAVES[k]; if (i < c) return k + 1; } return WAVES.length; }
+function renderHearts(){ var h = ''; for (var i = 0; i < hearts; i++) h += '<span>❤</span>'; for (var j = hearts; j < 3; j++) h += '<span style="opacity:.25">❤</span>'; $('hearts').innerHTML = h; }
+function updateChargeBtn(){
+  var b = $('fire');
+  // R8:充能=3 连中且 ≥1 个 lv2+(简单词刷不出充能——强化信号绑定真挑战)
+  if (streak >= 3 && streakHard >= 1 && !locked && !ended) { b.className = 'fire charge'; b.textContent = '⚡ 充能箭 · 发射'; }
+  else { b.className = 'fire'; b.textContent = '🏹 拉弓发射'; }
+}
+function show(i){
+  var w = pool[i];
+  locked = false; $('fire').disabled = false; $('skip').style.display = 'none';
+  $('meaning').textContent = w.m;
+  $('phon').textContent = w.p;
+  $('wave').textContent = '第 ' + waveOf(i) + ' 波 · 词 ' + (i + 1) + '/' + ROUND;
+  $('beastname').textContent = curInfo().name + ' · 距离 ' + Math.round(beastD) + 'm';
+  $('fb').textContent = ''; $('fb').className = 'feedback';
+  $('input').value = ''; $('input').disabled = false; $('input').focus();
+  updateBlanks(w, 0);
+  updateChargeBtn();
+}
+function updateBlanks(w, reveal){
+  var s = w.w.split('').map(function(ch, k){ return k < reveal ? ch : '_'; }).join(' ');
+  $('blanks').textContent = s;
+}
+function fire(){
+  if (ended || locked || waveBreak) return;
+  var w = pool[idx], guess = $('input').value.trim().toLowerCase();
+  if (!guess) { $('fb').className = 'feedback hint'; $('fb').textContent = '先拼出单词再发射。'; return; }
+  var info = curInfo();
+  var charged = streak >= 3 && streakHard >= 1;
+  if (guess === w.w) {
+    locked = true; $('fire').disabled = true; $('skip').style.display = 'none';
+    sfx(charged ? 'charge' : 'shoot'); spawnArrow(charged);
+    got.push(w.w); streak++;
+    if (pool[idx].lv >= 2) streakHard++;
+    var knock = info.knock + (charged ? 40 : 0);
+    beastD = Math.min(MAXD, beastD + knock);
+    hurtFlash = 1;
+    burstAt(beastScreenX(), fieldH() * 0.66, charged ? 34 : 18, charged ? ['#FFD84D', '#FFF', '#FFA040'] : ['#B6E3A8', '#FFD84D', '#8FD0EC']);
+    floater(beastScreenX(), fieldH() * 0.55, '+' + knock + 'm', charged ? '#FFD84D' : '#B6E3A8');
+    if (charged) floater(beastScreenX(), fieldH() * 0.44, '⚡ 充能命中!', '#FFD84D');
+    shake(charged ? 14 : 6);
+    sfx('hit');
+    nextTimer = setTimeout(function(){ advance(); }, 750);
+    $('fb').textContent = '✔ 命中！' + w.w + (charged ? '（⚡ 充能一击）' : ''); $('fb').className = 'feedback good';
+    $('input').disabled = true;
+    updateChargeBtn();
+  } else {
+    misses.push(w.w); streak = 0; streakHard = 0; updateChargeBtn();
+    // R8(学习科学心流调参):连续错误使 rush 递增 70→95→120(张力真实化,仍无时间压力)
+    var mc0 = missCountOf(w.w);
+    var rush = info.rush + (mc0 >= 3 ? 50 : mc0 === 2 ? 25 : 0);
+    beastD = Math.max(0, beastD - rush);
+    $('fb').textContent = '✘ 不是这个词,' + info.name + '逼近了！'; $('fb').className = 'feedback bad';
+    dustAt(wallScreenX() - 30, fieldH() * 0.8);
+    sfx('miss');
+    var mc = missCountOf(w.w);
+    if (mc >= 3) { // R8:提示揭示延后(第 3 错起),保护第二次尝试的回忆测量
+      var reveals = Math.min(w.w.length - 1, mc - 1);
+      updateBlanks(w, reveals);
+      $('fb').innerHTML += '<div class="hint">提示:已显示部分字母</div>';
+    }
+    if (mc >= 4) { $('skip').style.display = 'block'; }
+    if (beastD <= 0) {
+      hearts--; renderHearts();
+      beastD = Math.max(120, MAXD / 2);
+      shake(22); sfx('wallhit');
+      floater(wallScreenX() - 60, fieldH() * 0.5, '💔 要塞受创', '#FF9B9B');
+      $('fb').innerHTML += '<div class="bad">💔 要塞受创！词兽被击退,但这个词要重来</div>';
+      if (hearts <= 0) return end('lose');
+    }
+  }
+}
+function skipWord(){
+  if (ended || locked || waveBreak) return;
+  advance(); // rev3:跳过是止损,不给战术收益
+}
+function advance(){
+  if (ended) return;
+  idx++;
+  var nextWave = waveOf(Math.min(idx, ROUND - 1));
+  var crossed = idx < ROUND && waveOf(idx - 1) !== nextWave;
+  if (idx >= ROUND) return end('win');
+  if (crossed) {
+    waveBreak = true; $('fire').disabled = true; $('input').disabled = true;
+    sfx('wave');
+    floater(fieldW() / 2, fieldH() * 0.3, '—— 第 ' + nextWave + ' 波 ——', '#8FD0EC', 90);
+    // R2(玩家实测修正):波次叙事改为**非阻断浮字**(1.6s 自动消失),不再全屏停顿
+    var cd = storyChapterData();
+    if (cd && cd.waveBeats && nextWave - 1 <= cd.waveBeats.length) {
+      floater(fieldW() / 2, fieldH() * 0.18, cd.waveBeats[nextWave - 1].t, '#cfe4ff', 15);
+    }
+    nextTimer = setTimeout(function(){
+      waveBreak = false;
+      beastD = Math.max(beastD, 340); // 新一波从远处重整
+      show(idx); beastDShown = beastD;
+    }, 1400);
+    return;
+  }
+  show(idx);
+}
+/* P3-6 + P1-5:三级结算;错词本只收红/黄词,文案不撒谎 */
+function end(kind){
+  if (ended) return; ended = true; state = 'ended';
+  if (nextTimer) { clearTimeout(nextTimer); nextTimer = null; }
+  storyHide(); // 立即清场;outro 优先于 end 屏显示
+  var redList = [], bookWords = [];
+  var list = pool.map(function(w){
+    var clean = got.indexOf(w.w) >= 0 && missCountOf(w.w) === 0;
+    var struggled = got.indexOf(w.w) >= 0 && missCountOf(w.w) > 0;
+    if (!clean && !struggled) redList.push(w.w);
+    if (missCountOf(w.w) > 0 && bookWords.indexOf(w.w) < 0) bookWords.push(w.w);
+    var cls = clean ? 'got' : (struggled ? 'again' : 'miss');
+    return '<b class="' + cls + '">' + w.w + '</b>';
+  }).join('');
+  saveBook(bookWords);
+  if (kind === 'win') { confetti(); sfx('victory'); }
+  var title = kind === 'win' ? '🏰 要塞守住了！' : kind === 'lose' ? '💔 要塞陷落' : '👋 今晚练到这里';
+  var sub = kind === 'quit'
+    ? '答对 ' + got.length + ' / ' + ROUND + ' · 随时可以再来一轮,不用一次做完'
+    : '答对 ' + got.length + ' / ' + ROUND + (bookWords.length ? ' · 本局错词已存入错词本,下次优先出现' : ' · 本局全部一次拼对！');
+  var endEl = $('end');
+  var showEnd = function(){
+    endEl.style.display = 'flex';
+    endEl.innerHTML = '<h2>' + title + '</h2>' +
+    '<div>' + sub + '</div>' +
+    '<div class="wordlist">' + list + '</div>' +
+    (redList.length ? '<div class="note">📓 守望日志:今晚有 ' + redList.length + ' 个词还困在雾里——把它们抄进你的日志,再给其中一个造一个句子,它们就归队了。<span style="color:#5a708c">(也可以讲给爸爸/妈妈听,他们看得懂中文)</span></div>' : '<div class="note">📓 守望日志:挑一个今天的词造一句自己的话,写进日志——这是弓手的收尾仪式。<span style="color:#5a708c">(也欢迎讲给爸爸/妈妈听)</span></div>') +
+    '<div class="note" style="color:#FFD84D">' + (cd ? cd.preview : '') + '</div>' +
+    '<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="ghost" style="text-decoration:none" href="../world/index.html#map">🗺 回守望谷地图</a>' +
+    '<button class="ghost" onclick="location.reload()">再来一轮（错词优先）</button>' +
+    '<button class="ghost" onclick="document.getElementById(\'end\').innerHTML=\'<h2>👋 今晚结束</h2><div>明天见</div>\'">今晚结束</button></div>';
+  };
+  // R2(玩家实测修正):结算屏**先**出——赢了立刻看到 8 词全绿;outro 变为结算屏上的
+  // 可跳过叠层(点击或 6s 自动收起),不再挡住结果。镜像词来自玩家真实拼对。
+  var cd = storyChapterData();
+  showEnd();
+  if (cd && cd.outro && cd.outro[kind]) {
+    storyOverlay(cd.outro[kind], { mirrorWords: got.slice(0, 2) });
+  }
+}
+
+/* ================= 音效(程序合成,零素材) ================= */
+var AC = null, muted = false;
+function ac(){ if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return AC; }
+function tone(freq, dur, type, vol, when){
+  var c = ac(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'square'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.08, c.currentTime + (when || 0));
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (when || 0) + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(c.currentTime + (when || 0)); o.stop(c.currentTime + (when || 0) + dur + 0.02);
+}
+function noise(dur, vol){
+  var c = ac(); if (!c) return;
+  var n = c.createBufferSource(), buf = c.createBuffer(1, c.sampleRate * dur, c.sampleRate);
+  var d = buf.getChannelData(0);
+  for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  n.buffer = buf;
+  var g = c.createGain(); g.gain.value = vol || 0.1;
+  n.connect(g); g.connect(c.destination); n.start();
+}
+function sfx(kind){
+  if (muted) return;
+  try {
+    if (kind === 'shoot') { tone(520, 0.09, 'square', 0.06); tone(760, 0.06, 'square', 0.04, 0.03); }
+    else if (kind === 'charge') { tone(520, 0.08, 'square', 0.07); tone(780, 0.08, 'square', 0.07, 0.05); tone(1040, 0.14, 'square', 0.08, 0.1); }
+    else if (kind === 'hit') { noise(0.12, 0.12); tone(180, 0.12, 'triangle', 0.1); }
+    else if (kind === 'miss') { tone(160, 0.18, 'sawtooth', 0.06); }
+    else if (kind === 'wallhit') { tone(90, 0.3, 'triangle', 0.14); noise(0.2, 0.14); }
+    else if (kind === 'wave') { tone(392, 0.12, 'square', 0.06); tone(523, 0.12, 'square', 0.06, 0.1); tone(659, 0.2, 'square', 0.06, 0.2); }
+    else if (kind === 'victory') { [523, 659, 784, 1046].forEach(function(f, i){ tone(f, 0.18, 'square', 0.07, i * 0.12); }); }
+  } catch (e) {}
+}
+$('mute').onclick = function(){ muted = !muted; this.textContent = muted ? '🔇 音效关' : '🔊 音效开'; };
+document.addEventListener('pointerdown', function once(){ ac(); document.removeEventListener('pointerdown', once); });
+
+/* ================= Canvas 场景 ================= */
+var cv = $('field'), ctx = cv.getContext('2d');
+var W = 960, H = 430, DPR = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = W * DPR; cv.height = H * DPR; cv.style.aspectRatio = W + '/' + H;
+ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+function fieldW(){ return W; }
+function fieldH(){ return H; }
+function wallScreenX(){ return W - 70; }
+function beastScreenX(){ return wallScreenX() - 26 - (beastDShown / MAXD) * (W - 200); }
+
+var stars = []; for (var si = 0; si < 70; si++) stars.push({ x: Math.random() * W, y: Math.random() * H * 0.55, r: Math.random() * 1.4 + 0.4, tw: Math.random() * 6.28 });
+var particles = [], floaters = [], trail = [];
+var shakeT = 0, shakeMag = 0;
+var t0 = Date.now();
+function shake(m){ shakeT = 240; shakeMag = m; }
+function burstAt(x, y, n, colors){
+  for (var i = 0; i < n; i++) particles.push({
+    x: x, y: y, vx: (Math.random() - 0.5) * 260, vy: (Math.random() - 0.8) * 240,
+    life: 0.5 + Math.random() * 0.5, age: 0, r: 2 + Math.random() * 3,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  });
+}
+function dustAt(x, y){ burstAt(x, y, 10, ['#9a9a9a', '#6b6b6b']); }
+function floater(x, y, text, color, size){ floaters.push({ x: x, y: y, text: text, color: color || '#fff', age: 0, life: 1.1, size: size || 16 }); }
+function confetti(){ for (var i = 0; i < 90; i++) particles.push({ x: Math.random() * W, y: -10 - Math.random() * 80, vx: (Math.random() - 0.5) * 60, vy: 90 + Math.random() * 120, life: 2.2, age: 0, r: 2.5 + Math.random() * 3, color: ['#FFD84D', '#B6E3A8', '#8FD0EC', '#FF9B9B'][i % 4] }); }
+function spawnArrow(charged){ trail.length = 0; trail.push({ x: wallScreenX() - 20, y: H * 0.66, age: 0 }); trail.active = true; trail.charged = !!charged; trail.t = 0; }
+
+function lerpBeast(dt){ beastDShown += (beastD - beastDShown) * Math.min(1, dt * 8); }
+function drawScene(now, dt){
+  var wave = waveOf(Math.min(idx, ROUND - 1));
+  var prog = wave === 1 ? 0 : wave === 2 ? 0.5 : 0.85; // 昼→昏→夜
+  var sky = ctx.createLinearGradient(0, 0, 0, H);
+  var top = mix([14, 22, 34], [8, 10, 26], prog), bot = mix([34, 58, 84], [40, 26, 60], prog);
+  sky.addColorStop(0, rgb(top)); sky.addColorStop(1, rgb(bot));
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+  // 星星(越晚越亮)
+  var starA = 0.25 + prog * 0.75;
+  stars.forEach(function(s){
+    var tw = 0.5 + 0.5 * Math.sin(now / 700 + s.tw);
+    ctx.globalAlpha = starA * tw; ctx.fillStyle = '#cfe4ff';
+    ctx.fillRect(s.x, s.y, s.r, s.r);
+  });
+  ctx.globalAlpha = 1;
+  // 月亮
+  ctx.beginPath(); ctx.arc(W - 130, 64, 26, 0, 6.29);
+  ctx.fillStyle = 'rgba(240,240,210,' + (0.5 + prog * 0.5) + ')'; ctx.fill();
+  ctx.beginPath(); ctx.arc(W - 140, 58, 22, 0, 6.29); ctx.fillStyle = rgb(top); ctx.globalAlpha = 0.55; ctx.fill(); ctx.globalAlpha = 1;
+  // 远山两层视差
+  hill(0.35, H * 0.72, 60, mix([26, 40, 56], [16, 20, 40], prog));
+  hill(0.55, H * 0.78, 46, mix([22, 34, 48], [12, 15, 32], prog));
+  // 地面
+  var ground = ctx.createLinearGradient(0, H * 0.8, 0, H);
+  ground.addColorStop(0, rgb(mix([109, 190, 69], [40, 70, 60], prog)));
+  ground.addColorStop(1, rgb(mix([78, 154, 51], [24, 44, 40], prog)));
+  ctx.fillStyle = ground; ctx.fillRect(0, H * 0.8, W, H * 0.2);
+  // 要塞墙
+  var wallX = wallScreenX();
+  ctx.fillStyle = '#B9B9B9'; ctx.fillRect(wallX, H * 0.62, 34, H * 0.18);
+  ctx.fillStyle = '#8f8f8f';
+  for (var by = 0; by < 6; by++) ctx.fillRect(wallX, H * 0.62 + by * (H * 0.03), 34, 2);
+  ctx.fillStyle = '#D6584A'; ctx.fillRect(wallX + 8, H * 0.62 - 14, 18, 14);
+  // 旗帜
+  var flag = Math.sin(now / 300) * 4;
+  ctx.strokeStyle = '#555'; ctx.beginPath(); ctx.moveTo(wallX + 17, H * 0.62 - 14); ctx.lineTo(wallX + 17, H * 0.62 - 44); ctx.stroke();
+  ctx.fillStyle = '#FFD84D'; ctx.beginPath();
+  ctx.moveTo(wallX + 17, H * 0.62 - 44); ctx.lineTo(wallX + 17 + 26 + flag, H * 0.62 - 38); ctx.lineTo(wallX + 17, H * 0.62 - 30); ctx.closePath(); ctx.fill();
+}
+function hill(seed, baseY, amp, color){
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, H);
+  for (var x = 0; x <= W; x += 24) {
+    var y = baseY - Math.abs(Math.sin((x + seed * 300) / 130)) * amp - Math.sin(x / 55 + seed) * 8;
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+}
+function drawBeast(now){
+  var info = curInfo();
+  var bx = beastScreenX();
+  var bob = Math.sin(now / 240) * 4;           // 呼吸浮动
+  var gait = Math.sin(now / 170) * 6;          // 步态摆
+  var by = H * 0.66 + bob;
+  var s = info.size;
+  var dir = -1;                                 // 面向左侧(要塞方向)
+  ctx.save();
+  if (hurtFlash > 0) { ctx.globalAlpha = 0.55 + hurtFlash * 0.45; }
+  // ---- 尾巴(正弦摆动) ----
+  ctx.strokeStyle = info.dark; ctx.lineWidth = Math.max(4, s * 0.12); ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(bx + dir * -s * 0.32, by + s * 0.1);
+  ctx.quadraticCurveTo(bx - dir * s * 0.62, by - s * 0.05 + Math.sin(now / 300) * 8,
+                       bx - dir * s * 0.78, by - s * 0.22 + Math.sin(now / 300 + 1) * 10);
+  ctx.stroke();
+  // ---- 后腿/前腿(步态) ----
+  ctx.strokeStyle = info.dark; ctx.lineWidth = Math.max(3.5, s * 0.1);
+  function limb(x0, y0, x1, y1, bend){
+    ctx.beginPath(); ctx.moveTo(x0, y0);
+    ctx.quadraticCurveTo((x0 + x1) / 2 + bend, (y0 + y1) / 2, x1, y1); ctx.stroke();
+  }
+  limb(bx + s * 0.18, by + s * 0.18, bx + s * 0.22 + gait * 0.4, H * 0.8 - 4, 4);
+  limb(bx - s * 0.18, by + s * 0.18, bx - s * 0.22 - gait * 0.4, H * 0.8 - 4, -4);
+  // ---- 躯干(椭圆,呼吸缩放) ----
+  var breathe = 1 + Math.sin(now / 500) * 0.03;
+  ctx.fillStyle = info.color; ctx.strokeStyle = info.dark; ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(bx, by + s * 0.08, s * 0.42 * breathe, s * 0.34 * breathe, 0, 0, 6.29);
+  ctx.fill(); ctx.stroke();
+  // 背部特征:brute 甲片 / elite 背鳍 / boss 肩刺
+  if (curType() === 'brute' || curType() === 'boss') {
+    ctx.fillStyle = info.dark;
+    for (var pl = -1; pl <= 1; pl++) {
+      ctx.beginPath();
+      ctx.ellipse(bx + pl * s * 0.16, by - s * 0.1, s * 0.09, s * 0.07, 0, 0, 6.29);
+      ctx.fill();
+    }
+  }
+  if (curType() === 'elite') {
+    ctx.fillStyle = info.dark;
+    ctx.beginPath();
+    ctx.moveTo(bx - s * 0.2, by - s * 0.12);
+    ctx.lineTo(bx, by - s * 0.4); ctx.lineTo(bx + s * 0.2, by - s * 0.12);
+    ctx.closePath(); ctx.fill();
+  }
+  // ---- 头 ----
+  var hx = bx + dir * s * 0.38, hy = by - s * 0.18 + bob * 0.4;
+  ctx.fillStyle = info.color; ctx.strokeStyle = info.dark; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.ellipse(hx, hy, s * 0.3, s * 0.26, 0, 0, 6.29);
+  ctx.fill(); ctx.stroke();
+  // 头部特征:brute 双角 / boss 独角+图形王冠
+  if (curType() === 'brute') {
+    ctx.strokeStyle = '#e8d8b0'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(hx - s * 0.14, hy - s * 0.2); ctx.quadraticCurveTo(hx - s * 0.2, hy - s * 0.42, hx - s * 0.05, hy - s * 0.38); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hx + s * 0.14, hy - s * 0.2); ctx.quadraticCurveTo(hx + s * 0.2, hy - s * 0.42, hx + s * 0.05, hy - s * 0.38); ctx.stroke();
+  }
+  if (curType() === 'boss') {
+    // 独角
+    ctx.fillStyle = '#e8d8b0';
+    ctx.beginPath(); ctx.moveTo(hx, hy - s * 0.22);
+    ctx.quadraticCurveTo(hx - s * 0.04, hy - s * 0.5, hx + s * 0.1, hy - s * 0.52);
+    ctx.quadraticCurveTo(hx + s * 0.08, hy - s * 0.32, hx + s * 0.12, hy - s * 0.2);
+    ctx.closePath(); ctx.fill();
+    // 图形王冠(三尖+宝石)
+    ctx.fillStyle = '#FFD84D'; ctx.strokeStyle = '#B8860B'; ctx.lineWidth = 2;
+    var cy = hy - s * 0.62;
+    ctx.beginPath();
+    ctx.moveTo(hx - s * 0.18, cy + s * 0.1);
+    ctx.lineTo(hx - s * 0.18, cy); ctx.lineTo(hx - s * 0.09, cy + s * 0.07); ctx.lineTo(hx, cy - s * 0.06);
+    ctx.lineTo(hx + s * 0.09, cy + s * 0.07); ctx.lineTo(hx + s * 0.18, cy); ctx.lineTo(hx + s * 0.18, cy + s * 0.1);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#D64545';
+    ctx.beginPath(); ctx.arc(hx, cy + s * 0.02, s * 0.045, 0, 6.29); ctx.fill();
+  }
+  // ---- 眼睛(跟踪输入框:孩子在打字,词兽盯着输入框方向) ----
+  var inputEl = document.getElementById('input');
+  var lookX = 0, lookY = 0;
+  if (inputEl) {
+    var ir = inputEl.getBoundingClientRect();
+    var cr = cv.getBoundingClientRect();
+    var tx = (ir.left + ir.width / 2 - cr.left) / cr.width * W;
+    var ty = (ir.top - cr.top) / cr.height * H;
+    var dx = tx - hx, dy = ty - hy;
+    var d = Math.sqrt(dx * dx + dy * dy) || 1;
+    lookX = dx / d; lookY = dy / d;
+  }
+  var eyeR = s * 0.11;
+  [ -s * 0.11, s * 0.09 ].forEach(function(off){
+    var ex = hx + off * 0.4 + dir * s * 0.08, ey = hy - s * 0.06;
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = info.dark; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(ex, ey, eyeR, eyeR * 0.88, 0, 0, 6.29); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1a1208';
+    ctx.beginPath(); ctx.arc(ex + lookX * eyeR * 0.42, ey + lookY * eyeR * 0.4, eyeR * 0.42, 0, 6.29); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.beginPath(); ctx.arc(ex - eyeR * 0.3, ey - eyeR * 0.3, eyeR * 0.16, 0, 6.29); ctx.fill();
+  });
+  // ---- 嘴(状态:平常抿嘴/受击张口) ----
+  ctx.strokeStyle = '#1a1208'; ctx.lineWidth = 2;
+  if (hurtFlash > 0.4) {
+    ctx.fillStyle = '#5a1a1a';
+    ctx.beginPath(); ctx.ellipse(hx + dir * s * 0.06, hy + s * 0.12, s * 0.1, s * 0.07, 0, 0, 6.29); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(hx - s * 0.06, hy + s * 0.1);
+    ctx.quadraticCurveTo(hx + dir * s * 0.06, hy + s * 0.16, hx + s * 0.08, hy + s * 0.08);
+    ctx.stroke();
+  }
+  // 鼻孔
+  ctx.fillStyle = info.dark;
+  ctx.beginPath(); ctx.arc(hx + dir * s * 0.2, hy + s * 0.03, 1.8, 0, 6.29); ctx.fill();
+  ctx.restore();
+  // 受击白闪(轮廓)
+  if (hurtFlash > 0) {
+    ctx.globalAlpha = hurtFlash * 0.5; ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.ellipse(bx, by + s * 0.08, s * 0.42, s * 0.34, 0, 0, 6.29); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  // 名字条
+  ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.5)';
+  var label = info.name; var tw = ctx.measureText(label).width + 12;
+  roundRect(bx - tw / 2, by + s * 0.45 + 2, tw, 18, 5); ctx.fill();
+  ctx.fillStyle = '#cfe4ff'; ctx.fillText(label, bx, by + s * 0.45 + 15);
+}
+function drawTrailArrow(){
+  if (!trail.active) return;
+  trail.t += 1 / 60;
+  var startX = wallScreenX() - 20, targetX = beastScreenX() + 10;
+  var p = Math.min(1, trail.t / 0.22);
+  var x = startX + (targetX - startX) * p, y = H * 0.66;
+  trail.push({ x: x, y: y });
+  if (trail.length > 14) trail.shift();
+  if (p >= 1) { trail.active = false; return; }
+  for (var i = 0; i < trail.length; i++) {
+    var a = i / trail.length;
+    ctx.globalAlpha = a * 0.8;
+    ctx.fillStyle = trail.charged ? '#FFD84D' : '#E8D080';
+    var sz = (trail.charged ? 7 : 4) * a + 1;
+    ctx.beginPath(); ctx.arc(trail[i].x, trail[i].y, sz, 0, 6.29); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = trail.charged ? '#FFF' : '#FFD84D';
+  ctx.beginPath(); ctx.arc(x, y, trail.charged ? 8 : 5, 0, 6.29); ctx.fill();
+}
+function drawParticles(dt){
+  for (var i = particles.length - 1; i >= 0; i--) {
+    var p = particles[i];
+    p.age += dt; if (p.age >= p.life) { particles.splice(i, 1); continue; }
+    p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 340 * dt;
+    ctx.globalAlpha = 1 - p.age / p.life;
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x, p.y, p.r, p.r);
+  }
+  ctx.globalAlpha = 1;
+}
+function drawFloaters(dt){
+  ctx.textAlign = 'center';
+  for (var i = floaters.length - 1; i >= 0; i--) {
+    var f = floaters[i];
+    f.age += dt; if (f.age >= f.life) { floaters.splice(i, 1); continue; }
+    ctx.globalAlpha = 1 - f.age / f.life;
+    ctx.font = 'bold ' + (f.size || 16) + 'px sans-serif';
+    ctx.fillStyle = f.color;
+    ctx.fillText(f.text, f.x, f.y - f.age * 40);
+  }
+  ctx.globalAlpha = 1;
+}
+var lastT = Date.now();
+function frame(){
+  var now = Date.now(), dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
+  lerpBeast(dt);
+  if (hurtFlash > 0) hurtFlash = Math.max(0, hurtFlash - dt * 3);
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  if (shakeT > 0) {
+    shakeT -= dt * 1000;
+    ctx.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag);
+  }
+  drawScene(now);
+  drawBeast(now);
+  drawTrailArrow();
+  drawParticles(dt);
+  drawFloaters(dt);
+  ctx.restore();
+  // 调试钩子(供 e2e 断言,不影响玩法)
+  window.__battle = { beastScreenX: beastScreenX(), fieldW: W, particles: particles.length, shake: shakeT > 0, state: state, waveBreak: waveBreak };
+  requestAnimationFrame(frame);
+}
+function roundRect(x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function mix(a, b, t){ return [0, 1, 2].map(function(i){ return Math.round(a[i] + (b[i] - a[i]) * t); }); }
+function rgb(c){ return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+
+/* ================= 事件 ================= */
+$('fire').onclick = fire;
+$('skip').onclick = skipWord;
+$('input').addEventListener('keydown', function(e){ if (e.key === 'Enter') fire(); });
+var composing = false;
+document.addEventListener('compositionstart', function(){ composing = true; });
+document.addEventListener('compositionend', function(){ composing = false; });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !composing) end('quit'); });
+window.addEventListener('resize', function(){ /* canvas 为逻辑坐标,CSS 缩放自适应 */ });
+renderHearts(); show(0);
+requestAnimationFrame(frame);
+/* R1:首次到访播开场(≤30s,可跳过);存档标记 storySealed 防重复 */
+(function(){
+  var sealed = false;
+  try { sealed = localStorage.getItem('sf-story-seen') === '1'; } catch (e) {}
+  if (sealed || !storyChapterData()) return;
+  $('input').blur();
+  storyPlay(storyChapterData().intro, function(){ try { localStorage.setItem('sf-story-seen', '1'); } catch (e) {} }, {});
+})();
+</script>
+</body>
+</html>

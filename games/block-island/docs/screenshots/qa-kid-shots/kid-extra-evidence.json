@@ -1,0 +1,150 @@
+{
+  "mapScrollSmall": {
+    "viewport": {
+      "w": 768,
+      "h": 500,
+      "scale": 1
+    },
+    "lockedTap": {
+      "locked": {
+        "x": 477.5,
+        "y": 162,
+        "cls": "bia-zonecard locked",
+        "text": "Beach 海滩听发音选意思需 5 ⭐"
+      },
+      "after": {
+        "mapStill": true,
+        "zone": "village",
+        "toast": "",
+        "stars": 0
+      }
+    },
+    "before": {
+      "top": 0,
+      "sh": 578,
+      "ch": 500,
+      "ta": "pan-y",
+      "pageY": 0
+    },
+    "after": {
+      "top": 78,
+      "sh": 578,
+      "ch": 500,
+      "pageY": 0,
+      "scale": 1
+    },
+    "scrolled": true
+  },
+  "buildTouch": {
+    "geom": {
+      "bar": {
+        "left": 120,
+        "top": 801,
+        "right": 648,
+        "bottom": 960
+      },
+      "joy": {
+        "left": 26,
+        "top": 854,
+        "right": 152,
+        "bottom": 980,
+        "width": 126,
+        "height": 126
+      },
+      "overlap": {
+        "w": 32,
+        "h": 106
+      },
+      "joyArea": 15876,
+      "elementAtCenter": {
+        "tag": "CANVAS",
+        "cls": ""
+      }
+    },
+    "center": {
+      "x": 89,
+      "y": 917
+    },
+    "firstDrag": {
+      "start": {
+        "x": 89,
+        "y": 917
+      },
+      "end": {
+        "x": -10.191690007732237,
+        "z": 10.191690007732237
+      },
+      "moved": 2.5573365160398565,
+      "joystick": {
+        "cls": "active",
+        "opacity": "1",
+        "rect": {
+          "x": 29,
+          "y": 857,
+          "w": 126,
+          "h": 126
+        }
+      }
+    },
+    "secondDrag": {
+      "start": {
+        "x": 34,
+        "y": 862
+      },
+      "end": {
+        "x": -8.453450006762822,
+        "z": 8.453450006762822
+      },
+      "moved": 2.45824258403037,
+      "joystick": {
+        "cls": "active",
+        "opacity": "1",
+        "rect": {
+          "x": -26,
+          "y": 802,
+          "w": 126,
+          "h": 126
+        }
+      }
+    },
+    "p0": {
+      "x": -12,
+      "z": 12
+    },
+    "p1": {
+      "x": -10.191690007732237,
+      "z": 10.191690007732237
+    },
+    "p2": {
+      "x": -8.453450006762822,
+      "z": 8.453450006762822
+    }
+  },
+  "elder": {
+    "screen": {
+      "x": 440.7794132852672,
+      "y": 469.700640916971,
+      "d": 1.7702727740344855
+    },
+    "beforeTap": {
+      "npc": true,
+      "card": "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+      "dom": true
+    },
+    "afterTap": {
+      "npc": true,
+      "card": "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+      "dom": true
+    },
+    "onTrigger": {
+      "npc": true,
+      "card": null,
+      "dom": true,
+      "dist": 0.912391330770457
+    },
+    "after24": {
+      "card": null,
+      "dom": true
+    }
+  }
+}

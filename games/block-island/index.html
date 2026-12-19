@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>方块岛大冒险 · Block Island Adventure</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; touch-action: none; }
+  /* 游戏画面禁止手势（摇杆自己处理）；可滚动面板允许上下滑动 */
+  #game { touch-action: none; }
+  #game canvas { touch-action: none; }
+  .bia-mappanel, .bia-wallbox, .bia-panel, .bia-tower, .bia-mission, .bia-victory,
+  .bia-p-grid, .bia-ov { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+  #game { position: fixed; inset: 0; background: #7EC8E3; }
+  #start-screen {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 22px;
+    background: linear-gradient(180deg, #7EC8E3 0%, #A8D8EC 55%, #6DBE45 55%, #5CA83B 100%);
+    font-family: "Fredoka", "PingFang SC", "Microsoft YaHei", sans-serif;
+    transition: opacity .5s;
+  }
+  #start-screen.hide { opacity: 0; pointer-events: none; }
+  .logo { text-align: center; }
+  .logo h1 {
+    margin: 0; font-size: clamp(34px, 8vw, 64px); font-weight: 700; color: #fff;
+    text-shadow: 3px 3px 0 #2C2C2C, 6px 6px 0 rgba(0,0,0,.25); letter-spacing: 2px;
+  }
+  .logo p { margin: 8px 0 0; color: #fff; font-weight: 600; font-size: 15px; text-shadow: 1px 1px 0 rgba(0,0,0,.4); }
+  .mc-btn {
+    font-family: inherit; font-weight: 600; font-size: 19px; color: #fff;
+    background: #3E9B4F; border: 3px solid #2C2C2C; border-radius: 6px;
+    box-shadow: 4px 4px 0 #2C2C2C; padding: 13px 42px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  }
+  .mc-btn:active { transform: translate(4px, 4px); box-shadow: none; background: #2E7D3A; }
+  .mc-btn.ghost { background: #FAF7F0; color: #2C2C2C; font-size: 15px; padding: 9px 24px; }
+  .start-foot { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); color: rgba(255,255,255,.85); font-size: 13px; font-weight: 500; text-shadow: 1px 1px 0 rgba(0,0,0,.3); text-align: center; }
+  .parent-corner { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 16px; }
+</style>
+</head>
+<body>
+<div id="start-screen">
+  <div class="logo">
+    <h1>方块岛大冒险</h1>
+    <p>Block Island Adventure · 打词兽 修村庄 学英语</p>
+  </div>
+  <button class="mc-btn" id="btn-start">⚓ 开始冒险</button>
+  <button class="mc-btn ghost parent-corner" id="btn-parent">👨‍👩‍👧 家长面板</button>
+  <button class="mc-btn ghost" id="btn-story" style="font-size:14px;padding:8px 18px">📖 故事背景</button>
+  <button class="mc-btn ghost" id="btn-help" style="font-size:14px;padding:8px 18px">❓ 怎么玩</button>
+  <div class="start-foot">9-10 岁 · AEIS P4/P5 + PET B1 备考 · 存档自动保存在本机</div>
+</div>
+<div id="game"></div>
+<script src="js/game/questions.js"></script>
+<script src="js/game/srs.js"></script>
+<script src="js/game/progress.js"></script>
+<script src="js/game/quests.js"></script>
+<script src="js/game/tts.js"></script>
+<script src="js/game/sfx.js"></script>
+<script src="js/game/battle.js"></script>
+<script src="js/game/achievements.js"></script>
+<script src="js/game/build.js"></script>
+<script src="js/game/tower.js"></script>
+<script src="js/game/towerui.js"></script>
+<script src="js/game/mission.js"></script>
+<script src="js/game/onboard.js"></script>
+<script src="js/game/world.js"></script>
+<script src="js/game/beast.js"></script>
+<script src="js/game/battleui.js"></script>
+<script src="js/game/wall.js"></script>
+<script src="js/game/mapui.js"></script>
+<script src="js/game/parent.js"></script>
+<script src="js/game/story.js"></script>
+<script src="js/game/app.js"></script>
+<script>
+/* 启动 */
+(function () {
+  var gameContainer = document.getElementById('game');
+  var app = null;
+
+  function start() {
+    if (app) return;
+    try {
+      if (GB.sfx) GB.sfx.unlock();  // iOS AudioContext 需手势解锁
+      var ss = document.getElementById('start-screen');
+      ss.classList.add('hide');
+      setTimeout(function () { ss.style.display = 'none'; }, 550);
+      app = new GB.App(gameContainer);
+      // 修墙与主循环钩子
+      app._hookFrame();
+    } catch (err) {
+      // 启动失败可见化：黑屏比静默挂掉好
+      console.error('START FAILED:', err && err.stack || err);
+      var em = document.createElement('div');
+      em.style.cssText = 'position:fixed;inset:0;z-index:999;background:#1a1a2e;color:#fff;' +
+        'display:flex;align-items:center;justify-content:center;font-size:14px;padding:20px;text-align:center';
+      em.textContent = '启动遇到问题：' + (err && err.message || err) + '（请刷新重试）';
+      document.body.appendChild(em);
+      try { window.GB && window.GB.app; } catch (_) {}
+    }
+  }
+
+  document.getElementById('btn-start').addEventListener('click', start);
+  /* 重看开场故事：先确保游戏已初始化（故事面板挂在游戏容器上） */
+  document.getElementById('btn-story').addEventListener('click', function () {
+    if (app) { if (GB.story) GB.story.playIntro(GB.app); return; }
+    // 先标记"看过"抑制开局自动播放，再手动播放一次，避免两层故事叠加
+    var pre = GB.save.load(Date.now());
+    GB.story.ensure(pre).introSeen = true;
+    GB.save.save(pre);
+    start();
+    setTimeout(function () {
+      if (GB.app && GB.story) GB.story.playIntro(GB.app);
+    }, 400);
+  });
+  document.getElementById('btn-help').addEventListener('click', function () {
+    if (!app) start();
+    setTimeout(function () { if (GB.app && GB.app.openHelp) GB.app.openHelp(); }, 400);
+  });
+  document.getElementById('btn-parent').addEventListener('click', function () {
+    GB.parent.openParentPanel(document.body);
+  });
+
+  // 键盘也能开始（桌面调试）
+  window.addEventListener('keydown', function (e) {
+    if (!app && (e.key === 'Enter' || e.key === ' ')) start();
+  });
+})();
+</script>
+</body>
+</html>

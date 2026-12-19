@@ -1,0 +1,2150 @@
+{
+  "startedAt": "2026-12-06T10:34:52.015Z",
+  "hashesBefore": [
+    "5143bf364038 index.html",
+    "95b002ece732 js/game/world.js",
+    "3e8ec8be9002 js/game/battleui.js",
+    "844ba4d374d7 js/game/app.js",
+    "e85c2047bc9d js/game/mapui.js",
+    "64b5dc67a30f js/game/build.js",
+    "aa7a2e6edc27 js/game/story.js",
+    "c434e65c0c16 js/game/onboard.js"
+  ],
+  "steps": [
+    {
+      "name": "1-开始屏",
+      "at": "2026-12-06T10:34:54.821Z",
+      "data": {
+        "viewport": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "start": {
+          "x": 384,
+          "y": 547,
+          "left": 287.703125,
+          "top": 516.5,
+          "right": 480.296875,
+          "bottom": 577.5,
+          "w": 192.59375,
+          "h": 61,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "⚓ 开始冒险"
+        },
+        "storyBtn": {
+          "x": 383.9921875,
+          "y": 622,
+          "left": 324.296875,
+          "top": 599.5,
+          "right": 443.6875,
+          "bottom": 644.5,
+          "w": 119.390625,
+          "h": 45,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "📖 故事背景"
+        },
+        "parent": {
+          "x": 683.6875,
+          "y": 38.5,
+          "left": 615.375,
+          "top": 14,
+          "right": 752,
+          "bottom": 63,
+          "w": 136.625,
+          "h": 49,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "👨‍👩‍👧 家长面板"
+        },
+        "bodyOverflow": "hidden",
+        "docScroll": {
+          "w": 768,
+          "h": 1024
+        }
+      }
+    },
+    {
+      "name": "1b-故事卡",
+      "at": "2026-12-06T10:34:55.502Z",
+      "data": {
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "coins": 30,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": false,
+            "coins": 0,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0,
+            "picked": {},
+            "openedChests": {}
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": true,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 0/12 · 宝箱 0/1"
+        },
+        "card": {
+          "x": 383.9999694824219,
+          "y": 524.4584655761719,
+          "left": 79.77987670898438,
+          "top": 360.35882568359375,
+          "right": 688.2200622558594,
+          "bottom": 688.55810546875,
+          "w": 608.440185546875,
+          "h": 328.19927978515625,
+          "display": "block",
+          "opacity": "0.480898",
+          "pointerEvents": "auto",
+          "text": "📦很久以前……方块岛上的每一个词语，都住在会发光的石头里。岛上的人一说话，石头就会亮起来。方块岛：词语风暴 · Block Island: The Word Storm跳过 ▶▶继续 →"
+        },
+        "skip": {
+          "x": 144.94286727905273,
+          "y": 635.2711181640625,
+          "left": 112.72090911865234,
+          "top": 625.09814453125,
+          "right": 177.16482543945312,
+          "bottom": 645.444091796875,
+          "w": 64.44391632080078,
+          "h": 20.345947265625,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "跳过 ▶▶"
+        },
+        "next": {
+          "x": 604.4142456054688,
+          "y": 635.2711181640625,
+          "left": 553.5494384765625,
+          "top": 611.0498046875,
+          "right": 655.279052734375,
+          "bottom": 659.492431640625,
+          "w": 101.7296142578125,
+          "h": 48.442626953125,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "继续 →"
+        },
+        "title": "很久以前……",
+        "skipText": "跳过 ▶▶"
+      }
+    },
+    {
+      "name": "1c-故事继续1",
+      "at": "2026-12-06T10:35:00.829Z",
+      "data": {
+        "next": {
+          "x": 611.5,
+          "y": 613.375,
+          "left": 559,
+          "top": 588.375,
+          "right": 664,
+          "bottom": 638.375,
+          "w": 105,
+          "h": 50,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "继续 →"
+        },
+        "title": "然后，词语风暴来了"
+      }
+    },
+    {
+      "name": "1c-故事继续2",
+      "at": "2026-12-06T10:35:02.426Z",
+      "data": {
+        "next": {
+          "x": 591.7110290527344,
+          "y": 614.5050354003906,
+          "left": 520.4815673828125,
+          "top": 588.1052856445312,
+          "right": 662.9404907226562,
+          "bottom": 640.90478515625,
+          "w": 142.45892333984375,
+          "h": 52.79949951171875,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "开始冒险 ⚓"
+        },
+        "title": "你被海浪冲上了岸"
+      }
+    },
+    {
+      "name": "1d-最后一页",
+      "at": "2026-12-06T10:35:02.428Z",
+      "data": {
+        "advText": "开始冒险 ⚓",
+        "advRect": {
+          "x": 591.7110290527344,
+          "y": 614.5050354003906,
+          "left": 520.4815673828125,
+          "top": 588.1052856445312,
+          "right": 662.9404907226562,
+          "bottom": 640.90478515625,
+          "w": 142.45892333984375,
+          "h": 52.79949951171875,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "开始冒险 ⚓"
+        },
+        "card": {
+          "x": 384,
+          "y": 513.5136413574219,
+          "left": 71.18817138671875,
+          "top": 356.23602294921875,
+          "right": 696.8118286132812,
+          "bottom": 670.791259765625,
+          "w": 625.6236572265625,
+          "h": 314.55523681640625,
+          "display": "block",
+          "opacity": "0.936933",
+          "pointerEvents": "auto",
+          "text": "⚓你被海浪冲上了岸你是一个小小探险家。岛上的长者还守着最后一座词塔。捡起词之币，唤醒你的武器——让这座岛重新开口说话。跳过 ▶▶开始冒险 ⚓"
+        }
+      }
+    },
+    {
+      "name": "1e-进入游戏",
+      "at": "2026-12-06T10:35:02.949Z",
+      "data": {
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "coins": 30,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": false,
+            "coins": 0,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0,
+            "picked": {},
+            "openedChests": {}
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 0/12 · 宝箱 0/1"
+        },
+        "hasApp": true,
+        "introSeen": true
+      }
+    },
+    {
+      "name": "2-摇杆",
+      "at": "2026-12-06T10:35:13.853Z",
+      "data": {
+        "before": {
+          "display": "block",
+          "opacity": "0.45",
+          "pointerEvents": "none",
+          "rect": {
+            "x": 26,
+            "y": 854,
+            "w": 126,
+            "h": 126
+          },
+          "cls": "",
+          "knob": "none"
+        },
+        "during": {
+          "display": "block",
+          "opacity": "1",
+          "rect": {
+            "x": 60,
+            "y": 830,
+            "w": 126,
+            "h": 126
+          },
+          "cls": "active",
+          "knob": "matrix(1, 0, 0, 1, 46, 0)"
+        },
+        "after": {
+          "cls": "",
+          "opacity": "0.45"
+        },
+        "playerBefore": {
+          "x": -12,
+          "z": 12
+        },
+        "playerAfter": {
+          "x": -9.63743004063481,
+          "z": 9.63743004063481
+        },
+        "moved": 3.3411784785895047,
+        "page": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "elementAt120_890": {
+          "tag": "CANVAS",
+          "id": "",
+          "cls": ""
+        },
+        "hintVisible": true,
+        "hintText": "🧭 新手任务 · 和长者对话 · 金币 0/12 · 宝箱 0/1"
+      }
+    },
+    {
+      "name": "3-找宝箱",
+      "at": "2026-12-06T10:35:15.116Z",
+      "data": {
+        "chests": [
+          {
+            "i": 1,
+            "x": -10,
+            "z": 12,
+            "opened": false,
+            "d": 2.390228815057026
+          },
+          {
+            "i": 0,
+            "x": -9,
+            "z": 6,
+            "opened": false,
+            "d": 3.692859915731471
+          },
+          {
+            "i": 7,
+            "x": -5,
+            "z": -2,
+            "opened": false,
+            "d": 12.527391401742491
+          },
+          {
+            "i": 6,
+            "x": 2,
+            "z": 2,
+            "opened": false,
+            "d": 13.919774264558336
+          }
+        ],
+        "nearest": {
+          "i": 1,
+          "x": -10,
+          "z": 12,
+          "opened": false,
+          "d": 2.390228815057026
+        }
+      }
+    },
+    {
+      "name": "3b-开宝箱",
+      "at": "2026-12-06T10:35:20.884Z",
+      "data": {
+        "nav": {
+          "ok": true,
+          "dist": 0.04540084248216045,
+          "pos": {
+            "x": -10.001829818752107,
+            "z": 12.045363953326671
+          }
+        },
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -10.001829818752107,
+            "z": 12.045363953326671
+          },
+          "coins": 35,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": false,
+            "coins": 0,
+            "chests": 1,
+            "unlocked": false,
+            "unlockedAt": 0,
+            "picked": {},
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 0/12 · 宝箱 1/1✓"
+        },
+        "chestOpened": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "celebrate": true
+      }
+    },
+    {
+      "name": "4-找长者",
+      "at": "2026-12-06T10:35:22.005Z",
+      "data": {
+        "npc": {
+          "x": -11,
+          "z": 7
+        },
+        "distance": 5.143154784007631
+      }
+    },
+    {
+      "name": "4b-和长者说话",
+      "at": "2026-12-06T10:35:32.627Z",
+      "data": {
+        "nav": {
+          "ok": true,
+          "dist": 0.23524510150958755,
+          "pos": {
+            "x": -10.999974704609143,
+            "z": 6.7647548998503915
+          }
+        },
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -10.999974704609143,
+            "z": 6.7647548998503915
+          },
+          "coins": 36,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 1,
+            "chests": 1,
+            "unlocked": false,
+            "unlockedAt": 0,
+            "picked": {
+              "-11,7": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 1/12 · 宝箱 1/1✓"
+        },
+        "celebrate": [
+          "🪙 36🏠 Village 村庄🗺 地图🧱 建造🧱 建造放砖拆砖✕ 退出建造🧭 新手任务 · 和长者对话✓ · 金币 1/12 · 宝箱 1/1✓",
+          "🧭 新手任务 · 和长者对话✓ · 金币 1/12 · 宝箱 1/1✓"
+        ],
+        "npcTouched": true
+      }
+    },
+    {
+      "name": "5-捡金币",
+      "at": "2026-12-06T10:36:20.975Z",
+      "data": {
+        "loop": [
+          {
+            "i": 0,
+            "target": {
+              "x": -10.857142857142858,
+              "z": 3.1428571428571432,
+              "gold": false,
+              "d": 3.6247129953643715
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.19981901009199676,
+              "pos": {
+                "x": -10.999999874599538,
+                "z": 3.003144905177235
+              }
+            },
+            "now": {
+              "coins": 37,
+              "tut": 2,
+              "taken": 2
+            }
+          },
+          {
+            "i": 1,
+            "target": {
+              "x": -15,
+              "z": 3,
+              "gold": true,
+              "d": 4.000001361703804
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.30627454332032805,
+              "pos": {
+                "x": -15.306274543286133,
+                "z": 3.0000045767196304
+              }
+            },
+            "now": {
+              "coins": 41,
+              "tut": 6,
+              "taken": 4
+            }
+          },
+          {
+            "i": 2,
+            "target": {
+              "x": -15,
+              "z": 5,
+              "gold": false,
+              "d": 2.023310601219584
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.10590539950601963,
+              "pos": {
+                "x": -15.000981481656552,
+                "z": 5.1059008514521365
+              }
+            },
+            "now": {
+              "coins": 42,
+              "tut": 7,
+              "taken": 5
+            }
+          },
+          {
+            "i": 3,
+            "target": {
+              "x": -17,
+              "z": 5,
+              "gold": false,
+              "d": 2.001821677127691
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.14809217163084473,
+              "pos": {
+                "x": -17.148087230342806,
+                "z": 5.001209755238115
+              }
+            },
+            "now": {
+              "coins": 43,
+              "tut": 8,
+              "taken": 6
+            }
+          },
+          {
+            "i": 4,
+            "target": {
+              "x": -17,
+              "z": 7,
+              "gold": false,
+              "d": 2.004268512536651
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.1426572080237644,
+              "pos": {
+                "x": -17.001497642688026,
+                "z": 7.142649346537286
+              }
+            },
+            "now": {
+              "coins": 44,
+              "tut": 9,
+              "taken": 7
+            }
+          },
+          {
+            "i": 5,
+            "target": {
+              "x": -19,
+              "z": 7,
+              "gold": false,
+              "d": 2.00358691058038
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.14376682326076057,
+              "pos": {
+                "x": -19.143759196698525,
+                "z": 7.001480822435508
+              }
+            },
+            "now": {
+              "coins": 45,
+              "tut": 10,
+              "taken": 8
+            }
+          },
+          {
+            "i": 6,
+            "target": {
+              "x": -19,
+              "z": 3,
+              "gold": false,
+              "d": 4.004062372011025
+            },
+            "nav": {
+              "ok": true,
+              "dist": 0.06736051769551116,
+              "pos": {
+                "x": -18.99167834502216,
+                "z": 3.0668445166235574
+              }
+            },
+            "now": {
+              "coins": 50,
+              "tut": 14,
+              "taken": 11
+            }
+          }
+        ],
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -18.99167834502216,
+            "z": 3.0668445166235574
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "unlocked": true,
+        "chip": {
+          "x": 0,
+          "y": 0,
+          "left": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        }
+      }
+    },
+    {
+      "name": "5b-武器充能",
+      "at": "2026-12-06T10:36:23.694Z",
+      "data": {
+        "beasts": [],
+        "celebrate": []
+      }
+    },
+    {
+      "name": "6-建造按钮",
+      "at": "2026-12-06T10:36:25.750Z",
+      "data": {
+        "btn": {
+          "x": 722.4296875,
+          "y": 134,
+          "left": 686.859375,
+          "top": 112,
+          "right": 758,
+          "bottom": 156,
+          "w": 71.140625,
+          "h": 44,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "🧱 建造"
+        },
+        "page": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        }
+      }
+    },
+    {
+      "name": "6b-进入建造",
+      "at": "2026-12-06T10:36:26.579Z",
+      "data": {
+        "active": true,
+        "bar": {
+          "x": 384,
+          "y": 880.5,
+          "left": 120,
+          "top": 801,
+          "right": 648,
+          "bottom": 960,
+          "w": 528,
+          "h": 159,
+          "display": "flex",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "🧱 建造🪙50 · 块0放砖拆砖✕ 退出建造"
+        },
+        "playerBeforeTap": {
+          "x": -18.99167834502216,
+          "z": 3.0668445166235574
+        },
+        "playerAfterTap": {
+          "x": -18.99167834502216,
+          "z": 3.0668445166235574
+        },
+        "movedByTap": 0,
+        "swatches": [
+          {
+            "i": "0",
+            "x": 159,
+            "y": 871,
+            "w": 50.600006103515625,
+            "h": 50.5999755859375,
+            "sel": true
+          },
+          {
+            "i": "1",
+            "x": 209,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "2",
+            "x": 259,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "3",
+            "x": 309,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "4",
+            "x": 359,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "5",
+            "x": 409,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "6",
+            "x": 459,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "7",
+            "x": 509,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "8",
+            "x": 559,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          },
+          {
+            "i": "9",
+            "x": 609,
+            "y": 871,
+            "w": 44,
+            "h": 44,
+            "sel": false
+          }
+        ],
+        "buttons": [
+          {
+            "id": "bia-bplace",
+            "x": 174,
+            "y": 925,
+            "w": 74,
+            "h": 44,
+            "text": "放砖"
+          },
+          {
+            "id": "bia-bremove",
+            "x": 258,
+            "y": 925,
+            "w": 74,
+            "h": 44,
+            "text": "拆砖"
+          },
+          {
+            "id": "bia-bexit",
+            "x": 360.984375,
+            "y": 925,
+            "w": 111.96875,
+            "h": 42,
+            "text": "✕ 退出建造"
+          }
+        ],
+        "hint": {
+          "x": 384,
+          "y": 151.5,
+          "left": 196.7578125,
+          "top": 120,
+          "right": 571.2421875,
+          "bottom": 183,
+          "w": 374.484375,
+          "h": 63,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "🧱 自由建造：选颜色 → 走到想搭的地方 → 点「放砖」每块 1 金币，拆除返还 · 这里没有题目，随便玩！"
+        },
+        "overlappingAtBottom": {
+          "bar": {
+            "top": 801,
+            "bottom": 960,
+            "left": 120,
+            "right": 648
+          },
+          "joy": {
+            "top": 780,
+            "bottom": 906,
+            "left": 90,
+            "right": 216
+          },
+          "overlap": true
+        }
+      }
+    },
+    {
+      "name": "6c-放砖",
+      "at": "2026-12-06T10:36:29.264Z",
+      "data": {
+        "swatch": {
+          "x": 559,
+          "y": 871,
+          "w": 44,
+          "h": 44
+        },
+        "selected": {
+          "sel": 8,
+          "highlighted": "8"
+        },
+        "before": {
+          "zone": "village",
+          "player": {
+            "x": -18.99167834502216,
+            "z": 3.0668445166235574
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": true,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "after": {
+          "zone": "village",
+          "player": {
+            "x": -18.99167834502216,
+            "z": 3.0668445166235574
+          },
+          "coins": 49,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 1,
+          "buildActive": true,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "placeInfo": {
+          "built": [
+            {
+              "x": -19,
+              "y": 1,
+              "z": 4,
+              "c": 16106818
+            }
+          ],
+          "explain": ""
+        },
+        "bar": {
+          "x": 384,
+          "y": 880.5,
+          "left": 120,
+          "top": 801,
+          "right": 648,
+          "bottom": 960,
+          "w": 528,
+          "h": 159,
+          "display": "flex",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "🧱 建造🪙49 · 块1放砖拆砖✕ 退出建造"
+        }
+      }
+    },
+    {
+      "name": "6d-拆砖",
+      "at": "2026-12-06T10:36:31.639Z",
+      "data": {
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -18.99167834502216,
+            "z": 3.0668445166235574
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": true,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "built": 0
+      }
+    },
+    {
+      "name": "6e-退出建造",
+      "at": "2026-12-06T10:36:34.024Z",
+      "data": {
+        "active": false,
+        "barDisplay": "none",
+        "buildBtnText": "🧱 建造"
+      }
+    },
+    {
+      "name": "7-地图打开",
+      "at": "2026-12-06T10:36:34.917Z",
+      "data": {
+        "map": {
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "width": 768,
+            "height": 1024
+          },
+          "scrollTop": 0,
+          "scrollHeight": 1024,
+          "clientHeight": 1024,
+          "overflow": "auto",
+          "touchAction": "pan-y",
+          "buttons": [
+            {
+              "id": "bia-map-overview",
+              "text": "🖼 看全岛",
+              "x": 583.234375,
+              "y": 39.5,
+              "w": 101.625,
+              "h": 43
+            },
+            {
+              "id": "bia-map-back",
+              "text": "← 回到小岛",
+              "x": 695.6875,
+              "y": 40.5,
+              "w": 112.625,
+              "h": 39
+            }
+          ],
+          "cards": [
+            {
+              "zone": "village",
+              "id": "",
+              "text": "Village 村庄修墙补完形，重建家园可探索",
+              "x": 103.5,
+              "y": 162,
+              "w": 175,
+              "h": 170,
+              "locked": false
+            },
+            {
+              "zone": "forest",
+              "id": "",
+              "text": "Forest 森林语法爬行者出没可探索",
+              "x": 290.5,
+              "y": 162,
+              "w": 175,
+              "h": 170,
+              "locked": false
+            },
+            {
+              "zone": "beach",
+              "id": "",
+              "text": "Beach 海滩听发音选意思需 5 ⭐",
+              "x": 477.5,
+              "y": 162,
+              "w": 175,
+              "h": 170,
+              "locked": true
+            },
+            {
+              "zone": "cave",
+              "id": "",
+              "text": "Cave 洞穴拼写兽巢穴需 10 ⭐",
+              "x": 664.5,
+              "y": 162,
+              "w": 175,
+              "h": 170,
+              "locked": true
+            },
+            {
+              "zone": "lab",
+              "id": "",
+              "text": "Lab 实验室科学幽灵出没需 15 ⭐",
+              "x": 103.5,
+              "y": 354.5,
+              "w": 175,
+              "h": 191,
+              "locked": true
+            },
+            {
+              "zone": "snow",
+              "id": "",
+              "text": "Snow 雪山雪峰同义词僵尸需 20 ⭐",
+              "x": 290.5,
+              "y": 354.5,
+              "w": 175,
+              "h": 191,
+              "locked": true
+            },
+            {
+              "zone": "volcano",
+              "id": "",
+              "text": "Volcano 火山Boss 阅读魔龙需 35 ⭐",
+              "x": 477.5,
+              "y": 354.5,
+              "w": 175,
+              "h": 191,
+              "locked": true
+            },
+            {
+              "id": "bia-towercard",
+              "text": "🗼 词兽之塔限时闯塔 · 混合题型模拟考需 20 ⭐",
+              "x": 664.5,
+              "y": 354.5,
+              "w": 175,
+              "h": 191,
+              "locked": true
+            }
+          ]
+        },
+        "page": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "state": {
+          "zone": "village",
+          "player": {
+            "x": -18.99167834502216,
+            "z": 3.0668445166235574
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "playerBeforeTap": {
+          "x": -18.99167834502216,
+          "z": 3.0668445166235574
+        },
+        "playerAfterTap": {
+          "x": -18.99167834502216,
+          "z": 3.0668445166235574
+        },
+        "movedByTap": 0
+      }
+    },
+    {
+      "name": "7b-地图滑动",
+      "at": "2026-12-06T10:36:38.247Z",
+      "data": {
+        "before": 0,
+        "after": {
+          "top": 0,
+          "pageY": 0,
+          "scale": 1
+        },
+        "mapHeight": 1024,
+        "clientHeight": 1024
+      }
+    },
+    {
+      "name": "7b2-地图小屏滚动",
+      "at": "2026-12-06T10:36:48.236Z",
+      "data": {
+        "before": {
+          "scrollTop": 0,
+          "scrollHeight": 700,
+          "clientHeight": 700,
+          "touchAction": "pan-y",
+          "pageY": 0,
+          "scale": 1
+        },
+        "after": {
+          "scrollTop": 0,
+          "scrollHeight": 700,
+          "clientHeight": 700,
+          "pageY": 0,
+          "scale": 1
+        },
+        "scrolled": false
+      }
+    },
+    {
+      "name": "7c-看全岛",
+      "at": "2026-12-06T10:36:56.159Z",
+      "data": {
+        "ov": {
+          "box": {
+            "w": 729.90625,
+            "h": 526.625,
+            "top": 248.6875,
+            "bottom": 775.3125
+          },
+          "canvas": {
+            "w": 706.546875,
+            "h": 392.625
+          },
+          "close": {
+            "x": 691.421875,
+            "y": 282.1875,
+            "w": 79.0625,
+            "h": 39
+          }
+        },
+        "alert": true,
+        "page": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        }
+      }
+    },
+    {
+      "name": "7d-关全岛",
+      "at": "2026-12-06T10:36:58.090Z",
+      "data": {
+        "closed": true
+      }
+    },
+    {
+      "name": "8-森林卡片",
+      "at": "2026-12-06T10:36:58.345Z",
+      "data": {
+        "forestCard": {
+          "x": 290.5,
+          "y": 162,
+          "w": 175,
+          "h": 170,
+          "locked": false,
+          "text": "Forest 森林语法爬行者出没可探索"
+        },
+        "unlocked": true
+      }
+    },
+    {
+      "name": "8b-进森林",
+      "at": "2026-12-06T10:36:59.850Z",
+      "data": {
+        "state": {
+          "zone": "forest",
+          "player": {
+            "x": -8,
+            "z": -5
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "beasts": [
+          {
+            "i": 0,
+            "kind": "creeper",
+            "dormant": false,
+            "x": -11.158812118139085,
+            "z": -6.580170403785551,
+            "d": 3.5320012036665736,
+            "state": "chase"
+          },
+          {
+            "i": 1,
+            "kind": "creeper",
+            "dormant": false,
+            "x": -8.017284645936163,
+            "z": -11.412803168154941,
+            "d": 6.412826462058925,
+            "state": "wander"
+          },
+          {
+            "i": 2,
+            "kind": "creeper",
+            "dormant": false,
+            "x": -4.84123658631414,
+            "z": -6.579847904640474,
+            "d": 3.531813373528851,
+            "state": "chase"
+          }
+        ],
+        "mapClosed": true
+      }
+    },
+    {
+      "name": "8c-战斗开始",
+      "at": "2026-12-06T10:37:06.183Z",
+      "data": {
+        "battleOn": true,
+        "state": {
+          "zone": "forest",
+          "player": {
+            "x": -8,
+            "z": -5
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": true,
+          "qpanel": true,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "qpanel": {
+          "x": 384,
+          "y": 853.855712890625,
+          "left": 49,
+          "top": 723.957275390625,
+          "right": 719,
+          "bottom": 983.754150390625,
+          "w": 670,
+          "h": 259.796875,
+          "display": "block",
+          "opacity": "0.970531",
+          "pointerEvents": "auto",
+          "text": "Grammar Creeper 语法爬行者 · 语法引信13.8sThe letter ___ by the postman every morning.deliversis delivereddel"
+        },
+        "question": {
+          "id": "g-19",
+          "type": "grammar",
+          "answer": 1,
+          "options": [
+            "delivers",
+            "is delivered",
+            "delivered",
+            "delivering"
+          ],
+          "hp": 3,
+          "fuse": 13.833399999999992
+        }
+      }
+    },
+    {
+      "name": "8d-答题面板尺寸",
+      "at": "2026-12-06T10:37:07.832Z",
+      "data": {
+        "tiles": [
+          {
+            "i": 0,
+            "text": "delivers",
+            "left": 64,
+            "top": 840.046875,
+            "x": 222,
+            "y": 870.046875,
+            "w": 316,
+            "h": 60,
+            "cls": "bia-tile"
+          },
+          {
+            "i": 1,
+            "text": "is delivered",
+            "left": 388,
+            "top": 840.046875,
+            "x": 546,
+            "y": 870.046875,
+            "w": 316,
+            "h": 60,
+            "cls": "bia-tile"
+          },
+          {
+            "i": 2,
+            "text": "delivered",
+            "left": 64,
+            "top": 908.046875,
+            "x": 222,
+            "y": 938.046875,
+            "w": 316,
+            "h": 60,
+            "cls": "bia-tile"
+          },
+          {
+            "i": 3,
+            "text": "delivering",
+            "left": 388,
+            "top": 908.046875,
+            "x": 546,
+            "y": 938.046875,
+            "w": 316,
+            "h": 60,
+            "cls": "bia-tile"
+          }
+        ],
+        "q": {
+          "answer": 1,
+          "hp": 3,
+          "type": "grammar"
+        },
+        "panel": {
+          "x": 384,
+          "y": 853.1484375,
+          "left": 49,
+          "top": 723.25,
+          "right": 719,
+          "bottom": 983.046875,
+          "w": 670,
+          "h": 259.796875,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "Grammar Creeper 语法爬行者 · 语法引信13.3sThe letter ___ by the postman every morning.deliversis delivereddel"
+        },
+        "overlapHud": {
+          "panel": {
+            "top": 723.25,
+            "bottom": 983.046875
+          },
+          "joy": {
+            "top": 780,
+            "bottom": 906
+          },
+          "overlap": true
+        }
+      }
+    },
+    {
+      "name": "8e-点错词块",
+      "at": "2026-12-06T10:37:10.772Z",
+      "data": {
+        "clicked": {
+          "i": 0,
+          "text": "delivers",
+          "left": 64,
+          "top": 840.046875,
+          "x": 222,
+          "y": 870.046875,
+          "w": 316,
+          "h": 60,
+          "cls": "bia-tile"
+        },
+        "before": {
+          "hp": 3,
+          "hearts": 5,
+          "stats": {}
+        },
+        "after": {
+          "hp": 3,
+          "hearts": 5,
+          "bad": 0,
+          "explain": "💡 信被递送，一般现在时被动 is delivered。",
+          "page": {
+            "y": 0,
+            "scale": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "8f-点对词块#1",
+      "at": "2026-12-06T10:37:13.633Z",
+      "data": {
+        "tile": {
+          "answer": 1,
+          "x": 546,
+          "y": 821.046875,
+          "hp": 3,
+          "type": "grammar",
+          "text": "is delivered"
+        },
+        "before": {
+          "hp": 3,
+          "stars": 0,
+          "coins": 50
+        },
+        "after": {
+          "hp": 2,
+          "ok": 1,
+          "stats": {
+            "grammar": {
+              "right": 1,
+              "wrong": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8f-点对词块#2",
+      "at": "2026-12-06T10:37:20.033Z",
+      "data": {
+        "tile": {
+          "answer": 2,
+          "x": 222,
+          "y": 938.046875,
+          "hp": 2,
+          "type": "grammar",
+          "text": "Could"
+        },
+        "before": {
+          "hp": 2,
+          "stars": 0,
+          "coins": 50
+        },
+        "after": {
+          "hp": 1,
+          "ok": 1,
+          "stats": {
+            "grammar": {
+              "right": 2,
+              "wrong": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8f-点对词块#3",
+      "at": "2026-12-06T10:37:26.197Z",
+      "data": {
+        "tile": {
+          "answer": 2,
+          "x": 222,
+          "y": 938.046875,
+          "hp": 1,
+          "type": "grammar",
+          "text": "or"
+        },
+        "before": {
+          "hp": 1,
+          "stars": 0,
+          "coins": 50
+        },
+        "after": {
+          "hp": 0,
+          "ok": 1,
+          "stats": {
+            "grammar": {
+              "right": 3,
+              "wrong": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "8g-战斗结算",
+      "at": "2026-12-06T10:37:28.592Z",
+      "data": {
+        "victory": {
+          "text": "🏆 Victory!🪙 +10 金币⭐ +1 星星✨ +12 XP继续冒险",
+          "button": {
+            "x": 383.984375,
+            "y": 594.609375,
+            "w": 126,
+            "h": 50
+          }
+        },
+        "state": {
+          "zone": "forest",
+          "player": {
+            "x": -8,
+            "z": -5
+          },
+          "coins": 50,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": true,
+          "qpanel": true,
+          "story": false,
+          "victory": true,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        }
+      }
+    },
+    {
+      "name": "8h-继续冒险",
+      "at": "2026-12-06T10:37:31.368Z",
+      "data": {
+        "state": {
+          "zone": "forest",
+          "player": {
+            "x": -8,
+            "z": -5
+          },
+          "coins": 60,
+          "stars": 1,
+          "hearts": 6,
+          "tut": {
+            "npc": true,
+            "coins": 14,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796553375733,
+            "picked": {
+              "-11,7": 1,
+              "-11,5": 1,
+              "-14,3": 1,
+              "-16,3": 1,
+              "-15,4": 1,
+              "-16,5": 1,
+              "-17,6": 1,
+              "-18,7": 1,
+              "-17,2": 1,
+              "-18,2": 1
+            },
+            "openedChests": {
+              "-10,12": 1
+            }
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": false,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 12/12✓ · 宝箱 1/1✓"
+        },
+        "qpanel": false,
+        "victory": false
+      }
+    },
+    {
+      "name": "9-页面手势",
+      "at": "2026-12-06T10:37:38.341Z",
+      "data": {
+        "before": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "afterOneFinger": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "afterPinch": {
+          "y": 0,
+          "x": 0,
+          "scale": 1,
+          "iw": 768,
+          "ih": 1024,
+          "vw": 768,
+          "vh": 1024,
+          "dpr": 2
+        },
+        "scrollStayed": true,
+        "scaleStayed": true
+      }
+    },
+    {
+      "name": "10-按钮尺寸",
+      "at": "2026-12-06T10:37:39.644Z",
+      "data": {
+        "sizes": [
+          {
+            "name": "建造",
+            "sel": "#bia-buildbtn",
+            "w": 71.140625,
+            "h": 44,
+            "left": 686.859375,
+            "top": 112,
+            "text": "🧱 建造"
+          },
+          {
+            "name": "地图",
+            "sel": ".bia-mapbtn",
+            "w": 71.140625,
+            "h": 44,
+            "left": 686.859375,
+            "top": 54,
+            "text": "🗺 地图"
+          },
+          {
+            "name": "答题词块",
+            "sel": ".bia-tile",
+            "w": 316,
+            "h": 60,
+            "left": 64,
+            "top": 840.046875,
+            "text": "beautiful"
+          }
+        ]
+      }
+    },
+    {
+      "name": "11-跳过故事",
+      "at": "2026-12-06T10:37:43.603Z",
+      "data": {
+        "skipRect": {
+          "x": 144.94102478027344,
+          "y": 635.2689514160156,
+          "left": 112.71881103515625,
+          "top": 625.0958862304688,
+          "right": 177.16323852539062,
+          "bottom": 645.4420166015625,
+          "w": 64.44442749023438,
+          "h": 20.34613037109375,
+          "display": "block",
+          "opacity": "1",
+          "pointerEvents": "auto",
+          "text": "跳过 ▶▶"
+        },
+        "before": {
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "coins": 30,
+          "stars": 0,
+          "hearts": 5,
+          "tut": {
+            "npc": false,
+            "coins": 0,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0,
+            "picked": {},
+            "openedChests": {}
+          },
+          "built": 0,
+          "buildActive": false,
+          "mapOpen": false,
+          "battle": false,
+          "qpanel": false,
+          "story": true,
+          "victory": false,
+          "scrollY": 0,
+          "scale": 1,
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 0/12 · 宝箱 0/1"
+        },
+        "gone": true,
+        "introSeen": true,
+        "game": true
+      }
+    },
+    {
+      "name": "完成",
+      "at": "2026-12-06T10:37:44.742Z",
+      "data": {
+        "exceptions": 0,
+        "consoleErrors": 0,
+        "screenshots": 29,
+        "hashesStable": true
+      }
+    }
+  ],
+  "exceptions": [],
+  "console": [],
+  "log": [
+    {
+      "level": "warning",
+      "source": "other",
+      "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+      "url": "http://127.0.0.1:8418/"
+    },
+    {
+      "level": "warning",
+      "source": "other",
+      "text": "<meta name=\"apple-mobile-web-app-capable\" content=\"yes\"> is deprecated. Please include <meta name=\"mobile-web-app-capable\" content=\"yes\">",
+      "url": "http://127.0.0.1:8418/"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "kid-01-start",
+      "file": "tests/qa-kid-shots/kid-01-start.png",
+      "at": "2026-12-06T10:34:55.099Z"
+    },
+    {
+      "name": "kid-02-story",
+      "file": "tests/qa-kid-shots/kid-02-story.png",
+      "at": "2026-12-06T10:34:59.458Z"
+    },
+    {
+      "name": "kid-03-story2",
+      "file": "tests/qa-kid-shots/kid-03-story2.png",
+      "at": "2026-12-06T10:35:01.701Z"
+    },
+    {
+      "name": "kid-04-game-start",
+      "file": "tests/qa-kid-shots/kid-04-game-start.png",
+      "at": "2026-12-06T10:35:04.094Z"
+    },
+    {
+      "name": "kid-05-joystick-held",
+      "file": "tests/qa-kid-shots/kid-05-joystick-held.png",
+      "at": "2026-12-06T10:35:12.830Z"
+    },
+    {
+      "name": "kid-06-after-walk",
+      "file": "tests/qa-kid-shots/kid-06-after-walk.png",
+      "at": "2026-12-06T10:35:15.113Z"
+    },
+    {
+      "name": "kid-07-before-chest",
+      "file": "tests/qa-kid-shots/kid-07-before-chest.png",
+      "at": "2026-12-06T10:35:16.382Z"
+    },
+    {
+      "name": "kid-08-chest-open",
+      "file": "tests/qa-kid-shots/kid-08-chest-open.png",
+      "at": "2026-12-06T10:35:22.004Z"
+    },
+    {
+      "name": "kid-09-elder",
+      "file": "tests/qa-kid-shots/kid-09-elder.png",
+      "at": "2026-12-06T10:35:33.826Z"
+    },
+    {
+      "name": "kid-10-coins-unlocked",
+      "file": "tests/qa-kid-shots/kid-10-coins-unlocked.png",
+      "at": "2026-12-06T10:36:22.283Z"
+    },
+    {
+      "name": "kid-11-unlock-ceremony",
+      "file": "tests/qa-kid-shots/kid-11-unlock-ceremony.png",
+      "at": "2026-12-06T10:36:24.945Z"
+    },
+    {
+      "name": "kid-12-build-open",
+      "file": "tests/qa-kid-shots/kid-12-build-open.png",
+      "at": "2026-12-06T10:36:27.728Z"
+    },
+    {
+      "name": "kid-13-build-placed",
+      "file": "tests/qa-kid-shots/kid-13-build-placed.png",
+      "at": "2026-12-06T10:36:30.439Z"
+    },
+    {
+      "name": "kid-14-build-removed",
+      "file": "tests/qa-kid-shots/kid-14-build-removed.png",
+      "at": "2026-12-06T10:36:32.939Z"
+    },
+    {
+      "name": "kid-15-map",
+      "file": "tests/qa-kid-shots/kid-15-map.png",
+      "at": "2026-12-06T10:36:36.597Z"
+    },
+    {
+      "name": "kid-16-map-scrolled",
+      "file": "tests/qa-kid-shots/kid-16-map-scrolled.png",
+      "at": "2026-12-06T10:36:38.589Z"
+    },
+    {
+      "name": "kid-16b-map-scroll-small",
+      "file": "tests/qa-kid-shots/kid-16b-map-scroll-small.png",
+      "at": "2026-12-06T10:36:54.184Z"
+    },
+    {
+      "name": "kid-17-overview",
+      "file": "tests/qa-kid-shots/kid-17-overview.png",
+      "at": "2026-12-06T10:36:57.446Z"
+    },
+    {
+      "name": "kid-18-forest",
+      "file": "tests/qa-kid-shots/kid-18-forest.png",
+      "at": "2026-12-06T10:37:04.411Z"
+    },
+    {
+      "name": "kid-19-battle",
+      "file": "tests/qa-kid-shots/kid-19-battle.png",
+      "at": "2026-12-06T10:37:07.828Z"
+    },
+    {
+      "name": "kid-20-battle-tiles",
+      "file": "tests/qa-kid-shots/kid-20-battle-tiles.png",
+      "at": "2026-12-06T10:37:09.594Z"
+    },
+    {
+      "name": "kid-21-wrong-tile",
+      "file": "tests/qa-kid-shots/kid-21-wrong-tile.png",
+      "at": "2026-12-06T10:37:12.154Z"
+    },
+    {
+      "name": "kid-22-correct-1",
+      "file": "tests/qa-kid-shots/kid-22-correct-1.png",
+      "at": "2026-12-06T10:37:15.035Z"
+    },
+    {
+      "name": "kid-22-correct-2",
+      "file": "tests/qa-kid-shots/kid-22-correct-2.png",
+      "at": "2026-12-06T10:37:21.433Z"
+    },
+    {
+      "name": "kid-22-correct-3",
+      "file": "tests/qa-kid-shots/kid-22-correct-3.png",
+      "at": "2026-12-06T10:37:27.379Z"
+    },
+    {
+      "name": "kid-23-victory",
+      "file": "tests/qa-kid-shots/kid-23-victory.png",
+      "at": "2026-12-06T10:37:29.770Z"
+    },
+    {
+      "name": "kid-24-after-battle",
+      "file": "tests/qa-kid-shots/kid-24-after-battle.png",
+      "at": "2026-12-06T10:37:32.591Z"
+    },
+    {
+      "name": "kid-25-after-gesture",
+      "file": "tests/qa-kid-shots/kid-25-after-gesture.png",
+      "at": "2026-12-06T10:37:39.641Z"
+    },
+    {
+      "name": "kid-26-skip-result",
+      "file": "tests/qa-kid-shots/kid-26-skip-result.png",
+      "at": "2026-12-06T10:37:44.741Z"
+    }
+  ],
+  "hashesAfter": [
+    "5143bf364038 index.html",
+    "95b002ece732 js/game/world.js",
+    "3e8ec8be9002 js/game/battleui.js",
+    "844ba4d374d7 js/game/app.js",
+    "e85c2047bc9d js/game/mapui.js",
+    "64b5dc67a30f js/game/build.js",
+    "aa7a2e6edc27 js/game/story.js",
+    "c434e65c0c16 js/game/onboard.js"
+  ],
+  "summary": {
+    "exceptions": 0,
+    "consoleErrors": 0,
+    "screenshots": 29,
+    "hashesStable": true
+  },
+  "endedAt": "2026-12-06T10:37:44.744Z"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "jersey-games",
+  "private": true,
+  "description": "小游戏工作区：每个游戏一个独立目录，共享测试/构建/部署工具链",
+  "scripts": {
+    "test": "cd games/block-island && node --test tests/*.test.js",
+    "e2e": "cd games/block-island && node tests/run-e2e.cjs",
+    "test:all": "npm test && npm run e2e",
+    "build": "node games/block-island/tools/build-single-file.cjs",
+    "deploy": "bash games/block-island/tools/deploy-gh-pages.sh"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}

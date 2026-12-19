@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>守望谷 · Lexicon Keeper</title>
+<style>
+  html,body{margin:0;height:100%;background:#0a0f1a;font-family:"PingFang SC",sans-serif;color:#e8eef7;touch-action:manipulation}
+  #app{max-width:820px;margin:0 auto;padding:0 12px;min-height:100vh;display:flex;flex-direction:column}
+  .screen{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+  .screen.on{display:flex}
+  .brand{font-size:34px;font-weight:900;letter-spacing:6px;color:#FFD84D;text-shadow:0 3px 18px rgba(255,216,77,.35)}
+  .hook{font-size:16px;color:#c9d6e8;line-height:1.8;max-width:26em}
+  .hook b{color:#8FD0EC}
+  .ghostbtn{display:inline-block;min-width:220px;padding:16px 26px;font-size:19px;font-weight:800;background:#3E9B4F;color:#fff;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;cursor:pointer;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .ghostbtn:active{transform:scale(0.97)}
+  .ghostbtn:active{transform:translate(2px,2px);box-shadow:none}
+  .ghostbtn.sub{background:#22344a;color:#cfe4ff;box-shadow:4px 4px 0 #06101c;font-size:15px;min-width:180px;padding:12px 20px}
+  .veraport{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2c4460,#141f30);border:3px solid #456;display:flex;align-items:center;justify-content:center;font-size:48px}
+  .veraline{font-size:19px;font-weight:700;line-height:1.7;max-width:24em;min-height:3.4em}
+  .verasub{font-size:12.5px;color:#8fa3b8}
+  .map{width:100%;max-width:640px;position:relative}
+  .map canvas{width:100%;height:auto;display:block;border:3px solid #000;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .fronts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .front{min-width:150px;padding:14px 12px;background:#1d2f45;border:3px solid #345;border-radius:12px;cursor:pointer;transition:transform .12s}
+  @media (hover:hover) and (pointer:fine){ .front:hover{transform:translateY(-3px)} }
+  .front .ico{font-size:26px}
+  .front .nm{font-size:15px;font-weight:800;margin-top:4px}
+  .front .ds{font-size:11.5px;color:#8fa3b8;margin-top:2px}
+  .fronts-lock{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px;opacity:.45}
+  .note{font-size:11.5px;color:#8fa3b8;margin-top:10px}
+  .stamp{font-size:12px;color:#FFD84D;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 屏 1:标题(5 秒目标:我是谁/按哪开始) -->
+  <div class="screen" id="scr-title">
+    <div class="brand">守 望 谷</div>
+    <div class="hook">词语正在从这座山谷<b>消失</b>。<br>而你还认得它们。</div>
+    <button class="ghostbtn" id="btnStart">成为守望者</button>
+    <div class="note">一晚一程 · 约 6-12 分钟 · 无金币无抽卡,玩到故事讲完</div>
+  </div>
+
+  <!-- 屏 2:导师(5 秒目标:维拉帮我,但不代打) -->
+  <div class="screen" id="scr-vera">
+    <div class="veraport">📚</div>
+    <div class="veraline" id="veraLine"></div>
+    <div class="verasub">—— 维拉,守望谷最后的图书管理员</div>
+    <button class="ghostbtn" id="btnToMap">接过徽记</button>
+    <button class="ghostbtn sub" id="btnSkipVera" style="margin-top:0">跳过 ⏭</button>
+  </div>
+
+  <!-- 屏 3:章节地图(5 秒目标:下一步点哪——唯一高亮) -->
+  <div class="screen" id="scr-map">
+    <div class="map"><canvas id="mapCv" width="640" height="300"></canvas></div>
+    <div class="stamp" id="mapStamp"></div>
+    <div class="fronts" id="fronts"></div>
+    <div class="fronts-lock" id="frontsLock"></div>
+    <div class="note">今晚最多走两程。每程结束就是休息,不是被切断。</div>
+    <button class="ghostbtn sub" id="btnQuit">👋 今晚不玩了</button>
+  </div>
+
+</div>
+<script>
+'use strict';
+/* 守望谷统一外壳 R2(hash 路由;战线载入 dist/<game>/ 的整页跳转保 e2e 兼容)
+ * 架构依据 role-gamedesign2:每屏 5 秒目标;线性主干+章内三战线自选;
+ * 地图叙事 ≤25 字,lore hotspot ≤1;过地图后首学习动作 ≤60s(e2e 断言)。
+ * 外壳状态:world.save.v1(版本化存档,红队防崩措施 3)
+ */
+var FRONT = [
+  { key: 'spell',    ico: '🏹', nm: '拼写战线',  ds: '把词拼回来,击退词兽', url: '../spell-fortress/index.html' },
+  { key: 'detective', ico: '🔍', nm: '侦探事务所', ds: '读证词,找回真相',     url: '../detective-case/index.html' },
+  { key: 'grammar',  ico: '🧩', nm: '语法神庙',  ds: '重排句子,解开机关',     url: '../grammar-blocks/index.html' },
+  { key: 'ledger',   ico: '🧮', nm: '雾中账房',  ds: '多步算术,找回数量',     url: '../ledger-math/index.html' }
+];
+var SAVE_KEY = 'world.save.v1';
+function loadSave(){
+  try { var v = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (v && v.version === 1) return v; } catch (e) {}
+  return { version: 1, chapter: 1, visited: {}, lastFront: null };
+}
+function save(v){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch (e) {} }
+var SAVE = loadSave();
+
+function show(id){
+  ['scr-title', 'scr-vera', 'scr-map'].forEach(function(s){ document.getElementById(s).className = 'screen' + (s === id ? ' on' : ''); });
+}
+
+/* 屏 1 → 屏 2:开场白(维拉 2 句,总 ≤15s) */
+var VERA_LINES = [
+  '字没丢,是记忆被拿走了。还没忘光的,只有你。',
+  '徽记给你。它认得你的手。'
+];
+var veraIdx = 0;
+document.getElementById('btnStart').onclick = function(){
+  veraIdx = 0;
+  document.getElementById('veraLine').textContent = VERA_LINES[0];
+  document.getElementById('veraLine').style.cursor = 'pointer';
+  show('scr-vera');
+  // R4(玩家复测):第二句 4s 自动,点击台词立即换——不再干等 7s
+  var adv = function(){
+    if (veraIdx === 0) { veraIdx = 1; document.getElementById('veraLine').textContent = VERA_LINES[1]; }
+  };
+  document.getElementById('veraLine').onclick = adv;
+  setTimeout(adv, 4000);
+};
+document.getElementById('btnSkipVera').onclick = function(){ show('scr-map'); };
+document.getElementById('btnToMap').onclick = function(){ show('scr-map'); };
+
+/* 屏 3:地图(单路径山谷;当前章高亮;远处灰影可看不可点) */
+var mc = document.getElementById('mapCv'), mx = mc.getContext('2d');
+function drawMap(){
+  var W = 640, H = 300;
+  var sky = mx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#0e1622'); sky.addColorStop(1, '#1c2f45');
+  mx.fillStyle = sky; mx.fillRect(0, 0, W, H);
+  // 星
+  for (var i = 0; i < 40; i++) { mx.globalAlpha = 0.2 + Math.random() * 0.6; mx.fillStyle = '#cfe4ff'; mx.fillRect(Math.random() * W, Math.random() * H * 0.5, 1.5, 1.5); }
+  mx.globalAlpha = 1;
+  // 谷地曲线
+  mx.fillStyle = '#152238';
+  mx.beginPath(); mx.moveTo(0, H);
+  for (var x = 0; x <= W; x += 16) mx.lineTo(x, H * 0.72 - Math.abs(Math.sin(x / 180)) * 60);
+  mx.lineTo(W, H); mx.closePath(); mx.fill();
+  // 路径:1→2→3 三个据点(当前章亮)
+  var spots = [ { x: 110, y: 205 }, { x: 320, y: 175 }, { x: 530, y: 205 } ];
+  mx.strokeStyle = '#3a5170'; mx.lineWidth = 4; mx.setLineDash([10, 8]);
+  mx.beginPath(); mx.moveTo(spots[0].x, spots[0].y); mx.quadraticCurveTo(210, 120, spots[1].x, spots[1].y); mx.quadraticCurveTo(430, 250, spots[2].x, spots[2].y); mx.stroke();
+  mx.setLineDash([]);
+  var names = ['第 1 章 · 雾起', '第 2 章 · 寻名', '第 3 章 · 归还'];
+  for (var k = 0; k < 3; k++) {
+    var cur = (k + 1) === SAVE.chapter;
+    mx.beginPath(); mx.arc(spots[k].x, spots[k].y, cur ? 22 : 14, 0, 6.29);
+    mx.fillStyle = cur ? '#FFD84D' : '#2c3f58'; mx.fill();
+    mx.strokeStyle = '#0a0f1a'; mx.lineWidth = 3; mx.stroke();
+    mx.fillStyle = cur ? '#FFD84D' : '#57708f'; mx.font = 'bold 13px sans-serif'; mx.textAlign = 'center';
+    mx.fillText(names[k], spots[k].x, spots[k].y - 32);
+    if (cur) { mx.fillStyle = '#8FD0EC'; mx.font = '11px sans-serif'; mx.fillText('今晚从这里', spots[k].x, spots[k].y + 40); }
+  }
+  // 远处灰影(lore hotspot,可看不可点)
+  mx.globalAlpha = 0.5; mx.fillStyle = '#32455e';
+  mx.beginPath(); mx.ellipse(500, 70, 46, 18, -0.2, 0, 6.29); mx.fill();
+  mx.globalAlpha = 1;
+  mx.fillStyle = '#57708f'; mx.font = '10.5px sans-serif'; mx.textAlign = 'right';
+  mx.fillText('雾蚀的深处(第 3 章后可去)', 628, 92);
+}
+/* 战线卡(章内自选;访问状态点亮;未访=可点,已访=可再玩同内容) */
+function renderFronts(){
+  var box = document.getElementById('fronts');
+  box.innerHTML = FRONT.map(function(f, i){
+    var visited = SAVE.visited[f.key];
+    return '<div class="front" data-i="' + i + '"><div class="ico">' + f.ico + (visited ? ' <span style="font-size:11px;color:#B6E3A8">✓ 已走过</span>' : '') + '</div><div class="nm">' + f.nm + '</div><div class="ds">' + f.ds + '</div></div>';
+  }).join('');
+  box.querySelectorAll('.front').forEach(function(el){
+    el.onclick = function(){
+      var f = FRONT[+el.dataset.i];
+      SAVE.visited[f.key] = true; SAVE.lastFront = f.key; save(SAVE);
+      location.href = f.url + '#front=' + f.key + '&chapter=' + SAVE.chapter;
+    };
+  });
+  document.getElementById('mapStamp').textContent = '现在是第 ' + SAVE.chapter + ' 章 · 走过 ' + Object.keys(SAVE.visited).length + '/' + FRONT.length + ' 条战线';
+}
+document.getElementById('btnQuit').onclick = function(){
+  document.getElementById('app').innerHTML = '<div class="screen on"><div class="brand" style="font-size:26px">👋 今晚到这里</div><div class="hook">守望谷的书会等你。明天见。</div></div>';
+};
+
+/* R8:章节推进——三战线全走完 → chapter+1(与胜负/成绩脱钩;每会话≤2 章由家长执行,外壳只提供事实)
+ * 推进幂等:推章后 visited 重置(新一章的三战线重新可探)。 */
+function advanceChapterIfNeeded(){
+  var all = FRONT.every(function(f){ return SAVE.visited[f.key]; });
+  if (all && SAVE.chapter < 3) {
+    SAVE.chapter++;
+    SAVE.visited = {};
+    save(SAVE);
+    return true;
+  }
+  return false;
+}
+(function route(){
+  var h = location.hash || '';
+  if (h.indexOf('#game=') === 0) {
+    var key = h.slice(6);
+    var f = FRONT.find(function(x){ return x.key === key; });
+    if (f) { location.replace(f.url + '#front=' + f.key + '&chapter=' + SAVE.chapter); return; }
+  }
+  if (h === '#map') { drawMap(); renderFronts(); show('scr-map'); return; }
+  show('scr-title');
+})();
+advanceChapterIfNeeded();
+drawMap(); renderFronts();
+</script>
+</body>
+</html>

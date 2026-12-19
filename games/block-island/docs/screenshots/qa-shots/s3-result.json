@@ -1,0 +1,1810 @@
+{
+  "stage": 3,
+  "startedAt": "2026-12-05T08:52:07.076Z",
+  "checks": {
+    "刷新前：新手期未解锁，长者/宝箱/金币进度已产生": {
+      "ok": true,
+      "detail": {
+        "npc": true,
+        "coins": 3,
+        "chests": 1,
+        "unlocked": false,
+        "unlockedAt": 0
+      }
+    },
+    "中途刷新：故事卡不再出现（introSeen 持久化）": {
+      "ok": true,
+      "detail": {
+        "story": false
+      }
+    },
+    "中途刷新：长老/金币/宝箱进度保留（不重置）": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "npc": true,
+          "coins": 3,
+          "chests": 1,
+          "unlocked": false,
+          "unlockedAt": 0
+        },
+        "after": {
+          "npc": true,
+          "coins": 5,
+          "chests": 1,
+          "unlocked": false,
+          "unlockedAt": 0
+        },
+        "coinDelta": 2
+      }
+    },
+    "中途刷新：仍未解锁": {
+      "ok": true,
+      "detail": {
+        "npc": true,
+        "coins": 5,
+        "chests": 1,
+        "unlocked": false,
+        "unlockedAt": 0
+      }
+    },
+    "中途刷新：词兽仍全部沉睡": {
+      "ok": true,
+      "detail": {
+        "zone": "forest",
+        "beasts": [
+          {
+            "dormant": true,
+            "dead": false
+          },
+          {
+            "dormant": true,
+            "dead": false
+          },
+          {
+            "dormant": true,
+            "dead": false
+          }
+        ]
+      }
+    },
+    "刷新后已捡金币在同坐标重新出现": {
+      "ok": true,
+      "detail": [
+        {
+          "x": -15,
+          "z": 9
+        }
+      ]
+    },
+    "刷新后已开宝箱在同坐标重新出现": {
+      "ok": true,
+      "detail": [
+        {
+          "x": -9,
+          "z": 6
+        }
+      ]
+    },
+    "中途刷新后仍能正常完成三任务并解锁": {
+      "ok": true,
+      "detail": {
+        "npc": true,
+        "coins": 10,
+        "chests": 1,
+        "unlocked": true,
+        "unlockedAt": 1796460749033
+      }
+    },
+    "解锁后刷新：解锁状态保留": {
+      "ok": true,
+      "detail": {
+        "npc": true,
+        "coins": 10,
+        "chests": 1,
+        "unlocked": true,
+        "unlockedAt": 1796460749033
+      }
+    },
+    "解锁后刷新：新手任务卡保持隐藏": {
+      "ok": true,
+      "detail": {
+        "display": "none",
+        "text": ""
+      }
+    },
+    "解锁后刷新：进森林词兽已苏醒": {
+      "ok": true,
+      "detail": {
+        "zone": "forest",
+        "beasts": [
+          {
+            "dormant": false,
+            "dead": false
+          },
+          {
+            "dormant": false,
+            "dead": false
+          },
+          {
+            "dormant": false,
+            "dead": false
+          }
+        ]
+      }
+    },
+    "未达星星门槛时 enterZone 返回 false": {
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "zone": "village",
+        "player": {
+          "x": -12,
+          "z": 12
+        },
+        "lore": true,
+        "stars": 0,
+        "themes": [
+          "snow"
+        ]
+      }
+    },
+    "锁区失败后仍停留在原区域（不传送）": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "lore": false,
+          "stars": 0,
+          "sky": null
+        },
+        "after": {
+          "ok": false,
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "lore": true,
+          "stars": 0,
+          "themes": [
+            "snow"
+          ]
+        }
+      }
+    },
+    "锁区失败却已切换天空/粒子主题（视觉泄漏）": {
+      "ok": true,
+      "detail": {
+        "themes": [
+          "snow"
+        ],
+        "skyBefore": [
+          151,
+          177,
+          132
+        ],
+        "skyAfter": [
+          146,
+          178,
+          140
+        ]
+      }
+    },
+    "锁区失败却消耗了该区故事台词（lore 泄漏）": {
+      "ok": true,
+      "detail": {
+        "before": false,
+        "after": true
+      }
+    },
+    "进入 forest：区域/落点正常（陆地）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "zone": "forest",
+        "beasts": [
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": -8,
+          "z": -5
+        },
+        "ground": 4.8,
+        "scene": 51,
+        "themes": [
+          "snow",
+          "forest"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      }
+    },
+    "进入 forest：无题目/地图/胜利等 UI 残留": {
+      "ok": true,
+      "detail": {
+        "q": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "forest"
+      }
+    },
+    "进入 forest：无渲染异常": {
+      "ok": true,
+      "detail": null
+    },
+    "进入 beach：区域/落点正常（陆地）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "zone": "beach",
+        "beasts": [
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": 13,
+          "z": 0
+        },
+        "ground": 2.99,
+        "scene": 51,
+        "themes": [
+          "forest",
+          "beach"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      }
+    },
+    "进入 beach：无题目/地图/胜利等 UI 残留": {
+      "ok": true,
+      "detail": {
+        "q": false,
+        "mission": true,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "beach"
+      }
+    },
+    "进入 beach：无渲染异常": {
+      "ok": true,
+      "detail": null
+    },
+    "海滩村民任务会正常弹出（解锁后）": {
+      "ok": true,
+      "detail": {
+        "q": false,
+        "mission": true,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "beach"
+      }
+    },
+    "进入 snow：区域/落点正常（陆地）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "zone": "snow",
+        "beasts": [
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": 0,
+          "z": 4
+        },
+        "ground": 6.07,
+        "scene": 51,
+        "themes": [
+          "beach",
+          "snow"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      }
+    },
+    "进入 snow：无题目/地图/胜利等 UI 残留": {
+      "ok": true,
+      "detail": {
+        "q": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "snow"
+      }
+    },
+    "进入 snow：无渲染异常": {
+      "ok": true,
+      "detail": null
+    },
+    "从海滩切到雪原后村民任务面板已清理": {
+      "ok": true,
+      "detail": {
+        "q": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "snow"
+      }
+    },
+    "雪原整体地面换色（不只是落点白峰）": {
+      "ok": false,
+      "detail": {
+        "forestGreen": 49.1,
+        "snowGreen": 42.2,
+        "snowAvg": [
+          131,
+          156,
+          117
+        ],
+        "forestAvg": [
+          130,
+          160,
+          104
+        ],
+        "note": "雪原落点中心白峰明显，但全屏仍有约四成绿色"
+      }
+    },
+    "战斗中按 Escape 能逃跑并关闭战斗": {
+      "ok": false,
+      "detail": {
+        "battle": true,
+        "qpanel": true,
+        "paused": true,
+        "fuse": 13.94,
+        "fusetxt": "13.9s"
+      }
+    },
+    "battle.escaped() 后 UI 关闭、世界恢复": {
+      "ok": true,
+      "detail": {
+        "battle": false,
+        "qpanel": false,
+        "paused": false,
+        "focus": false,
+        "cam": {
+          "x": -10.43,
+          "z": -6.58
+        },
+        "player": {
+          "x": -10.18,
+          "z": -6.58
+        }
+      }
+    },
+    "逃跑后镜头 focus 清空、相机锚点回到玩家附近": {
+      "ok": true,
+      "detail": {
+        "battle": false,
+        "qpanel": false,
+        "paused": false,
+        "focus": false,
+        "cam": {
+          "x": -10.43,
+          "z": -6.58
+        },
+        "player": {
+          "x": -10.18,
+          "z": -6.58
+        }
+      }
+    },
+    "逃跑 1 秒后相机保持在玩家处（不漂移）": {
+      "ok": true,
+      "detail": {
+        "cam": {
+          "x": -10.43,
+          "z": -6.58
+        },
+        "player": {
+          "x": -10.18,
+          "z": -6.58
+        },
+        "paused": false,
+        "focus": false
+      }
+    },
+    "开始界面家长面板可打开": {
+      "ok": true,
+      "detail": {
+        "open": true,
+        "text": "🧭 船长日志 · Captain's Log✕ 关闭🗑 重置存档刚创建总游玩（自创建）0已掌握单词（box≥2）0复仇词兽待战📊 题型正确率语法—词汇—完形—阅读—拼写—听力—科学—正确率最低的题型会以更高的频率出现在对应区域（自适应出题）。战斗数 0 · 金币 45 · ⭐ 35 · Lv.",
+        "exportBtn": true,
+        "box": true
+      }
+    },
+    "导出存档生成 BIA1: 代码": {
+      "ok": true,
+      "detail": {
+        "prefix": "BIA1:",
+        "len": 677
+      }
+    },
+    "导出的存档可解码且字段正确": {
+      "ok": true,
+      "detail": {
+        "coins": 45,
+        "stars": 35,
+        "tutorial": {
+          "npc": true,
+          "coins": 10,
+          "chests": 1,
+          "unlocked": true,
+          "unlockedAt": 1796460749033
+        },
+        "version": 1
+      }
+    },
+    "关闭家长面板后能正常开始游戏": {
+      "ok": true,
+      "detail": {
+        "parentClosed": {
+          "panel": false,
+          "start": "flex"
+        },
+        "appStarted": true,
+        "inGame": {
+          "app": true,
+          "parentPanel": false,
+          "exists": true,
+          "display": "block",
+          "pointerEvents": "none",
+          "offsetParent": false,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0
+          },
+          "startDisplay": "none",
+          "startHiddenClass": "hide",
+          "startPE": "none"
+        }
+      }
+    },
+    "游戏内没有可见家长入口（家长需刷新回开始页）": {
+      "ok": true,
+      "detail": {
+        "app": true,
+        "parentPanel": false,
+        "exists": true,
+        "display": "block",
+        "pointerEvents": "none",
+        "offsetParent": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "startDisplay": "none",
+        "startHiddenClass": "hide",
+        "startPE": "none"
+      }
+    },
+    "全程无 JS 异常": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "steps": [
+    {
+      "t": 1796460743329,
+      "name": "中途进度（刷新前）",
+      "data": {
+        "picks": {
+          "picks": [
+            {
+              "x": -15,
+              "z": 9,
+              "gold": false
+            },
+            {
+              "x": -15,
+              "z": 7.98,
+              "gold": false
+            }
+          ],
+          "tut": {
+            "npc": false,
+            "coins": 3,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 33
+        },
+        "elderChest": {
+          "npc": true,
+          "chests": 1,
+          "coinPos": {
+            "x": -9,
+            "z": 6
+          },
+          "opened": true,
+          "tut": {
+            "npc": true,
+            "coins": 3,
+            "chests": 1,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 38
+        },
+        "state": {
+          "tut": {
+            "npc": true,
+            "coins": 3,
+            "chests": 1,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 38,
+          "stars": 0,
+          "story": {
+            "introSeen": true,
+            "lore": {
+              "village": true
+            }
+          },
+          "zone": "village",
+          "player": {
+            "x": -9,
+            "z": 6
+          },
+          "beasts": [],
+          "qpanel": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false,
+          "chip": "🧭 新手任务 · 和长者对话✓ · 金币 3/10 · 宝箱 1/1✓",
+          "chipDisplay": "block"
+        }
+      }
+    },
+    {
+      "t": 1796460748619,
+      "name": "中途刷新后",
+      "data": {
+        "tut": {
+          "npc": true,
+          "coins": 5,
+          "chests": 1,
+          "unlocked": false,
+          "unlockedAt": 0
+        },
+        "coins": 40,
+        "stars": 0,
+        "story": {
+          "introSeen": true,
+          "lore": {
+            "village": true
+          }
+        },
+        "zone": "village",
+        "player": {
+          "x": -12,
+          "z": 12
+        },
+        "beasts": [],
+        "qpanel": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "chip": "🧭 新手任务 · 和长者对话✓ · 金币 5/10 · 宝箱 1/1✓",
+        "chipDisplay": "block"
+      }
+    },
+    {
+      "t": 1796460749027,
+      "name": "刷新后同坐标资源重新出现",
+      "data": {
+        "coins": [
+          {
+            "x": -15,
+            "z": 9
+          }
+        ],
+        "chests": [
+          {
+            "x": -9,
+            "z": 6
+          }
+        ]
+      }
+    },
+    {
+      "t": 1796460764082,
+      "name": "锁区进入尝试",
+      "data": {
+        "before": {
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "lore": false,
+          "stars": 0,
+          "sky": null
+        },
+        "call": {
+          "ok": false,
+          "zone": "village",
+          "player": {
+            "x": -12,
+            "z": 12
+          },
+          "lore": true,
+          "stars": 0,
+          "themes": [
+            "snow"
+          ]
+        },
+        "skyBefore": {
+          "top": [
+            151,
+            177,
+            132
+          ],
+          "bottom": [
+            129,
+            158,
+            124
+          ],
+          "size": [
+            900,
+            640
+          ]
+        },
+        "skyAfter": {
+          "top": [
+            146,
+            178,
+            140
+          ],
+          "bottom": [
+            121,
+            159,
+            136
+          ],
+          "size": [
+            900,
+            640
+          ]
+        }
+      }
+    },
+    {
+      "t": 1796460768500,
+      "name": "区域 forest",
+      "data": {
+        "enter": {
+          "ok": true,
+          "zone": "forest",
+          "beasts": [
+            {
+              "kind": "creeper",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "creeper",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "creeper",
+              "dormant": false,
+              "rev": false
+            }
+          ],
+          "player": {
+            "x": -8,
+            "z": -5
+          },
+          "ground": 4.8,
+          "scene": 51,
+          "themes": [
+            "snow",
+            "forest"
+          ],
+          "drawErr": null,
+          "ui": {
+            "q": false,
+            "mission": false,
+            "wall": false,
+            "victory": false,
+            "map": false
+          }
+        },
+        "uiAfter": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false,
+          "scene": 51,
+          "drawErr": null,
+          "zone": "forest"
+        },
+        "pix": {
+          "avg": [
+            130,
+            160,
+            104
+          ],
+          "greenPct": 49.1,
+          "whitePct": 0.6,
+          "bluePct": 10.9,
+          "sandPct": 6.5
+        },
+        "top": [
+          140,
+          172,
+          130
+        ],
+        "sky": [
+          132,
+          166,
+          159
+        ]
+      }
+    },
+    {
+      "t": 1796460775123,
+      "name": "区域 beach",
+      "data": {
+        "enter": {
+          "ok": true,
+          "zone": "beach",
+          "beasts": [
+            {
+              "kind": "crab",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "crab",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "crab",
+              "dormant": false,
+              "rev": false
+            }
+          ],
+          "player": {
+            "x": 13,
+            "z": 0
+          },
+          "ground": 2.99,
+          "scene": 51,
+          "themes": [
+            "forest",
+            "beach"
+          ],
+          "drawErr": null,
+          "ui": {
+            "q": false,
+            "mission": false,
+            "wall": false,
+            "victory": false,
+            "map": false
+          }
+        },
+        "uiAfter": {
+          "q": false,
+          "mission": true,
+          "wall": false,
+          "victory": false,
+          "map": false,
+          "scene": 51,
+          "drawErr": null,
+          "zone": "beach"
+        },
+        "pix": {
+          "avg": [
+            129,
+            159,
+            104
+          ],
+          "greenPct": 49,
+          "whitePct": 0.3,
+          "bluePct": 7.8,
+          "sandPct": 5.4
+        },
+        "top": [
+          145,
+          164,
+          118
+        ],
+        "sky": [
+          139,
+          162,
+          113
+        ]
+      }
+    },
+    {
+      "t": 1796460779502,
+      "name": "区域 snow",
+      "data": {
+        "enter": {
+          "ok": true,
+          "zone": "snow",
+          "beasts": [
+            {
+              "kind": "zombie",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "zombie",
+              "dormant": false,
+              "rev": false
+            },
+            {
+              "kind": "zombie",
+              "dormant": false,
+              "rev": false
+            }
+          ],
+          "player": {
+            "x": 0,
+            "z": 4
+          },
+          "ground": 6.07,
+          "scene": 51,
+          "themes": [
+            "beach",
+            "snow"
+          ],
+          "drawErr": null,
+          "ui": {
+            "q": false,
+            "mission": false,
+            "wall": false,
+            "victory": false,
+            "map": false
+          }
+        },
+        "uiAfter": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false,
+          "scene": 51,
+          "drawErr": null,
+          "zone": "snow"
+        },
+        "pix": {
+          "avg": [
+            131,
+            156,
+            117
+          ],
+          "greenPct": 42.2,
+          "whitePct": 6.4,
+          "bluePct": 0.2,
+          "sandPct": 1.5
+        },
+        "top": [
+          125,
+          150,
+          101
+        ],
+        "sky": [
+          116,
+          151,
+          83
+        ]
+      }
+    },
+    {
+      "t": 1796460781311,
+      "name": "按 Escape 后",
+      "data": {
+        "before": {
+          "battle": true,
+          "qpanel": true,
+          "paused": true,
+          "fuse": 13.94,
+          "fusetxt": "13.9s",
+          "cam": {
+            "x": -10.43,
+            "z": -6.58
+          },
+          "player": {
+            "x": -10.18,
+            "z": -6.58
+          },
+          "mid": {
+            "x": -10.68,
+            "z": -6.58
+          }
+        },
+        "after": {
+          "battle": true,
+          "qpanel": true,
+          "paused": true,
+          "fuse": 13.94,
+          "fusetxt": "13.9s"
+        }
+      }
+    },
+    {
+      "t": 1796460786914,
+      "name": "API 逃跑后",
+      "data": {
+        "battle": false,
+        "qpanel": false,
+        "paused": false,
+        "focus": false,
+        "cam": {
+          "x": -10.43,
+          "z": -6.58
+        },
+        "player": {
+          "x": -10.18,
+          "z": -6.58
+        }
+      }
+    },
+    {
+      "t": 1796460801751,
+      "name": "存档导出",
+      "data": {
+        "prefix": "BIA1:",
+        "len": 677,
+        "decoded": {
+          "coins": 45,
+          "stars": 35,
+          "tutorial": {
+            "npc": true,
+            "coins": 10,
+            "chests": 1,
+            "unlocked": true,
+            "unlockedAt": 1796460749033
+          },
+          "version": 1
+        }
+      }
+    },
+    {
+      "t": 1796460809076,
+      "name": "游戏内家长入口",
+      "data": {
+        "app": true,
+        "parentPanel": false,
+        "exists": true,
+        "display": "block",
+        "pointerEvents": "none",
+        "offsetParent": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "startDisplay": "none",
+        "startHiddenClass": "hide",
+        "startPE": "none"
+      }
+    }
+  ],
+  "shots": {},
+  "midStart": {
+    "tut": {
+      "npc": false,
+      "coins": 1,
+      "chests": 0,
+      "unlocked": false,
+      "unlockedAt": 0
+    },
+    "coins": 31,
+    "stars": 0,
+    "story": {
+      "introSeen": true,
+      "lore": {
+        "village": true
+      }
+    },
+    "zone": "village",
+    "player": {
+      "x": -12,
+      "z": 12
+    },
+    "beasts": [],
+    "qpanel": false,
+    "mission": false,
+    "wall": false,
+    "victory": false,
+    "map": false,
+    "chip": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1",
+    "chipDisplay": "block"
+  },
+  "midBeforeReload": {
+    "picks": {
+      "picks": [
+        {
+          "x": -15,
+          "z": 9,
+          "gold": false
+        },
+        {
+          "x": -15,
+          "z": 7.98,
+          "gold": false
+        }
+      ],
+      "tut": {
+        "npc": false,
+        "coins": 3,
+        "chests": 0,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 33
+    },
+    "elderChest": {
+      "npc": true,
+      "chests": 1,
+      "coinPos": {
+        "x": -9,
+        "z": 6
+      },
+      "opened": true,
+      "tut": {
+        "npc": true,
+        "coins": 3,
+        "chests": 1,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 38
+    },
+    "state": {
+      "tut": {
+        "npc": true,
+        "coins": 3,
+        "chests": 1,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 38,
+      "stars": 0,
+      "story": {
+        "introSeen": true,
+        "lore": {
+          "village": true
+        }
+      },
+      "zone": "village",
+      "player": {
+        "x": -9,
+        "z": 6
+      },
+      "beasts": [],
+      "qpanel": false,
+      "mission": false,
+      "wall": false,
+      "victory": false,
+      "map": false,
+      "chip": "🧭 新手任务 · 和长者对话✓ · 金币 3/10 · 宝箱 1/1✓",
+      "chipDisplay": "block"
+    }
+  },
+  "midAfterReload": {
+    "tut": {
+      "npc": true,
+      "coins": 5,
+      "chests": 1,
+      "unlocked": false,
+      "unlockedAt": 0
+    },
+    "coins": 40,
+    "stars": 0,
+    "story": {
+      "introSeen": true,
+      "lore": {
+        "village": true
+      }
+    },
+    "zone": "village",
+    "player": {
+      "x": -12,
+      "z": 12
+    },
+    "beasts": [],
+    "qpanel": false,
+    "mission": false,
+    "wall": false,
+    "victory": false,
+    "map": false,
+    "chip": "🧭 新手任务 · 和长者对话✓ · 金币 5/10 · 宝箱 1/1✓",
+    "chipDisplay": "block"
+  },
+  "midForest": {
+    "zone": "forest",
+    "beasts": [
+      {
+        "dormant": true,
+        "dead": false
+      },
+      {
+        "dormant": true,
+        "dead": false
+      },
+      {
+        "dormant": true,
+        "dead": false
+      }
+    ]
+  },
+  "respawn": {
+    "coins": [
+      {
+        "x": -15,
+        "z": 9
+      }
+    ],
+    "chests": [
+      {
+        "x": -9,
+        "z": 6
+      }
+    ]
+  },
+  "midUnlocked": {
+    "tut": {
+      "npc": true,
+      "coins": 10,
+      "chests": 1,
+      "unlocked": true,
+      "unlockedAt": 1796460749033
+    },
+    "coins": 45,
+    "stars": 0,
+    "story": {
+      "introSeen": true,
+      "lore": {
+        "village": true,
+        "forest": true
+      }
+    },
+    "zone": "village",
+    "player": {
+      "x": -11.4,
+      "z": 5.6
+    },
+    "beasts": [],
+    "qpanel": false,
+    "mission": false,
+    "wall": false,
+    "victory": false,
+    "map": false,
+    "chip": "🧭 新手任务 · 和长者对话✓ · 金币 10/10✓ · 宝箱 1/1✓",
+    "chipDisplay": "none"
+  },
+  "afterUnlockReload": {
+    "tut": {
+      "npc": true,
+      "coins": 10,
+      "chests": 1,
+      "unlocked": true,
+      "unlockedAt": 1796460749033
+    },
+    "coins": 45,
+    "stars": 0,
+    "story": {
+      "introSeen": true,
+      "lore": {
+        "village": true,
+        "forest": true
+      }
+    },
+    "zone": "village",
+    "player": {
+      "x": -12,
+      "z": 12
+    },
+    "beasts": [],
+    "qpanel": false,
+    "mission": false,
+    "wall": false,
+    "victory": false,
+    "map": false,
+    "chip": "",
+    "chipDisplay": "none"
+  },
+  "forestAwake": {
+    "zone": "forest",
+    "beasts": [
+      {
+        "dormant": false,
+        "dead": false
+      },
+      {
+        "dormant": false,
+        "dead": false
+      },
+      {
+        "dormant": false,
+        "dead": false
+      }
+    ]
+  },
+  "lockedZone": {
+    "before": {
+      "zone": "village",
+      "player": {
+        "x": -12,
+        "z": 12
+      },
+      "lore": false,
+      "stars": 0,
+      "sky": null
+    },
+    "skyBefore": {
+      "top": [
+        151,
+        177,
+        132
+      ],
+      "bottom": [
+        129,
+        158,
+        124
+      ],
+      "size": [
+        900,
+        640
+      ]
+    },
+    "call": {
+      "ok": false,
+      "zone": "village",
+      "player": {
+        "x": -12,
+        "z": 12
+      },
+      "lore": true,
+      "stars": 0,
+      "themes": [
+        "snow"
+      ]
+    },
+    "skyAfter": {
+      "top": [
+        146,
+        178,
+        140
+      ],
+      "bottom": [
+        121,
+        159,
+        136
+      ],
+      "size": [
+        900,
+        640
+      ]
+    },
+    "shots": {
+      "before": "/Users/jersey/dev/game/tests/qa-shots/s3-03-locked-snow-before.png",
+      "after": "/Users/jersey/dev/game/tests/qa-shots/s3-04-locked-snow-after.png"
+    }
+  },
+  "zoneSwitch": [
+    {
+      "zone": "forest",
+      "enter": {
+        "ok": true,
+        "zone": "forest",
+        "beasts": [
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": -8,
+          "z": -5
+        },
+        "ground": 4.8,
+        "scene": 51,
+        "themes": [
+          "snow",
+          "forest"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      },
+      "uiAfter": {
+        "q": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "forest"
+      },
+      "pix": {
+        "w": 900,
+        "h": 640,
+        "region": null,
+        "avg": [
+          130,
+          160,
+          104
+        ],
+        "greenPct": 49.1,
+        "whitePct": 0.6,
+        "bluePct": 10.9,
+        "yellowPct": 2.6,
+        "sandPct": 6.5,
+        "redPct": 0.6
+      },
+      "top": {
+        "w": 900,
+        "h": 640,
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 900,
+          "y1": 100
+        },
+        "avg": [
+          140,
+          172,
+          130
+        ],
+        "greenPct": 40.5,
+        "whitePct": 0,
+        "bluePct": 18,
+        "yellowPct": 2.6,
+        "sandPct": 6.9,
+        "redPct": 0
+      },
+      "sky": {
+        "top": [
+          132,
+          166,
+          159
+        ],
+        "bottom": [
+          111,
+          139,
+          82
+        ],
+        "size": [
+          900,
+          640
+        ]
+      },
+      "shot": "/Users/jersey/dev/game/tests/qa-shots/s3-zone-forest.png"
+    },
+    {
+      "zone": "beach",
+      "enter": {
+        "ok": true,
+        "zone": "beach",
+        "beasts": [
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "crab",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": 13,
+          "z": 0
+        },
+        "ground": 2.99,
+        "scene": 51,
+        "themes": [
+          "forest",
+          "beach"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      },
+      "uiAfter": {
+        "q": false,
+        "mission": true,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "beach"
+      },
+      "pix": {
+        "w": 900,
+        "h": 640,
+        "region": null,
+        "avg": [
+          129,
+          159,
+          104
+        ],
+        "greenPct": 49,
+        "whitePct": 0.3,
+        "bluePct": 7.8,
+        "yellowPct": 1.9,
+        "sandPct": 5.4,
+        "redPct": 0.7
+      },
+      "top": {
+        "w": 900,
+        "h": 640,
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 900,
+          "y1": 100
+        },
+        "avg": [
+          145,
+          164,
+          118
+        ],
+        "greenPct": 41.4,
+        "whitePct": 0.2,
+        "bluePct": 1.3,
+        "yellowPct": 0,
+        "sandPct": 2.1,
+        "redPct": 0.2
+      },
+      "sky": {
+        "top": [
+          139,
+          162,
+          113
+        ],
+        "bottom": [
+          118,
+          157,
+          161
+        ],
+        "size": [
+          900,
+          640
+        ]
+      },
+      "shot": "/Users/jersey/dev/game/tests/qa-shots/s3-zone-beach.png"
+    },
+    {
+      "zone": "snow",
+      "enter": {
+        "ok": true,
+        "zone": "snow",
+        "beasts": [
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          },
+          {
+            "kind": "zombie",
+            "dormant": false,
+            "rev": false
+          }
+        ],
+        "player": {
+          "x": 0,
+          "z": 4
+        },
+        "ground": 6.07,
+        "scene": 51,
+        "themes": [
+          "beach",
+          "snow"
+        ],
+        "drawErr": null,
+        "ui": {
+          "q": false,
+          "mission": false,
+          "wall": false,
+          "victory": false,
+          "map": false
+        }
+      },
+      "uiAfter": {
+        "q": false,
+        "mission": false,
+        "wall": false,
+        "victory": false,
+        "map": false,
+        "scene": 51,
+        "drawErr": null,
+        "zone": "snow"
+      },
+      "pix": {
+        "w": 900,
+        "h": 640,
+        "region": null,
+        "avg": [
+          131,
+          156,
+          117
+        ],
+        "greenPct": 42.2,
+        "whitePct": 6.4,
+        "bluePct": 0.2,
+        "yellowPct": 0,
+        "sandPct": 1.5,
+        "redPct": 0.3
+      },
+      "top": {
+        "w": 900,
+        "h": 640,
+        "region": {
+          "x0": 0,
+          "y0": 0,
+          "x1": 900,
+          "y1": 100
+        },
+        "avg": [
+          125,
+          150,
+          101
+        ],
+        "greenPct": 52,
+        "whitePct": 1.7,
+        "bluePct": 0,
+        "yellowPct": 0,
+        "sandPct": 3.4,
+        "redPct": 0.2
+      },
+      "sky": {
+        "top": [
+          116,
+          151,
+          83
+        ],
+        "bottom": [
+          90,
+          142,
+          62
+        ],
+        "size": [
+          900,
+          640
+        ]
+      },
+      "shot": "/Users/jersey/dev/game/tests/qa-shots/s3-zone-snow.png"
+    }
+  ],
+  "escBefore": {
+    "battle": true,
+    "qpanel": true,
+    "paused": true,
+    "fuse": 13.94,
+    "fusetxt": "13.9s",
+    "cam": {
+      "x": -10.43,
+      "z": -6.58
+    },
+    "player": {
+      "x": -10.18,
+      "z": -6.58
+    },
+    "mid": {
+      "x": -10.68,
+      "z": -6.58
+    }
+  },
+  "escAfterKey": {
+    "battle": true,
+    "qpanel": true,
+    "paused": true,
+    "fuse": 13.94,
+    "fusetxt": "13.9s"
+  },
+  "recovered": {
+    "battle": false,
+    "qpanel": false,
+    "paused": false,
+    "focus": false,
+    "cam": {
+      "x": -10.43,
+      "z": -6.58
+    },
+    "player": {
+      "x": -10.18,
+      "z": -6.58
+    }
+  },
+  "camFinal": {
+    "cam": {
+      "x": -10.43,
+      "z": -6.58
+    },
+    "player": {
+      "x": -10.18,
+      "z": -6.58
+    },
+    "paused": false,
+    "focus": false
+  },
+  "parent": {
+    "visible": {
+      "display": "block",
+      "x": 747.375,
+      "y": 14,
+      "w": 136.625,
+      "h": 49
+    },
+    "click": true,
+    "panel": {
+      "open": true,
+      "text": "🧭 船长日志 · Captain's Log✕ 关闭🗑 重置存档刚创建总游玩（自创建）0已掌握单词（box≥2）0复仇词兽待战📊 题型正确率语法—词汇—完形—阅读—拼写—听力—科学—正确率最低的题型会以更高的频率出现在对应区域（自适应出题）。战斗数 0 · 金币 45 · ⭐ 35 · Lv.",
+      "exportBtn": true,
+      "box": true
+    }
+  },
+  "export": {
+    "clicked": true,
+    "codePrefix": "BIA1:",
+    "codeLen": 677,
+    "decoded": {
+      "coins": 45,
+      "stars": 35,
+      "tutorial": {
+        "npc": true,
+        "coins": 10,
+        "chests": 1,
+        "unlocked": true,
+        "unlockedAt": 1796460749033
+      },
+      "version": 1
+    }
+  },
+  "parentClosed": {
+    "panel": false,
+    "start": "flex"
+  },
+  "inGameParent": {
+    "app": true,
+    "parentPanel": false,
+    "exists": true,
+    "display": "block",
+    "pointerEvents": "none",
+    "offsetParent": false,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+    },
+    "startDisplay": "none",
+    "startHiddenClass": "hide",
+    "startPE": "none"
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "finishedAt": "2026-12-05T08:53:29.076Z"
+}

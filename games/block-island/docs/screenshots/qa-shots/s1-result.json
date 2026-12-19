@@ -1,0 +1,1203 @@
+{
+  "stage": 1,
+  "startedAt": "2026-12-05T08:39:45.456Z",
+  "checks": {
+    "开场故事卡出现": {
+      "ok": true,
+      "detail": {
+        "lines": 2,
+        "skip": "跳过 ▶▶"
+      }
+    },
+    "开局没有任何题目 UI": {
+      "ok": true,
+      "detail": {
+        "qpanel": false,
+        "wallpanel": false,
+        "mission": false,
+        "victory": false
+      }
+    },
+    "新手任务卡显示三件事": {
+      "ok": true,
+      "detail": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1"
+    },
+    "出生时没有“免费”金币（玩家未操作前任务应为 0）": {
+      "ok": false,
+      "detail": {
+        "tutorialCoins": 1,
+        "autoTaken": [
+          {
+            "x": -12.26,
+            "z": 12.26,
+            "d": 0.37
+          }
+        ]
+      }
+    },
+    "开局提示文案与新手阶段一致（不应让新手去打词兽/修墙）": {
+      "ok": false,
+      "detail": {
+        "text": "🦜 欢迎来到方块岛！走近词兽开始战斗 · 走到石墙修墙 · 点右上角🗺看地图",
+        "x": 269.3359375,
+        "y": 115.1875,
+        "w": 361.328125,
+        "h": 72
+      }
+    },
+    "点击“跳过”关闭故事卡并写入存档": {
+      "ok": true,
+      "detail": {
+        "click": true,
+        "after": {
+          "story": false,
+          "introSeen": true,
+          "tutorial": {
+            "npc": false,
+            "coins": 1,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "tutChip": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1"
+        }
+      }
+    },
+    "出生点画面内能看到金币": {
+      "ok": true,
+      "detail": {
+        "visible": 25,
+        "within10": 11,
+        "nearest": [
+          {
+            "x": -15,
+            "z": 9,
+            "d": 4.24,
+            "gold": false
+          },
+          {
+            "x": -15,
+            "z": 7,
+            "d": 5.83,
+            "gold": false
+          },
+          {
+            "x": -11.428571428571429,
+            "z": 5.571428571428571,
+            "d": 6.45,
+            "gold": false
+          },
+          {
+            "x": -17,
+            "z": 7,
+            "d": 7.07,
+            "gold": false
+          },
+          {
+            "x": -13,
+            "z": 5,
+            "d": 7.07,
+            "gold": false
+          }
+        ]
+      }
+    },
+    "长者与宝箱在开局画面内（无需找路）": {
+      "ok": true,
+      "detail": {
+        "npc": {
+          "x": -11,
+          "z": 7,
+          "d": 5.1,
+          "visible": true
+        },
+        "chests": [
+          {
+            "x": -10,
+            "z": 12,
+            "d": 2,
+            "visible": true
+          },
+          {
+            "x": -9,
+            "z": 6,
+            "d": 6.71,
+            "visible": true
+          },
+          {
+            "x": -5,
+            "z": -2,
+            "d": 15.65,
+            "visible": false
+          },
+          {
+            "x": 2,
+            "z": 2,
+            "d": 17.2,
+            "visible": false
+          }
+        ]
+      }
+    },
+    "未移动时金币不会被自动吸走（玩家能动性）": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "tut": 1,
+          "coins": 31,
+          "x": -12,
+          "z": 12
+        },
+        "after": {
+          "tut": 1,
+          "coins": 31,
+          "x": -12,
+          "z": 12,
+          "floats": 0
+        }
+      }
+    },
+    "金币消失（从动态实体移除）": {
+      "ok": true,
+      "detail": [
+        true,
+        true,
+        true
+      ]
+    },
+    "金币数随拾取增加": {
+      "ok": true,
+      "detail": [
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    "连击音阶调用无异常": {
+      "ok": true,
+      "detail": {
+        "coinCalls": 3,
+        "errors": []
+      }
+    },
+    "飘字反馈出现": {
+      "ok": true,
+      "detail": [
+        {
+          "t": "+1",
+          "x": 450,
+          "y": 239.419689984,
+          "gold": false
+        },
+        {
+          "t": "+1",
+          "x": 485.2036863999999,
+          "y": 234.85072499269228,
+          "gold": false
+        },
+        {
+          "t": "+1",
+          "x": 437.65572858181156,
+          "y": 261.1776739502005,
+          "gold": false
+        }
+      ]
+    },
+    "任务卡金币进度更新": {
+      "ok": true,
+      "detail": {
+        "before": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1",
+        "after": "🧭 新手任务 · 和长者对话 · 金币 4/10 · 宝箱 0/1"
+      }
+    },
+    "1.5 秒内连续拾取时连击音阶递增": {
+      "ok": true,
+      "detail": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "新手期词兽全部沉睡": {
+      "ok": true,
+      "detail": [
+        {
+          "kind": "creeper",
+          "dormant": true,
+          "dead": false
+        },
+        {
+          "kind": "creeper",
+          "dormant": true,
+          "dead": false
+        },
+        {
+          "kind": "creeper",
+          "dormant": true,
+          "dead": false
+        }
+      ]
+    },
+    "走近沉睡词兽不触发战斗/题目": {
+      "ok": true,
+      "detail": {
+        "battle": false,
+        "qpanel": false
+      }
+    },
+    "走近沉睡词兽有“沉睡”提示": {
+      "ok": true,
+      "detail": [
+        "😴 词兽还在沉睡…先完成新手任务唤醒武器！"
+      ]
+    },
+    "新手期不能修墙（石墙交互被门控）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "panel": false,
+        "wallOpen": false,
+        "pos": [
+          -14,
+          13
+        ],
+        "unlocked": false
+      }
+    },
+    "走近长者自动触发对话": {
+      "ok": true,
+      "detail": {
+        "npc": false,
+        "now": true,
+        "celebrates": [
+          "😴 词兽还在沉睡…先完成新手任务唤醒武器！",
+          "📖 语法爬行者在这里游荡——它们说的句子，总是缺一块。",
+          "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。"
+        ],
+        "dist": 0.5999999999999996,
+        "npcPos": {
+          "x": -11,
+          "z": 7
+        }
+      }
+    },
+    "长者台词有内容": {
+      "ok": true,
+      "detail": [
+        "😴 词兽还在沉睡…先完成新手任务唤醒武器！",
+        "📖 语法爬行者在这里游荡——它们说的句子，总是缺一块。",
+        "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。"
+      ]
+    },
+    "走近宝箱自动开启并 +5 金币": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "coins": 41,
+          "chests": 0,
+          "pos": {
+            "x": -9,
+            "z": 6
+          }
+        },
+        "after": {
+          "coins": 46,
+          "chests": 1
+        },
+        "celebrates": [
+          "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+          "🎁 宝箱开启：+5 金币！",
+          "⚔️ 武器充能完成！词兽苏醒了——去战斗吧！"
+        ],
+        "opened": true
+      }
+    },
+    "三任务完成 → 武器充能解锁": {
+      "ok": true,
+      "detail": {
+        "npc": true,
+        "coins": 11,
+        "chests": 1,
+        "unlocked": true,
+        "unlockedAt": 1796460022947
+      }
+    },
+    "解锁后有“武器充能”提示": {
+      "ok": true,
+      "detail": [
+        "😴 词兽还在沉睡…先完成新手任务唤醒武器！",
+        "📖 语法爬行者在这里游荡——它们说的句子，总是缺一块。",
+        "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+        "🎁 宝箱开启：+5 金币！",
+        "⚔️ 武器充能完成！词兽苏醒了——去战斗吧！"
+      ]
+    },
+    "解锁后新手任务卡隐藏": {
+      "ok": true,
+      "detail": {
+        "display": "none",
+        "text": "🧭 新手任务 · 和长者对话✓ · 金币 10/10✓ · 宝箱 1/1✓"
+      }
+    },
+    "解锁后词兽不再沉睡": {
+      "ok": true,
+      "detail": {
+        "zone": "forest",
+        "beasts": [
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "dead": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "dead": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "dead": false
+          }
+        ]
+      }
+    },
+    "解锁后走近词兽能触发战斗（出现题目）": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "dormant": false,
+        "kind": "creeper",
+        "question": "grammar",
+        "paused": true
+      }
+    },
+    "战斗面板出现": {
+      "ok": true,
+      "detail": 202.1875
+    },
+    "全程无 JS 异常": {
+      "ok": true,
+      "detail": {
+        "page": [],
+        "sfx": []
+      }
+    }
+  },
+  "steps": [
+    {
+      "t": 1796459997901,
+      "name": "开局快照",
+      "data": {
+        "story": true,
+        "storyLines": 2,
+        "skipText": "跳过 ▶▶",
+        "tutorial": {
+          "npc": false,
+          "coins": 1,
+          "chests": 0,
+          "unlocked": false,
+          "unlockedAt": 0
+        },
+        "coins": 31,
+        "tutChip": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1",
+        "introTip": false,
+        "introTipText": null,
+        "qpanel": false,
+        "wallpanel": false,
+        "mission": false,
+        "victory": false,
+        "player": {
+          "x": -12,
+          "z": 12
+        },
+        "autoTaken": [
+          {
+            "x": -12.26,
+            "z": 12.26,
+            "d": 0.37
+          }
+        ],
+        "beasts": []
+      }
+    },
+    {
+      "t": 1796460005137,
+      "name": "出生点可视性",
+      "data": {
+        "player": {
+          "x": -12,
+          "z": 12
+        },
+        "canvas": [
+          900,
+          640
+        ],
+        "coinsTotal": 41,
+        "coinsVisible": 25,
+        "coinsWithin5": 1,
+        "coinsWithin10": 11,
+        "nearestCoin": [
+          {
+            "x": -15,
+            "z": 9,
+            "d": 4.24,
+            "gold": false
+          },
+          {
+            "x": -15,
+            "z": 7,
+            "d": 5.83,
+            "gold": false
+          },
+          {
+            "x": -11.428571428571429,
+            "z": 5.571428571428571,
+            "d": 6.45,
+            "gold": false
+          },
+          {
+            "x": -17,
+            "z": 7,
+            "d": 7.07,
+            "gold": false
+          },
+          {
+            "x": -13,
+            "z": 5,
+            "d": 7.07,
+            "gold": false
+          }
+        ],
+        "npc": {
+          "x": -11,
+          "z": 7,
+          "d": 5.1,
+          "visible": true
+        },
+        "chests": [
+          {
+            "x": -10,
+            "z": 12,
+            "d": 2,
+            "visible": true
+          },
+          {
+            "x": -9,
+            "z": 6,
+            "d": 6.71,
+            "visible": true
+          },
+          {
+            "x": -5,
+            "z": -2,
+            "d": 15.65,
+            "visible": false
+          },
+          {
+            "x": 2,
+            "z": 2,
+            "d": 17.2,
+            "visible": false
+          }
+        ],
+        "introTip": null
+      }
+    },
+    {
+      "t": 1796460006341,
+      "name": "开局站立 1.2s 后的自动拾取",
+      "data": {
+        "before": {
+          "tut": 1,
+          "coins": 31,
+          "x": -12,
+          "z": 12
+        },
+        "after": {
+          "tut": 1,
+          "coins": 31,
+          "x": -12,
+          "z": 12,
+          "floats": 0
+        }
+      }
+    },
+    {
+      "t": 1796460006344,
+      "name": "捡金币 1",
+      "data": {
+        "before": {
+          "x": -15,
+          "z": 9,
+          "d": 4.242640687119285,
+          "gold": false,
+          "state": {
+            "npc": false,
+            "coins": 1,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 31
+        },
+        "after": {
+          "taken": true,
+          "frames": 18,
+          "dist": 4.242640687119285,
+          "tut": {
+            "npc": false,
+            "coins": 2,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 32,
+          "floats": [
+            {
+              "t": "+1",
+              "x": 450,
+              "y": 239.419689984,
+              "gold": false
+            }
+          ],
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 2/10 · 宝箱 0/1"
+        }
+      }
+    },
+    {
+      "t": 1796460010589,
+      "name": "捡金币 2",
+      "data": {
+        "before": {
+          "x": -15,
+          "z": 7,
+          "d": 4.0056210504739465,
+          "gold": false,
+          "state": {
+            "npc": false,
+            "coins": 2,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 32
+        },
+        "after": {
+          "taken": true,
+          "frames": 17,
+          "dist": 4.0056210504739465,
+          "tut": {
+            "npc": false,
+            "coins": 3,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 33,
+          "floats": [
+            {
+              "t": "+1",
+              "x": 450,
+              "y": 239.419689984,
+              "gold": false
+            },
+            {
+              "t": "+1",
+              "x": 485.2036863999999,
+              "y": 234.85072499269228,
+              "gold": false
+            }
+          ],
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 3/10 · 宝箱 0/1"
+        }
+      }
+    },
+    {
+      "t": 1796460013142,
+      "name": "捡金币 3",
+      "data": {
+        "before": {
+          "x": -17,
+          "z": 7,
+          "d": 3.619375377741304,
+          "gold": false,
+          "state": {
+            "npc": false,
+            "coins": 3,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 33
+        },
+        "after": {
+          "taken": true,
+          "frames": 14,
+          "dist": 3.619375377741304,
+          "tut": {
+            "npc": false,
+            "coins": 4,
+            "chests": 0,
+            "unlocked": false,
+            "unlockedAt": 0
+          },
+          "coins": 34,
+          "floats": [
+            {
+              "t": "+1",
+              "x": 450,
+              "y": 239.419689984,
+              "gold": false
+            },
+            {
+              "t": "+1",
+              "x": 485.2036863999999,
+              "y": 234.85072499269228,
+              "gold": false
+            },
+            {
+              "t": "+1",
+              "x": 437.65572858181156,
+              "y": 261.1776739502005,
+              "gold": false
+            }
+          ],
+          "chip": "🧭 新手任务 · 和长者对话 · 金币 4/10 · 宝箱 0/1"
+        }
+      }
+    },
+    {
+      "t": 1796460016739,
+      "name": "新手期森林词兽",
+      "data": {
+        "zone": "forest",
+        "beasts": [
+          {
+            "kind": "creeper",
+            "dormant": true,
+            "dead": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": true,
+            "dead": false
+          },
+          {
+            "kind": "creeper",
+            "dormant": true,
+            "dead": false
+          }
+        ],
+        "battle": false,
+        "qpanel": false,
+        "hints": [
+          "😴 词兽还在沉睡…先完成新手任务唤醒武器！"
+        ]
+      }
+    },
+    {
+      "t": 1796460034391,
+      "name": "开局可视性量化",
+      "data": {
+        "canvas": [
+          900,
+          640
+        ],
+        "coinsVisible": 28,
+        "coinsTotal": 33,
+        "npcVisible": true,
+        "chestVisible": 3,
+        "player": {
+          "x": -10.2,
+          "z": -6.6
+        },
+        "trailOnScreen": 5,
+        "trail": [
+          {
+            "x": -11.4,
+            "z": 5.6
+          },
+          {
+            "x": -10.9,
+            "z": 3.1
+          },
+          {
+            "x": -19,
+            "z": -5
+          },
+          {
+            "x": -19,
+            "z": -3
+          },
+          {
+            "x": -19,
+            "z": -1
+          },
+          {
+            "x": -19,
+            "z": 1
+          }
+        ]
+      }
+    }
+  ],
+  "shots": {},
+  "metrics": {
+    "sessionStart": 1796459997897,
+    "idleFrame": {
+      "n": 3,
+      "min": 16.6,
+      "med": 716.7,
+      "p95": 716.7,
+      "max": 716.7
+    },
+    "frame": {
+      "n": 119,
+      "min": 0,
+      "med": 258.7,
+      "p95": 436.4,
+      "max": 1779
+    },
+    "end": 1796460034392,
+    "wallSeconds": 36,
+    "audio": {
+      "unlocked": true,
+      "toneOk": true
+    }
+  },
+  "early": {
+    "story": true,
+    "storyLines": 2,
+    "skipText": "跳过 ▶▶",
+    "tutorial": {
+      "npc": false,
+      "coins": 1,
+      "chests": 0,
+      "unlocked": false,
+      "unlockedAt": 0
+    },
+    "coins": 31,
+    "tutChip": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1",
+    "introTip": false,
+    "introTipText": null,
+    "qpanel": false,
+    "wallpanel": false,
+    "mission": false,
+    "victory": false,
+    "player": {
+      "x": -12,
+      "z": 12
+    },
+    "autoTaken": [
+      {
+        "x": -12.26,
+        "z": 12.26,
+        "d": 0.37
+      }
+    ],
+    "beasts": []
+  },
+  "introTip": {
+    "text": "🦜 欢迎来到方块岛！走近词兽开始战斗 · 走到石墙修墙 · 点右上角🗺看地图",
+    "x": 269.3359375,
+    "y": 115.1875,
+    "w": 361.328125,
+    "h": 72
+  },
+  "afterSkip": {
+    "story": false,
+    "introSeen": true,
+    "tutorial": {
+      "npc": false,
+      "coins": 1,
+      "chests": 0,
+      "unlocked": false,
+      "unlockedAt": 0
+    },
+    "tutChip": "🧭 新手任务 · 和长者对话 · 金币 1/10 · 宝箱 0/1"
+  },
+  "spawnVisibility": {
+    "player": {
+      "x": -12,
+      "z": 12
+    },
+    "canvas": [
+      900,
+      640
+    ],
+    "coinsTotal": 41,
+    "coinsVisible": 25,
+    "coinsWithin5": 1,
+    "coinsWithin10": 11,
+    "nearestCoin": [
+      {
+        "x": -15,
+        "z": 9,
+        "d": 4.24,
+        "gold": false
+      },
+      {
+        "x": -15,
+        "z": 7,
+        "d": 5.83,
+        "gold": false
+      },
+      {
+        "x": -11.428571428571429,
+        "z": 5.571428571428571,
+        "d": 6.45,
+        "gold": false
+      },
+      {
+        "x": -17,
+        "z": 7,
+        "d": 7.07,
+        "gold": false
+      },
+      {
+        "x": -13,
+        "z": 5,
+        "d": 7.07,
+        "gold": false
+      }
+    ],
+    "npc": {
+      "x": -11,
+      "z": 7,
+      "d": 5.1,
+      "visible": true
+    },
+    "chests": [
+      {
+        "x": -10,
+        "z": 12,
+        "d": 2,
+        "visible": true
+      },
+      {
+        "x": -9,
+        "z": 6,
+        "d": 6.71,
+        "visible": true
+      },
+      {
+        "x": -5,
+        "z": -2,
+        "d": 15.65,
+        "visible": false
+      },
+      {
+        "x": 2,
+        "z": 2,
+        "d": 17.2,
+        "visible": false
+      }
+    ],
+    "introTip": null
+  },
+  "idle": {
+    "idle0": {
+      "tut": 1,
+      "coins": 31,
+      "x": -12,
+      "z": 12
+    },
+    "idle1": {
+      "tut": 1,
+      "coins": 31,
+      "x": -12,
+      "z": 12,
+      "floats": 0
+    }
+  },
+  "coinPicks": [
+    {
+      "taken": true,
+      "frames": 18,
+      "dist": 4.242640687119285,
+      "tut": {
+        "npc": false,
+        "coins": 2,
+        "chests": 0,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 32,
+      "floats": [
+        {
+          "t": "+1",
+          "x": 450,
+          "y": 239.419689984,
+          "gold": false
+        }
+      ],
+      "chip": "🧭 新手任务 · 和长者对话 · 金币 2/10 · 宝箱 0/1"
+    },
+    {
+      "taken": true,
+      "frames": 17,
+      "dist": 4.0056210504739465,
+      "tut": {
+        "npc": false,
+        "coins": 3,
+        "chests": 0,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 33,
+      "floats": [
+        {
+          "t": "+1",
+          "x": 450,
+          "y": 239.419689984,
+          "gold": false
+        },
+        {
+          "t": "+1",
+          "x": 485.2036863999999,
+          "y": 234.85072499269228,
+          "gold": false
+        }
+      ],
+      "chip": "🧭 新手任务 · 和长者对话 · 金币 3/10 · 宝箱 0/1"
+    },
+    {
+      "taken": true,
+      "frames": 14,
+      "dist": 3.619375377741304,
+      "tut": {
+        "npc": false,
+        "coins": 4,
+        "chests": 0,
+        "unlocked": false,
+        "unlockedAt": 0
+      },
+      "coins": 34,
+      "floats": [
+        {
+          "t": "+1",
+          "x": 450,
+          "y": 239.419689984,
+          "gold": false
+        },
+        {
+          "t": "+1",
+          "x": 485.2036863999999,
+          "y": 234.85072499269228,
+          "gold": false
+        },
+        {
+          "t": "+1",
+          "x": 437.65572858181156,
+          "y": 261.1776739502005,
+          "gold": false
+        }
+      ],
+      "chip": "🧭 新手任务 · 和长者对话 · 金币 4/10 · 宝箱 0/1"
+    }
+  ],
+  "sfxCoin": [
+    [
+      0
+    ],
+    [
+      0
+    ],
+    [
+      0
+    ]
+  ],
+  "rapidCombo": {
+    "picks": [
+      {
+        "taken": true,
+        "gold": false,
+        "tut": 5
+      },
+      {
+        "taken": true,
+        "gold": false,
+        "tut": 6
+      },
+      {
+        "taken": true,
+        "gold": false,
+        "tut": 10
+      }
+    ],
+    "steps": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "sleepTest": {
+    "zone": "forest",
+    "beasts": [
+      {
+        "kind": "creeper",
+        "dormant": true,
+        "dead": false
+      },
+      {
+        "kind": "creeper",
+        "dormant": true,
+        "dead": false
+      },
+      {
+        "kind": "creeper",
+        "dormant": true,
+        "dead": false
+      }
+    ],
+    "battle": false,
+    "qpanel": false,
+    "hints": [
+      "😴 词兽还在沉睡…先完成新手任务唤醒武器！"
+    ]
+  },
+  "wallTest": {
+    "ok": true,
+    "panel": false,
+    "wallOpen": false,
+    "pos": [
+      -14,
+      13
+    ],
+    "unlocked": false
+  },
+  "elder": {
+    "npc": false,
+    "now": true,
+    "celebrates": [
+      "😴 词兽还在沉睡…先完成新手任务唤醒武器！",
+      "📖 语法爬行者在这里游荡——它们说的句子，总是缺一块。",
+      "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。"
+    ],
+    "dist": 0.5999999999999996,
+    "npcPos": {
+      "x": -11,
+      "z": 7
+    }
+  },
+  "chest": {
+    "before": {
+      "coins": 41,
+      "chests": 0,
+      "pos": {
+        "x": -9,
+        "z": 6
+      }
+    },
+    "after": {
+      "coins": 46,
+      "chests": 1
+    },
+    "celebrates": [
+      "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+      "🎁 宝箱开启：+5 金币！",
+      "⚔️ 武器充能完成！词兽苏醒了——去战斗吧！"
+    ],
+    "opened": true
+  },
+  "unlock": {
+    "tut": {
+      "npc": true,
+      "coins": 11,
+      "chests": 1,
+      "unlocked": true,
+      "unlockedAt": 1796460022947
+    },
+    "chip": "🧭 新手任务 · 和长者对话✓ · 金币 10/10✓ · 宝箱 1/1✓",
+    "chipDisplay": "none",
+    "celebrates": [
+      "😴 词兽还在沉睡…先完成新手任务唤醒武器！",
+      "📖 语法爬行者在这里游荡——它们说的句子，总是缺一块。",
+      "🧙 长者：欢迎你，孩子。这座岛曾经会说很多种语言……现在，它只等你一个人。",
+      "🎁 宝箱开启：+5 金币！",
+      "⚔️ 武器充能完成！词兽苏醒了——去战斗吧！"
+    ],
+    "beasts": []
+  },
+  "forestAfterUnlock": {
+    "zone": "forest",
+    "beasts": [
+      {
+        "kind": "creeper",
+        "dormant": false,
+        "dead": false
+      },
+      {
+        "kind": "creeper",
+        "dormant": false,
+        "dead": false
+      },
+      {
+        "kind": "creeper",
+        "dormant": false,
+        "dead": false
+      }
+    ]
+  },
+  "battle": {
+    "ok": true,
+    "dormant": false,
+    "kind": "creeper",
+    "question": "grammar",
+    "paused": true
+  },
+  "visibility": {
+    "canvas": [
+      900,
+      640
+    ],
+    "coinsVisible": 28,
+    "coinsTotal": 33,
+    "npcVisible": true,
+    "chestVisible": 3,
+    "player": {
+      "x": -10.2,
+      "z": -6.6
+    },
+    "trailOnScreen": 5,
+    "trail": [
+      {
+        "x": -11.4,
+        "z": 5.6
+      },
+      {
+        "x": -10.9,
+        "z": 3.1
+      },
+      {
+        "x": -19,
+        "z": -5
+      },
+      {
+        "x": -19,
+        "z": -3
+      },
+      {
+        "x": -19,
+        "z": -1
+      },
+      {
+        "x": -19,
+        "z": 1
+      }
+    ]
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "dialogs": []
+}

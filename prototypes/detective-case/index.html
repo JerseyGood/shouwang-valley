@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>侦探事务所 · The Missing Trophy</title>
+<style>
+  html,body{margin:0;height:100%;background:#14100e;font-family:"PingFang SC",sans-serif;touch-action:manipulation;color:#e8dfcf}
+  #app{max-width:760px;margin:0 auto;padding:14px}
+  .office{background:#f4ead0;color:#3a3226;border-radius:12px;border:4px solid #2C2C2C;box-shadow:6px 6px 0 rgba(0,0,0,.4);padding:0;position:relative;overflow:hidden}
+  .casehead{background:#2a2620;color:#FFD84D;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #2C2C2C}
+  .casehead h1{font-size:17px;margin:0;font-weight:800}
+  .casehead .badge{font-size:11px;color:#c9b98a}
+  .lantern{position:absolute;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 38%,transparent 55%,rgba(20,14,8,.38) 100%)}
+  .desk{padding:16px;position:relative}
+  .storyline{font-size:13.5px;line-height:1.7;font-weight:600;margin-bottom:12px;color:#4a4336;background:#fffdf5;border-left:4px solid #8a7a5a;padding:8px 12px;border-radius:0 6px 6px 0}
+  .card{background:#fffdf5;border:2px solid #8a7a5a;border-radius:8px;padding:10px 12px;margin-bottom:10px;box-shadow:2px 3px 0 rgba(60,50,30,.25)}
+  .card.appear{animation:cardin .5s ease-out backwards}
+  @keyframes cardin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .who{font-weight:800;font-size:14px;color:#5B4B8A}
+  .line{font-size:14px;line-height:1.7;margin-top:4px;cursor:pointer;padding:9px 8px;border-radius:6px;border:2px solid transparent;min-height:44px;box-sizing:border-box;position:relative}
+  .line:hover{background:#fff}
+  .line .tw-cursor{display:inline-block;width:8px;background:#5B4B8A;height:16px;vertical-align:-2px;animation:blink .8s steps(1) infinite;margin-left:1px}
+  @keyframes blink{50%{opacity:0}}
+  .line.done{cursor:pointer}
+  .line.clue{border-color:#3E9B4F;background:#EAF6E4}
+  .line.clue::after{content:" 📌"}
+  .board{background:#2a2620;border-radius:10px;padding:14px 12px 16px;margin-bottom:12px;position:relative}
+  .board::before{content:"证物板";position:absolute;top:-9px;left:14px;background:#14100e;color:#c9b98a;font-size:11px;padding:2px 10px;border-radius:4px;letter-spacing:2px}
+  .pin{position:absolute;top:8px;right:10px;color:#D64545;font-size:16px}
+  .yarn-svg{display:block;width:100%;height:38px;margin:2px 0 4px}
+  .notebook{color:#FFD84D;font-size:13px;min-height:48px}
+  .notebook b{display:inline-block;background:#3a3325;border-radius:6px;padding:4px 8px;margin:3px 4px 0 0;font-weight:600;position:relative;cursor:pointer;border:1px solid #5a4d35}
+  .notebook b .tag{font-size:10px;color:#c9b98a;margin-left:4px}
+  .nbc{font-size:11px;color:#c9b98a}
+  .accuse{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .sus{background:#fffdf5;border:3px solid #2C2C2C;border-radius:8px;padding:10px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #2C2C2C}
+  .sus.sel{background:#FFD84D}
+  .solve{width:100%;font-size:16px;font-weight:800;padding:12px;background:#D64545;color:#fff;border:3px solid #2C2C2C;border-radius:8px;box-shadow:3px 3px 0 #2C2C2C;cursor:pointer}
+  .solve:active{transform:translate(2px,2px);box-shadow:none}
+  .feedback{min-height:52px;margin-top:8px;font-size:14px;font-weight:600;line-height:1.5}
+  .good{color:#3E9B4F}.bad{color:#B23B2E}.why{color:#8a7a5a;font-weight:400}
+  .end{position:absolute;inset:0;background:rgba(20,16,10,.95);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px;text-align:center;overflow:auto;z-index:20}
+  .end h2{font-size:24px;margin:0;color:#FFD84D}
+  .chain{font-size:14px;line-height:1.7;text-align:left;background:#fffdf5;color:#3a3226;border-radius:8px;padding:12px}
+  button.ghost{background:#F7EDD3;color:#222;border:3px solid #2C2C2C;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #2C2C2C}
+  .backmap{position:fixed;top:10px;right:10px;z-index:30;background:#2a2620;color:#c9b98a;border:2px solid #5a4d35;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;text-decoration:none}
+  .note{font-size:11.5px;color:#6d5f48;margin-top:10px}
+  .tagmenu{background:#14100e;border:2px solid #5a4d35;border-radius:8px;padding:4px;z-index:60;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)
+  .tagmenu button{display:block;width:100%;background:transparent;border:none;color:#FFD84D;font-size:12.5px;padding:7px 12px;cursor:pointer;text-align:left;border-radius:6px}
+  .tagmenu button:hover{background:#2a2620}
+</style>
+</head>
+<body>
+<a class="backmap" href="../world/index.html">🗺 守望谷</a>
+<div id="app">
+  <div class="office">
+    <div class="lantern"></div>
+    <div class="casehead">
+      <h1>🔍 案卷 001 · The Missing Trophy</h1>
+      <span class="badge">事务所 · 委托人:维拉</span>
+    </div>
+    <div class="desk">
+      <div class="storyline">周一放学后,音乐教室的奖杯不见了。三点到五点之间,有三个学生去过附近。读他们的证词,把可疑的记到证物板上,然后指认小偷。</div>
+      <div id="cards"></div>
+      <div class="board" id="board">
+        <div class="pin">📍</div>
+        <svg class="yarn-svg" id="yarn"></svg>
+        <div class="notebook">📓 <span class="nbc" id="nbc">0/6</span> <span id="nb">(点击证词记录;点证物可标注作用)</span></div>
+      </div>
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px">指认小偷:</div>
+      <div class="accuse" id="accuse"></div>
+      <button class="solve" id="solve">🔎 指认完毕,公布真相</button>
+      <div class="feedback" id="fb"></div>
+      <div class="note">所有句子一视同仁——游戏不会告诉你哪句重要。指认前给每条证据标注作用(🕵️不在场证明/👀在场/🎬行为)。指认错了会得到提示,还能补证据。</div>
+    </div>
+    <div class="end" id="end" style="display:none"></div>
+    <div class="tagmenu" id="tagmenu"></div>
+  </div>
+</div>
+<script src="world/story-data.js"></script>
+<script>
+'use strict';
+/* 侦探事务所 2.0(R4)
+ * 学习内核 = rev3 已对抗验证的机制,一字未动:句反馈一致(无 oracle)/证据标注(标注即理解)/
+ * 胜利=指认+≥2 正确链条+alibi 正确/两次错指定向提示/无真凶名泄露。
+ * R4 升级全部在表现层与叙事层:
+ *  - 证词打字机入场(点击立即展开全文,不打断阅读节奏;纯 CSS/JS)
+ *  - 证物板:红绳连线动画(已记证物挂到对应嫌疑人名签;SVG 弧线)
+ *  - 案情框架中文化(学习科学 T1 语言分工:框架 L1,证词 L2)
+ *  - 事务所场景感(案卷头/台灯光晕/证物板图钉)
+ *  - 背景世界入口(回守望谷地图)
+ * 剧情剂量:开场一句(≤25 汉字) + 结算镜像 ≤3 屏;题中静默。
+ */
+var SUSPECTS = ['Ben', 'Cara', 'Leo'];
+var CARDS = [
+  { who:'Ben（班长）', lines:[
+    { t:'I left the music room at 4:15. The trophy was still there.' },
+    { t:'The library was closed all Monday, so nobody could study there.', chain:'alibi' },
+    { t:'I saw Cara carrying a big bag near the music room at 4:30.', chain:'presence' }
+  ]},
+  { who:'Cara（合唱队）', lines:[
+    { t:'I was in the library from 4 to 5 pm that Monday. Ask anyone!' },
+    { t:'Leo wanted to win the singing prize this year.' },
+    { t:'I never touch the trophy. It is too heavy for me.' }
+  ]},
+  { who:'Leo（体育委员）', lines:[
+    { t:'I walked past the music room a few times. My shoes got dirty on the field.' },
+    { t:'The music room door was open at 4:40. I heard a bag close.', chain:'act' },
+    { t:'Cara looked nervous when she walked past me.' }
+  ]}
+];
+var CULPRIT = 'Cara';
+var CHAIN = [
+  'The library was closed all Monday, so nobody could study there.',
+  'I saw Cara carrying a big bag near the music room at 4:30.',
+  'The music room door was open at 4:40. I heard a bag close.'
+];
+var CAP = 6;
+var notebook = [], accusation = null, wrongAttempts = 0, finished = false;
+var LOG = { clicks: [], adds: [], removes: 0, accusations: 0, t0: Date.now() };
+var tags = {};
+var ROLES = [
+  { key: 'alibi',    label: '🕵️ 不在场证明' },
+  { key: 'presence', label: '👀 在场' },
+  { key: 'act',      label: '🎬 行为' }
+];
+var ROLE_LABEL = {}; ROLES.forEach(function(r){ ROLE_LABEL[r.key] = r.label; });
+var tagOfLine = {}; CARDS.forEach(function(c){ c.lines.forEach(function(l){ if (l.chain) tagOfLine[l.t] = l.chain; }); });
+function tagOf(t){ return tags[t]; }
+function correctHits(){ return CHAIN.filter(function(c){ return inNotebook(c) && tags[c] === tagOfLine[c]; }); }
+function alibiLocked(){ return inNotebook(CHAIN[0]) && tags[CHAIN[0]] === 'alibi'; }
+function inNotebook(t){ return notebook.indexOf(t) >= 0; }
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function lineAuthor(t){ for (var i = 0; i < CARDS.length; i++) { if (CARDS[i].lines.some(function(l){ return l.t === t; })) return CARDS[i].who; } return null; }
+function lineSuspect(t){ var a = lineAuthor(t) || ''; for (var i = 0; i < SUSPECTS.length; i++) if (a.indexOf(SUSPECTS[i]) >= 0) return SUSPECTS[i]; return null; }
+
+/* 打字机:逐词显词(不是逐字母——A2 儿童按词读);点击行立即展开;速度 55ms/词 */
+var twState = {};
+function typeLine(el, text, done){
+  el.classList.add('done');
+  if (twState[el.id]) { el.textContent = text; if (done) done(); return; }
+  twState[el.id] = true;
+  var words = text.split(' ');
+  var k = 0;
+  el.innerHTML = '';
+  var span = document.createElement('span'); el.appendChild(span);
+  var cur = document.createElement('span'); cur.className = 'tw-cursor'; el.appendChild(cur);
+  var timer = setInterval(function(){
+    if (k >= words.length) { clearInterval(timer); cur.remove(); el.textContent = text; el._full = true; if (done) done(); return; }
+    span.textContent += (k ? ' ' : '') + words[k];
+    k++;
+  }, 55);
+  el._skip = function(){ clearInterval(timer); cur.remove(); el.textContent = text; el._full = true; if (done) done(); };
+}
+
+/* 红绳:已记证物 → 作者嫌疑人,SVG 弧线 */
+function drawYarn(){
+  var svg = $('yarn');
+  var pins = [];
+  notebook.forEach(function(n){
+    var chip = document.querySelector('.chip[data-t="' + CSS.escape(n) + '"]');
+    if (chip) pins.push({ chip: chip, suspect: lineSuspect(n) });
+  });
+  if (!pins.length) { svg.innerHTML = ''; return; }
+  var W = svg.clientWidth || 500;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' 38');
+  var paths = '';
+  pins.forEach(function(p){
+    if (!p.suspect) return;
+    var y = 30 + (SUSPECTS.indexOf(p.suspect) - 1) * 4;
+    var x1 = 14, x2 = W - 14;
+    paths += '<path d="M' + x1 + ' 8 Q' + (W / 2) + ' ' + (y - 22) + ' ' + x2 + ' ' + y + '" fill="none" stroke="#D64545" stroke-width="1.6" opacity=".55" stroke-dasharray="150" stroke-dashoffset="150"><animate attributeName="stroke-dashoffset" from="150" to="0" dur="0.5s" fill="freeze"/></path>';
+  });
+  // 嫌疑人名签
+  var labels = '';
+  SUSPECTS.forEach(function(s, i){
+    labels += '<text x="' + (W - 14) + '" y="' + (30 + (i - 1) * 4) + '" text-anchor="end" font-size="9" fill="#c9b98a">' + s + '</text>';
+  });
+  svg.innerHTML = paths + labels;
+}
+
+function render(){
+  var html = '';
+  DECK.forEach(function (c, ci) {
+    html += '<div class="card appear" style="animation-delay:' + (ci * 120) + 'ms"><div class="who">🗣 ' + esc(c.who) + '</div>';
+    c.lines.forEach(function (l, li) {
+      var id = 'l' + ci + '_' + li;
+      var cls = 'line' + (inNotebook(l.t) ? ' clue' : '');
+      html += '<div class="' + cls + '" id="' + id + '" data-t="' + esc(l.t) + '"></div>';
+    });
+    html += '</div>';
+  });
+  $('cards').innerHTML = html;
+  var pending = DECK.length * 3;
+  var kickoff = function(){
+    // 卡片入场后逐行打字机(卡内顺序)
+    DECK.forEach(function (c, ci) {
+      c.lines.forEach(function (l, li) {
+        var el = $('l' + ci + '_' + li);
+        setTimeout(function(){ typeLine(el, l.t, null); }, ci * 150 + li * 40);
+      });
+    });
+  };
+  kickoff();
+  $('cards').querySelectorAll('.line').forEach(function (el) {
+    el.onclick = function () {
+      if (finished) return;
+      // 打字机进行中:先展开全文再执行记录(点击=立即读完)
+      if (el._skip && !el._full) { el._skip(); }
+      var t = el.dataset.t;
+      LOG.clicks.push(t.slice(0, 24));
+      if (inNotebook(t)) {
+        notebook.splice(notebook.indexOf(t), 1);
+        LOG.removes++;
+        $('fb').className = 'feedback why';
+        $('fb').textContent = '✏️ 已从证物板移除(' + notebook.length + '/' + CAP + ')。判断是你的。';
+      } else if (notebook.length >= CAP) {
+        $('fb').className = 'feedback why';
+        $('fb').textContent = '证物板满了(' + CAP + '/' + CAP + ')——点已记的证物移除一条,再记录新的。';
+      } else {
+        notebook.push(t);
+        LOG.adds.push(t.slice(0, 24));
+        $('fb').className = 'feedback why';
+        $('fb').textContent = '📌 已记上证物板(' + notebook.length + '/' + CAP + ')。所有句子一视同仁——判断是你的。';
+      }
+      render();
+    };
+  });
+  $('accuse').innerHTML = SUSPECTS.map(function (s) {
+    return '<div class="sus' + (accusation === s ? ' sel' : '') + '" data-s="' + s + '">' + s + '</div>';
+  }).join('');
+  $('accuse').querySelectorAll('.sus').forEach(function (el) {
+    el.onclick = function () { if (!finished) { accusation = el.dataset.s; render(); } };
+  });
+  $('nbc').textContent = notebook.length + '/' + CAP;
+  $('nb').innerHTML = notebook.length
+    ? notebook.map(function (n) {
+        var tag = tagOf(n);
+        var lbl = tag ? ROLE_LABEL[tag].slice(2) : '待标注';
+        return '<b class="chip" data-t="' + esc(n) + '" title="点我标注作用">' + esc(n.length > 16 ? n.slice(0, 16) + '…' : n) + '<span class="tag">' + lbl + '</span></b>';
+      }).join('')
+    : '(点击证词记录;点证物可标注作用)';
+  $('nb').querySelectorAll('.chip').forEach(function (chip) {
+    chip.onclick = function (e) {
+      if (finished) return;
+      e.stopPropagation();
+      openTagMenu(chip);
+    };
+  });
+  drawYarn();
+}
+
+/* 标注菜单(原地弹出,点选即标) */
+var menuFor = null;
+function openTagMenu(chip){
+  var menu = $('tagmenu');
+  menuFor = chip.dataset.t;
+  var r = chip.getBoundingClientRect();
+  var host = document.querySelector('.office').getBoundingClientRect();
+  // R7:先确保 chip 在视口内(向下滚动),再钳制菜单位置不溢出
+  if (r.bottom > window.innerHeight - 40 || r.top < 40) chip.scrollIntoView({ block: 'center', behavior: 'instant' });
+  r = chip.getBoundingClientRect();
+  menu.style.display = 'block';
+  menu.style.position = 'fixed'; // 相对视口,不再依赖长页面内偏移
+  var mw = 150, mh = 170;
+  menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - mw - 8)) + 'px';
+  menu.style.top = Math.max(8, Math.min(r.bottom + 6, window.innerHeight - mh - 8)) + 'px';
+  menu.innerHTML = ROLES.map(function(role){
+    var on = tags[menuFor] === role.key;
+    return '<button data-k="' + role.key + '"' + (on ? ' style="background:#2a2620"' : '') + '>' + role.label + (on ? ' ✓' : '') + '</button>';
+  }).join('') + '<button data-k="none">🏷️ 清除标注</button>';
+  menu.querySelectorAll('button').forEach(function(b){
+    b.onclick = function(){
+      var k = b.dataset.k;
+      if (k === 'none') delete tags[menuFor]; else tags[menuFor] = k;
+      LOG.clicks.push('tag:' + menuFor.slice(0, 16));
+      menu.style.display = 'none';
+      render();
+    };
+  });
+}
+document.addEventListener('click', function(e){ if (!$('tagmenu').contains(e.target)) $('tagmenu').style.display = 'none'; });
+
+var DECK = CARDS.map(function(c){ return { who: c.who, lines: shuffle(c.lines.slice()) }; });
+DECK = shuffle(DECK);
+
+var TRUTH = '<div class="chain"><b>真相:</b>' +
+  'Cara 说周一 4–5 点她在图书馆,但 Ben 的证词说 <b>图书馆整个周一都关着</b>——同一天、同一时间,两个说法不能都对,她的不在场证明是假的。' +
+  'Ben 在 4:30 看见 <b>Cara 拎着一个大包</b>在音乐室旁,Leo 在 4:40 听到 <b>音乐室里有人拉上包</b>——时间线对上了。小偷是 Cara。' +
+  '<br><b>想一想:</b>"太重了我拿不动"也可疑,但可疑 ≠ 证据——能定案的是<b>对得上时间的证据链</b>,不是感觉。</div>';
+
+function finish(win, reason){
+  finished = true;
+  var tagStats = { correct: 0, total: 0 };
+  notebook.forEach(function (n) { if (tagOfLine[n]) { tagStats.total++; if (tags[n] === tagOfLine[n]) tagStats.correct++; } });
+  try { localStorage.setItem('dc-last-run', JSON.stringify({
+    win: win, accusations: LOG.accusations, clicks: LOG.clicks.length,
+    notebookFinal: notebook, chainHits: correctHits().length,
+    tagsCorrect: tagStats.correct, tagsTotal: tagStats.total,
+    durationMs: Date.now() - LOG.t0, at: new Date().toISOString()
+  })); } catch (e) {}
+  var e = $('end');
+  e.style.display = 'flex';
+  e.innerHTML = '<h2>' + (win ? '🎉 Case Closed!' : '🔍 真相揭晓') + '</h2>' + TRUTH +
+    '<div style="font-size:13px;color:#8a7a5a">' + reason + '</div>' +
+    '<div style="font-size:13px;color:#8a7a5a">纸笔衔接:用 3 句英文把这个故事讲给爸爸/妈妈听(Who did it? How do you know?)。</div>' +
+    '<div style="display:flex;gap:10px;justify-content:center"><button class="ghost" onclick="location.reload()">再办一次(证词顺序会重洗)</button>' +
+    '<a class="ghost" style="text-decoration:none" href="../world/index.html#map">🗺 回守望谷</a></div>';
+}
+
+$('solve').onclick = function () {
+  if (finished) return;
+  var fb = $('fb');
+  if (!accusation) { fb.className = 'feedback bad'; fb.textContent = '先点一个名字指认小偷。'; return; }
+  if (notebook.length < 2) { fb.className = 'feedback bad'; fb.textContent = '至少先记 2 条笔记再指认——空手指认说服不了任何人。'; return; }
+  LOG.accusations++;
+  var hits = correctHits();
+  var alibiOk = alibiLocked();
+  if (accusation === CULPRIT && hits.length >= 2 && alibiOk) {
+    fb.className = 'feedback good';
+    fb.textContent = '✅ 破案!' + hits.length + '/3 条证据作用标注正确,证据链完整。';
+    finish(true, '你用的证据链:' + hits.length + ' 条,且全部标注正确。');
+    return;
+  }
+  wrongAttempts++;
+  var tips = [];
+  if (accusation !== CULPRIT) tips.push('再想想:谁的证词和别人的说法对不上?那个人的话才值得怀疑。');
+  if (!inNotebook(CHAIN[0]) || !alibiOk) tips.push('证物板上还没有一条被正确标注为「🕵️ 不在场证明」的证据——重读证词,找出能<b>推翻不在场证明</b>的那句,并标注它。');
+  else if (hits.length < 2) tips.push('推翻不在场证明只是开始——还要把「👀 在场」「🎬 行为」证据也<b>标注正确</b>。');
+  else tips.push('有证据的作用被标错了——重读每句证词,重新标注。');
+  fb.className = 'feedback bad';
+  fb.innerHTML = '❌ 还没有足够的证据链。' + tips.join(' ') + (wrongAttempts < 2 ? '<div class="why">(还可以修改证物板和标注后再指认一次;再次指认错误就会公布真相。)</div>' : '');
+  if (wrongAttempts >= 2) {
+    finish(false, '两次指认都没有形成标注完整的证据链。');
+  }
+};
+render();
+</script>
+</body>
+</html>

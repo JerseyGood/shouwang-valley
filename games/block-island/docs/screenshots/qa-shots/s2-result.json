@@ -1,0 +1,1236 @@
+{
+  "stage": 2,
+  "startedAt": "2026-12-05T08:46:21.068Z",
+  "checks": {
+    "森林词兽触发战斗": {
+      "ok": true,
+      "detail": {
+        "type": "grammar",
+        "paused": true
+      }
+    },
+    "战斗面板存在且可读（4 个词块）": {
+      "ok": true,
+      "detail": {
+        "tiles": 4,
+        "h": 202.1875
+      }
+    },
+    "战斗面板不遮住玩家/词兽": {
+      "ok": true,
+      "detail": {
+        "player": {
+          "sx": 741.7163586346035,
+          "sy": 186.99998127658307
+        },
+        "beast": {
+          "sx": 709.7163586346035,
+          "sy": 162.8464020939279
+        },
+        "panelTop": 436.21875,
+        "panelBottom": 638.40625
+      }
+    },
+    "战斗面板有可见的逃跑/关闭入口": {
+      "ok": false,
+      "detail": []
+    },
+    "战斗引信会随时间倒计时": {
+      "ok": false,
+      "detail": {
+        "before": 13.94,
+        "after": 13.94,
+        "textBefore": "13.9s",
+        "textAfter": "13.9s",
+        "worldPaused": true
+      }
+    },
+    "引信数字 UI 会随倒计时变化": {
+      "ok": false,
+      "detail": {
+        "before": "13.9s",
+        "after": "13.9s"
+      }
+    },
+    "点错词块：战斗记录 wrong+1 且连击清零": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "hp": 3,
+          "combo": 0,
+          "wrong": 0,
+          "fuse": 13.94,
+          "srs": {},
+          "stats": {},
+          "qid": "g-40",
+          "answer": 0
+        },
+        "after": {
+          "hp": 3,
+          "combo": 0,
+          "wrong": 1,
+          "fuse": 14,
+          "srs": {
+            "box": 0,
+            "due": 1796546807181,
+            "wrong": 1,
+            "right": 0,
+            "last": 1796460407181
+          },
+          "stats": {
+            "right": 0,
+            "wrong": 1
+          },
+          "explain": true,
+          "bad": 1,
+          "sfx": [
+            "wrong"
+          ]
+        }
+      }
+    },
+    "答错后有解释卡（学习反馈）": {
+      "ok": true,
+      "detail": {
+        "explain": true
+      }
+    },
+    "答错写入 SRS（wrong=1，1 天后到期）": {
+      "ok": true,
+      "detail": {
+        "box": 0,
+        "due": 1796546807181,
+        "wrong": 1,
+        "right": 0,
+        "last": 1796460407181
+      }
+    },
+    "答错音效被调用": {
+      "ok": true,
+      "detail": [
+        "wrong"
+      ]
+    },
+    "答对 3 次后出现胜利卡与奖励文案": {
+      "ok": true,
+      "detail": {
+        "text": "🏆 Victory!🪙 +10 金币⭐ +1 星星✨ +12 XP继续冒险",
+        "w": 900,
+        "h": 640,
+        "coins": 33,
+        "stars": 0
+      }
+    },
+    "点“继续冒险”结算奖励（金币+10/星+1/胜场+1）": {
+      "ok": true,
+      "detail": {
+        "before": {
+          "coins": 33,
+          "stars": 0,
+          "wins": 0,
+          "hearts": 5
+        },
+        "after": {
+          "coins": 43,
+          "stars": 1,
+          "wins": 1,
+          "hearts": 6,
+          "battle": false,
+          "qpanel": false,
+          "victory": false,
+          "paused": false
+        }
+      }
+    },
+    "结算后世界恢复、战斗 UI 清空": {
+      "ok": true,
+      "detail": {
+        "coins": 43,
+        "stars": 1,
+        "wins": 1,
+        "hearts": 6,
+        "battle": false,
+        "qpanel": false,
+        "victory": false,
+        "paused": false
+      }
+    },
+    "胜利音效被调用": {
+      "ok": true,
+      "detail": [
+        "wrong",
+        "correct",
+        "correct",
+        "correct",
+        "win",
+        "correct"
+      ]
+    },
+    "SRS 到期后复仇词兽出现": {
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "qid": "g-40",
+        "zone": "forest",
+        "rev": [
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "hp": "g-40"
+          }
+        ],
+        "revBanner": true
+      }
+    },
+    "M 键打开地图面板": {
+      "ok": true,
+      "detail": {
+        "zones": 8,
+        "paused": true
+      }
+    },
+    "“看全岛”打开全岛图（地图标记/图例）": {
+      "ok": true,
+      "detail": {
+        "legend": 15,
+        "size": [
+          810,
+          450
+        ],
+        "scale": 0.294
+      }
+    },
+    "全岛图玩家位置标记命中（“你在这里”）": {
+      "ok": true,
+      "detail": {
+        "px": {
+          "x": 377,
+          "y": 159
+        },
+        "yellow": 47
+      }
+    },
+    "关闭地图后世界恢复、面板清空": {
+      "ok": true,
+      "detail": {
+        "panel": false,
+        "ov": false,
+        "mapOpen": false,
+        "paused": false
+      }
+    },
+    "B 键进入建造模式": {
+      "ok": true,
+      "detail": {
+        "active": true,
+        "bar": true,
+        "display": "flex",
+        "coins": 43,
+        "built": [],
+        "btn": "⏹ 建造中",
+        "barRect": {
+          "x": 450,
+          "y": 441,
+          "w": 528,
+          "h": 159
+        },
+        "placeRect": {
+          "x": 467,
+          "y": 543,
+          "w": 74,
+          "h": 44
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 24)"
+      }
+    },
+    "建造条入场后回到屏幕中央（不半屏偏移）": {
+      "ok": false,
+      "detail": {
+        "bar": {
+          "x": 450,
+          "y": 441,
+          "w": 528,
+          "h": 159
+        },
+        "transform": "matrix(1, 0, 0, 1, 0, 24)"
+      }
+    },
+    "放 3 块砖：金币正确扣减 3": {
+      "ok": true,
+      "detail": {
+        "before": 43,
+        "after": 40
+      }
+    },
+    "放 3 块砖：存档 3 条 + 场景 3 个方块": {
+      "ok": true,
+      "detail": {
+        "built": 3,
+        "meshes": 3,
+        "scene": 3
+      }
+    },
+    "方块稳站整数格、按 2 层叠放（不悬浮/半格）": {
+      "ok": true,
+      "detail": [
+        {
+          "x": -4,
+          "z": 11,
+          "y": 4,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 4,
+          "ok": true
+        },
+        {
+          "x": -4,
+          "z": 11,
+          "y": 6,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 6,
+          "ok": true
+        },
+        {
+          "x": -4,
+          "z": 11,
+          "y": 8,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 8,
+          "ok": true
+        }
+      ]
+    },
+    "拆 1 块：金币返还 1、只剩 2 块": {
+      "ok": true,
+      "detail": {
+        "coins": 41,
+        "built": 2,
+        "entries": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11,
+            "c": 7192133
+          }
+        ],
+        "meshes": 2,
+        "blocksInScene": 2
+      }
+    },
+    "拆的是最上面一块": {
+      "ok": true,
+      "detail": {
+        "afterPlace": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 8,
+            "z": 11,
+            "c": 7192133
+          }
+        ],
+        "afterRemove": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11,
+            "c": 7192133
+          }
+        ]
+      }
+    },
+    "退出建造后工具条隐藏、方块保留": {
+      "ok": true,
+      "detail": {
+        "active": false,
+        "barDisplay": "none",
+        "built": 2,
+        "blocksInScene": 2,
+        "coins": 41,
+        "btn": "⏹ 建造中"
+      }
+    },
+    "从建造条“✕ 退出建造”退出时，HUD 按钮同步复位": {
+      "ok": false,
+      "detail": {
+        "active": false,
+        "barDisplay": "none",
+        "built": 2,
+        "blocksInScene": 2,
+        "coins": 41,
+        "btn": "⏹ 建造中"
+      }
+    },
+    "重新进入建造不重复/不泄漏方块": {
+      "ok": true,
+      "detail": {
+        "active": true,
+        "meshes": 2,
+        "blocksInScene": 2,
+        "built": 2
+      }
+    },
+    "全程无 JS 异常": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "steps": [
+    {
+      "t": 1796460398815,
+      "name": "战斗面板信息",
+      "data": {
+        "q": {
+          "id": "g-40",
+          "type": "grammar",
+          "answer": 0,
+          "options": [
+            "gets",
+            "will get",
+            "got",
+            "is getting"
+          ],
+          "prompt": "He will write to us as soon as he ___ there."
+        },
+        "panel": {
+          "x": 111,
+          "y": 436.21875,
+          "w": 678,
+          "h": 202.1875,
+          "bottom": 638.40625
+        },
+        "viewport": [
+          900,
+          640
+        ],
+        "coverage": 23.8,
+        "playerScreen": {
+          "sx": 741.7163586346035,
+          "sy": 186.99998127658307
+        },
+        "beastScreen": {
+          "sx": 709.7163586346035,
+          "sy": 162.8464020939279
+        },
+        "playerBehindPanel": false,
+        "beastBehindPanel": false,
+        "paused": true,
+        "fuse": 13.94,
+        "fuseMax": 14,
+        "fusetxt": "13.9s",
+        "tiles": 4
+      }
+    },
+    {
+      "t": 1796460404499,
+      "name": "引信 2.5 秒前后",
+      "data": {
+        "before": {
+          "fuse": 13.94,
+          "fuseMax": 14,
+          "txt": "13.9s",
+          "state": "asking",
+          "hp": 3,
+          "combo": 0
+        },
+        "after": {
+          "fuse": 13.94,
+          "fuseMax": 14,
+          "txt": "13.9s",
+          "state": "asking",
+          "hp": 3,
+          "combo": 0
+        }
+      }
+    },
+    {
+      "t": 1796460407438,
+      "name": "答错一次",
+      "data": {
+        "clicked": "will get",
+        "before": {
+          "hp": 3,
+          "combo": 0,
+          "wrong": 0,
+          "fuse": 13.94,
+          "srs": {},
+          "stats": {},
+          "qid": "g-40",
+          "answer": 0
+        },
+        "after": {
+          "hp": 3,
+          "combo": 0,
+          "wrong": 1,
+          "fuse": 14,
+          "srs": {
+            "box": 0,
+            "due": 1796546807181,
+            "wrong": 1,
+            "right": 0,
+            "last": 1796460407181
+          },
+          "stats": {
+            "right": 0,
+            "wrong": 1
+          },
+          "explain": true,
+          "bad": 1,
+          "sfx": [
+            "wrong"
+          ]
+        }
+      }
+    },
+    {
+      "t": 1796460410277,
+      "name": "答错后复仇词兽状态",
+      "data": {
+        "revBeasts": 0,
+        "dueInHours": 24,
+        "srsEntry": {
+          "box": 0,
+          "due": 1796546807181,
+          "wrong": 1,
+          "right": 0,
+          "last": 1796460407181
+        }
+      }
+    },
+    {
+      "t": 1796460414706,
+      "name": "连答正确",
+      "data": [
+        {
+          "i": 0,
+          "q": {
+            "answer": 0,
+            "hp": 3,
+            "qid": "g-40",
+            "type": "grammar"
+          },
+          "clicked": "gets",
+          "post": {
+            "hp": 2,
+            "combo": 1,
+            "state": "asking",
+            "txt": "",
+            "question": "g-40"
+          }
+        },
+        {
+          "i": 1,
+          "q": {
+            "answer": 1,
+            "hp": 2,
+            "qid": "g-19",
+            "type": "grammar"
+          },
+          "clicked": "is delivered",
+          "post": {
+            "hp": 1,
+            "combo": 2,
+            "state": "asking",
+            "txt": "",
+            "question": "g-19"
+          }
+        },
+        {
+          "i": 2,
+          "q": {
+            "answer": 2,
+            "hp": 1,
+            "qid": "g-11",
+            "type": "grammar"
+          },
+          "clicked": "hidden",
+          "post": {
+            "hp": 0,
+            "combo": 3,
+            "state": "done",
+            "txt": "",
+            "question": "g-11"
+          }
+        }
+      ]
+    },
+    {
+      "t": 1796460415450,
+      "name": "胜利卡",
+      "data": {
+        "text": "🏆 Victory!🪙 +10 金币⭐ +1 星星✨ +12 XP继续冒险",
+        "w": 900,
+        "h": 640,
+        "coins": 33,
+        "stars": 0
+      }
+    },
+    {
+      "t": 1796460419956,
+      "name": "SRS 到期后重进森林",
+      "data": {
+        "ok": true,
+        "qid": "g-40",
+        "zone": "forest",
+        "rev": [
+          {
+            "kind": "creeper",
+            "dormant": false,
+            "hp": "g-40"
+          }
+        ],
+        "revBanner": true
+      }
+    },
+    {
+      "t": 1796460420539,
+      "name": "地图面板",
+      "data": {
+        "open": true,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 900,
+          "h": 640
+        },
+        "zones": 8,
+        "back": true,
+        "overviewBtn": true,
+        "mapOpen": true,
+        "paused": true
+      }
+    },
+    {
+      "t": 1796460424687,
+      "name": "看全岛",
+      "data": {
+        "w": 810,
+        "h": 450,
+        "scale": 0.294,
+        "legend": 15,
+        "playerMarkerPx": {
+          "x": 377,
+          "y": 159
+        },
+        "yellowAtMarker": 47,
+        "rect": {
+          "w": 900,
+          "h": 640
+        },
+        "text": "🖼 方块岛全貌 · Block Island✕ 关闭"
+      }
+    },
+    {
+      "t": 1796460428372,
+      "name": "建造模式（刚进入）",
+      "data": {
+        "spot": {
+          "x": -4,
+          "z": 10,
+          "h": 3.57
+        },
+        "on": {
+          "active": true,
+          "bar": true,
+          "display": "flex",
+          "coins": 43,
+          "built": [],
+          "btn": "⏹ 建造中",
+          "barRect": {
+            "x": 450,
+            "y": 441,
+            "w": 528,
+            "h": 159
+          },
+          "placeRect": {
+            "x": 467,
+            "y": 543,
+            "w": 74,
+            "h": 44
+          },
+          "transform": "matrix(1, 0, 0, 1, 0, 24)"
+        }
+      }
+    },
+    {
+      "t": 1796460433548,
+      "name": "建造条动画结束",
+      "data": {
+        "bar": {
+          "x": 186,
+          "y": 417,
+          "w": 528,
+          "h": 159
+        },
+        "place": {
+          "x": 203,
+          "y": 519,
+          "w": 74,
+          "h": 44
+        },
+        "transform": "matrix(1, 0, 0, 1, -264, 0)"
+      }
+    },
+    {
+      "t": 1796460434466,
+      "name": "放 3 块砖",
+      "data": {
+        "coins": 40,
+        "built": 3,
+        "entries": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 8,
+            "z": 11,
+            "c": 7192133
+          }
+        ],
+        "meshes": 3,
+        "blocksInScene": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11
+          },
+          {
+            "x": -4,
+            "y": 8,
+            "z": 11
+          }
+        ]
+      }
+    },
+    {
+      "t": 1796460434467,
+      "name": "方块网格/叠放对齐",
+      "data": [
+        {
+          "x": -4,
+          "z": 11,
+          "y": 4,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 4,
+          "ok": true
+        },
+        {
+          "x": -4,
+          "z": 11,
+          "y": 6,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 6,
+          "ok": true
+        },
+        {
+          "x": -4,
+          "z": 11,
+          "y": 8,
+          "base": 4,
+          "intX": true,
+          "intZ": true,
+          "intY": true,
+          "expected": 8,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "t": 1796460437226,
+      "name": "拆 1 块砖",
+      "data": {
+        "coins": 41,
+        "built": 2,
+        "entries": [
+          {
+            "x": -4,
+            "y": 4,
+            "z": 11,
+            "c": 7192133
+          },
+          {
+            "x": -4,
+            "y": 6,
+            "z": 11,
+            "c": 7192133
+          }
+        ],
+        "meshes": 2,
+        "blocksInScene": 2
+      }
+    },
+    {
+      "t": 1796460442961,
+      "name": "空闲帧间隔（无头参考）",
+      "data": {
+        "n": 7,
+        "min": 254.8,
+        "med": 281.1,
+        "p95": 294.5,
+        "max": 294.5
+      }
+    }
+  ],
+  "shots": {},
+  "battleInfo": {
+    "q": {
+      "id": "g-40",
+      "type": "grammar",
+      "answer": 0,
+      "options": [
+        "gets",
+        "will get",
+        "got",
+        "is getting"
+      ],
+      "prompt": "He will write to us as soon as he ___ there."
+    },
+    "panel": {
+      "x": 111,
+      "y": 436.21875,
+      "w": 678,
+      "h": 202.1875,
+      "bottom": 638.40625
+    },
+    "viewport": [
+      900,
+      640
+    ],
+    "coverage": 23.8,
+    "playerScreen": {
+      "sx": 741.7163586346035,
+      "sy": 186.99998127658307
+    },
+    "beastScreen": {
+      "sx": 709.7163586346035,
+      "sy": 162.8464020939279
+    },
+    "playerBehindPanel": false,
+    "beastBehindPanel": false,
+    "paused": true,
+    "fuse": 13.94,
+    "fuseMax": 14,
+    "fusetxt": "13.9s",
+    "tiles": 4
+  },
+  "battleButtons": [],
+  "fuse": {
+    "f0": {
+      "fuse": 13.94,
+      "fuseMax": 14,
+      "txt": "13.9s",
+      "state": "asking",
+      "hp": 3,
+      "combo": 0
+    },
+    "f1": {
+      "fuse": 13.94,
+      "fuseMax": 14,
+      "txt": "13.9s",
+      "state": "asking",
+      "hp": 3,
+      "combo": 0
+    }
+  },
+  "wrong": {
+    "before": {
+      "hp": 3,
+      "combo": 0,
+      "wrong": 0,
+      "fuse": 13.94,
+      "srs": {},
+      "stats": {},
+      "qid": "g-40",
+      "answer": 0
+    },
+    "after": {
+      "hp": 3,
+      "combo": 0,
+      "wrong": 1,
+      "fuse": 14,
+      "srs": {
+        "box": 0,
+        "due": 1796546807181,
+        "wrong": 1,
+        "right": 0,
+        "last": 1796460407181
+      },
+      "stats": {
+        "right": 0,
+        "wrong": 1
+      },
+      "explain": true,
+      "bad": 1,
+      "sfx": [
+        "wrong"
+      ]
+    },
+    "clicked": {
+      "x": 368.75,
+      "y": 565.40625,
+      "w": 152.5,
+      "h": 64,
+      "text": "will get",
+      "idx": "1"
+    }
+  },
+  "revengeImmediate": {
+    "revBeasts": 0,
+    "dueInHours": 24,
+    "srsEntry": {
+      "box": 0,
+      "due": 1796546807181,
+      "wrong": 1,
+      "right": 0,
+      "last": 1796460407181
+    }
+  },
+  "answers": [
+    {
+      "i": 0,
+      "q": {
+        "answer": 0,
+        "hp": 3,
+        "qid": "g-40",
+        "type": "grammar"
+      },
+      "clicked": "gets",
+      "post": {
+        "hp": 2,
+        "combo": 1,
+        "state": "asking",
+        "txt": "",
+        "question": "g-40"
+      }
+    },
+    {
+      "i": 1,
+      "q": {
+        "answer": 1,
+        "hp": 2,
+        "qid": "g-19",
+        "type": "grammar"
+      },
+      "clicked": "is delivered",
+      "post": {
+        "hp": 1,
+        "combo": 2,
+        "state": "asking",
+        "txt": "",
+        "question": "g-19"
+      }
+    },
+    {
+      "i": 2,
+      "q": {
+        "answer": 2,
+        "hp": 1,
+        "qid": "g-11",
+        "type": "grammar"
+      },
+      "clicked": "hidden",
+      "post": {
+        "hp": 0,
+        "combo": 3,
+        "state": "done",
+        "txt": "",
+        "question": "g-11"
+      }
+    }
+  ],
+  "victoryVisible": true,
+  "victoryCard": {
+    "text": "🏆 Victory!🪙 +10 金币⭐ +1 星星✨ +12 XP继续冒险",
+    "w": 900,
+    "h": 640,
+    "coins": 33,
+    "stars": 0
+  },
+  "finish": {
+    "before": {
+      "coins": 33,
+      "stars": 0,
+      "wins": 0,
+      "hearts": 5
+    },
+    "after": {
+      "coins": 43,
+      "stars": 1,
+      "wins": 1,
+      "hearts": 6,
+      "battle": false,
+      "qpanel": false,
+      "victory": false,
+      "paused": false
+    },
+    "clicked": true
+  },
+  "revenge": {
+    "ok": true,
+    "qid": "g-40",
+    "zone": "forest",
+    "rev": [
+      {
+        "kind": "creeper",
+        "dormant": false,
+        "hp": "g-40"
+      }
+    ],
+    "revBanner": true
+  },
+  "map": {
+    "open": true,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "w": 900,
+      "h": 640
+    },
+    "zones": 8,
+    "back": true,
+    "overviewBtn": true,
+    "mapOpen": true,
+    "paused": true
+  },
+  "overview": {
+    "w": 810,
+    "h": 450,
+    "scale": 0.294,
+    "legend": 15,
+    "playerMarkerPx": {
+      "x": 377,
+      "y": 159
+    },
+    "yellowAtMarker": 47,
+    "rect": {
+      "w": 900,
+      "h": 640
+    },
+    "text": "🖼 方块岛全貌 · Block Island✕ 关闭"
+  },
+  "mapClosed": {
+    "panel": false,
+    "ov": false,
+    "mapOpen": false,
+    "paused": false
+  },
+  "buildSpot": {
+    "x": -4,
+    "z": 10,
+    "h": 3.57
+  },
+  "buildInitial": {
+    "barRect": {
+      "x": 450,
+      "y": 441,
+      "w": 528,
+      "h": 159
+    },
+    "placeRect": {
+      "x": 467,
+      "y": 543,
+      "w": 74,
+      "h": 44
+    },
+    "transform": "matrix(1, 0, 0, 1, 0, 24)"
+  },
+  "buildSettled": {
+    "bar": {
+      "x": 186,
+      "y": 417,
+      "w": 528,
+      "h": 159
+    },
+    "place": {
+      "x": 203,
+      "y": 519,
+      "w": 74,
+      "h": 44
+    },
+    "transform": "matrix(1, 0, 0, 1, -264, 0)"
+  },
+  "buildPlace": {
+    "coins": 40,
+    "built": 3,
+    "entries": [
+      {
+        "x": -4,
+        "y": 4,
+        "z": 11,
+        "c": 7192133
+      },
+      {
+        "x": -4,
+        "y": 6,
+        "z": 11,
+        "c": 7192133
+      },
+      {
+        "x": -4,
+        "y": 8,
+        "z": 11,
+        "c": 7192133
+      }
+    ],
+    "meshes": 3,
+    "blocksInScene": [
+      {
+        "x": -4,
+        "y": 4,
+        "z": 11
+      },
+      {
+        "x": -4,
+        "y": 6,
+        "z": 11
+      },
+      {
+        "x": -4,
+        "y": 8,
+        "z": 11
+      }
+    ]
+  },
+  "buildAlign": [
+    {
+      "x": -4,
+      "z": 11,
+      "y": 4,
+      "base": 4,
+      "intX": true,
+      "intZ": true,
+      "intY": true,
+      "expected": 4,
+      "ok": true
+    },
+    {
+      "x": -4,
+      "z": 11,
+      "y": 6,
+      "base": 4,
+      "intX": true,
+      "intZ": true,
+      "intY": true,
+      "expected": 6,
+      "ok": true
+    },
+    {
+      "x": -4,
+      "z": 11,
+      "y": 8,
+      "base": 4,
+      "intX": true,
+      "intZ": true,
+      "intY": true,
+      "expected": 8,
+      "ok": true
+    }
+  ],
+  "buildRemove": {
+    "coins": 41,
+    "built": 2,
+    "entries": [
+      {
+        "x": -4,
+        "y": 4,
+        "z": 11,
+        "c": 7192133
+      },
+      {
+        "x": -4,
+        "y": 6,
+        "z": 11,
+        "c": 7192133
+      }
+    ],
+    "meshes": 2,
+    "blocksInScene": 2
+  },
+  "buildExit": {
+    "active": false,
+    "barDisplay": "none",
+    "built": 2,
+    "blocksInScene": 2,
+    "coins": 41,
+    "btn": "⏹ 建造中"
+  },
+  "buildReenter": {
+    "active": true,
+    "meshes": 2,
+    "blocksInScene": 2,
+    "built": 2
+  },
+  "perf": {
+    "n": 7,
+    "min": 254.8,
+    "med": 281.1,
+    "p95": 294.5,
+    "max": 294.5
+  },
+  "drawDbg": {
+    "total": 95,
+    "player": 13,
+    "beast": 3,
+    "coin": 41,
+    "chest": 8,
+    "npc": 1,
+    "house": 3,
+    "tree": 26
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "dialogs": [],
+  "finishedAt": "2026-12-05T08:47:22.962Z"
+}
