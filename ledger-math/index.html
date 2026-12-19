@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>雾中账房 · Ledger in the Mist</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d1410;font-family:"PingFang SC",sans-serif;touch-action:manipulation;color:#e6efe8}
+  #app{max-width:840px;margin:0 auto;padding:12px}
+  .office{background:linear-gradient(180deg,#182420,#101a15);border:3px solid #000;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);position:relative}
+  .head{background:#12241c;color:#cfe9d6;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #000}
+  .head h1{font-size:17px;margin:0;font-weight:800}
+  .head .badge{font-size:11px;color:#7fa38c}
+  .hud .quit{background:transparent;color:#7fa38c;border:2px solid #2c4436;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .hud .quit:active{transform:scale(0.97)}
+  canvas{display:block;width:100%;height:auto}
+  .desk{padding:14px 16px 16px}
+  .ptitle{font-size:13px;color:#8FD0EC;font-weight:800;margin-bottom:6px}
+  .problem{font-size:16.5px;line-height:1.75;font-weight:600;background:#f4f0e2;color:#2c2a22;border-radius:10px;border:2px solid #3a3527;padding:12px 14px;margin-bottom:10px}
+  .problem u.term{color:#3A6EA5;cursor:pointer;text-decoration-style:dotted;text-underline-offset:3px}
+  .gloss{position:fixed;background:#0d1410;border:2px solid #2c4436;border-radius:8px;color:#cfe9d6;font-size:13px;padding:6px 12px;z-index:60;display:none;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .steps{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+  .steprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .steprow .lbl{font-size:14px;font-weight:700;color:#cfe9d6;min-width:150px}
+  .steprow .unitlbl{font-size:12px;color:#7fa38c}
+  .steprow input{width:110px;font-size:20px;padding:9px;border-radius:8px;border:3px solid #000;background:#F7EDD3;color:#222;text-align:center}
+  .steprow input:focus{outline:3px solid #FFD84D}
+  .steprow input.ok{background:#B6E3A8;border-color:#3E9B4F}
+  .steprow .done{font-size:20px;font-weight:800;color:#B6E3A8;min-width:110px;text-align:center}
+  .steprow .skipb{background:#1c2f26;color:#B6E3A8;border:2px dashed #3E9B4F;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px;display:none}
+  .feedback{min-height:52px;font-size:14.5px;font-weight:600;line-height:1.55;margin-top:4px}
+  .good{color:#B6E3A8}.bad{color:#FF9B9B}.why{color:#c9d6e8;font-weight:400}
+  .tmpl{display:inline-block;background:#1c2f26;border:1px dashed #3a5a48;border-radius:6px;padding:2px 10px;font-family:ui-monospace,monospace;color:#FFD84D;font-size:15px}
+  .end{position:absolute;inset:0;background:rgba(6,10,8,.95);display:none;flex-direction:column;justify-content:center;gap:10px;padding:24px;text-align:center;overflow:auto;z-index:20}
+  .end h2{font-size:26px;margin:0;color:#FFD84D}
+  .end .s{color:#B6E3A8;font-weight:700}
+  button.ghost,a.ghost{display:inline-block;background:#F7EDD3;color:#222;border:3px solid #000;border-radius:10px;padding:10px 20px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000;text-decoration:none;font-size:15px;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  button.ghost:active,a.ghost:active{transform:scale(0.97)}
+  .story{position:absolute;inset:0;background:rgba(4,8,6,.92);display:none;align-items:center;justify-content:center;z-index:40;text-align:center;padding:24px}
+  .story .line{font-size:22px;font-weight:700;color:#e6efe8;max-width:30em;line-height:1.6}
+  .story .storyskip{position:absolute;right:14px;bottom:14px;min-width:92px;min-height:44px;padding:10px 18px;background:#1c2f26;color:#cfe9d6;border:2px solid #2c4436;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+  .backmap{position:fixed;top:10px;right:10px;z-index:30;background:#12241c;color:#7fa38c;border:2px solid #2c4436;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;text-decoration:none}
+  .note{font-size:11.5px;color:#7fa38c;margin-top:8px}
+  @media (prefers-reduced-motion: reduce){ .ghost:active{transform:none} }
+</style>
+</head>
+<body>
+<a class="backmap" href="../world/index.html">🗺 守望谷</a>
+<div id="app">
+  <div class="office">
+    <div class="head hud">
+      <h1>🧮 雾中账房</h1>
+      <span class="badge">计量官 · 委托人:维拉</span>
+      <button class="quit" id="quit">👋 结束</button>
+    </div>
+    <canvas id="board" width="920" height="270"></canvas>
+    <div class="desk">
+      <div class="ptitle" id="ptitle"></div>
+      <div class="problem" id="ptext"></div>
+      <div class="gloss" id="gloss"></div>
+      <div class="steps" id="steps"></div>
+      <div class="feedback" id="fb"></div>
+      <div class="note">每一步都要自己算出来——写错了账本会告诉你。点英文词可以看中文意思。写不出可以跳过(结算如实记录)。无金币、无计时。</div>
+    </div>
+    <div class="story" id="story" style="display:none">
+      <div class="line" id="storyLine"></div>
+      <button class="storyskip" id="storySkip">跳过 ⏭</button>
+    </div>
+    <div class="end" id="end" style="display:none"></div>
+  </div>
+</div>
+<script>
+/* 守望谷 · 叙事数据层 R1
+ * 契约依据 design/STORY-CONTRACT.md v1.0:
+ *  - 剂量 D1-D2:开场 ≤30s(可跳过,跳过钮 ≥92×44px);节拍 ≤8s;题中静默
+ *  - 单屏 ≤25 汉字;故事文本不携带任何学习内容(静态字符串集 ∩ 词表 = ∅,单测断言)
+ *  - 失败非惩罚;章末预览 = 一句话、不可点击
+ * 本文件只含数据,不含逻辑;e2e/单测直接断言本文件内容。
+ */
+'use strict';
+var STORY = {
+  version: 1,
+  worldName: '守望谷',
+  keeperTitle: '守望者',
+  mentor: { name: '维拉', role: '最后的图书管理员' },
+  enemy: { name: '雾蚀', hint: '它不毁词,只偷走记忆' },
+  keeperLine: '字没丢,是记忆被拿走了。还没忘光的,只有你。',
+  chapters: {
+    ledger: {
+      ch1: {
+        title: '账房 · 数字的下落',
+        intro: [
+          { t: '雾蚀偷走的不止词语,还有数量。', d: 6000 },
+          { t: '维拉的账本,一页页变空白。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '账页上的数字,回来了。', d: 6000 },
+            { t: '维拉:计量官,今晚辛苦。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:剩下的数字,明天再算。', d: 6000 } ],
+          quit: [ { t: '维拉:账本不会跑。', d: 6000 } ]
+        },
+        preview: '下一本账,明晚见。'
+      }
+    },
+    grammar: {
+      ch1: {
+        title: '第 1 殿 · 石门',
+        intro: [
+          { t: '神庙的门,只用句子开启。', d: 6000 },
+          { t: '维拉:词序错了,机关就锁死。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '三殿石门,全开了。', d: 6000 },
+            { t: '维拉:封印稳了,今晚。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:有几道门今晚没开,没关系。', d: 6000 } ],
+          quit: [ { t: '维拉:殿里安静,随时可回。', d: 6000 } ]
+        },
+        preview: '第 2 殿,明晚见。'
+      }
+    },
+    detective: {
+      ch1: {
+        title: '案卷 001',
+        intro: [
+          { t: '维拉:有人丢了东西,记忆却对不上。', d: 6000 },
+          { t: '去事务所看看证词。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '案卷合上,墨迹未干。', d: 6000 },
+            { t: '维拉:真相回来了。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:这案子明天再翻一遍。', d: 6000 } ],
+          quit: [ { t: '维拉:案卷不会跑。', d: 6000 } ]
+        },
+        preview: '下一案,明晚见。'
+      }
+    },
+    spell: {
+      ch1: {
+        title: '第 1 章 · 雾起',
+        intro: [
+          { t: '守望谷,今晨起雾了。', d: 6000 },
+          { t: '维拉翻开书。有一页,白了。', d: 7000 },
+          { t: '她说:字没丢,是记忆被拿走了。', d: 7000 },
+          { t: '她递来徽记。光标,闪了一下。', d: 8000 }
+        ],
+        waveBeats: [
+          { t: '雾在退。第一排书架稳住了。', d: 6000 },
+          { t: '维拉又翻过一页,没再变白。', d: 6000 },
+          { t: '最后一排书架,还蒙着雾。', d: 7000 }
+        ],
+        bossBeat: { t: '她递来徽记。光标认得你的手。', d: 6000 },
+        outro: {
+          win: [
+            { t: '最后一箭落下,雾散了。', d: 6000 },
+            { t: '维拉:八个词,都回来了。', d: 6000 },
+            { t: '{w1} 和 {w2} 的那两页,先有了颜色。', d: 6000, mirror: true }
+          ],
+          lose: [
+            { t: '雾退了一半,书还在。', d: 6000 },
+            { t: '维拉:今晚,五个词回家了。', d: 6000 },
+            { t: '{w1} 和 {w2} 安然。剩下的,明天见。', d: 6000, mirror: true }
+          ],
+          quit: [
+            { t: '维拉:今晚守到这里,已经很好。', d: 6000 },
+            { t: '词跑不掉的。晚安,守望者。', d: 6000 }
+          ],
+          vera: {
+            badge: '徽记给你。它认得你的手。',
+            wave: '那头兽驮着空壳。名字,你来给它。',
+            low: '词还没找回来。它们记得你,明天再来。',
+            settle: '颜色回来了。今晚,到这儿。'
+          }
+        },
+        preview: '剩下的词,明晚见。'
+      }
+    }
+  }
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = STORY;
+
+</script>
+<script>
+'use strict';
+/* 雾中账房(R11)· AEIS P4/P5 数学战线
+ * 依据 research/AEIS-MATH-RESEARCH.md:多步骤英文应用题(余量分数/比例/百分比/平均数)= Part 2 核心。
+ * 学习内核与三战线同契约:
+ *  - 每空=产出型 recall(手算输入,非选择)
+ *  - 首错零信息 → 二错公式模板(挖空算式,不含答案) → 三错该步 why → ≥4 错跳过阀
+ *  - bar model 只由正确步骤渲染(错数永不进图——防 oracle,同语法符文)
+ *  - 术语可点查中文(词汇支持,零数学泄露)
+ *  - 无红心无计时(错误=信息);自然终局 5 题;结算如实(一次即中/跳过);回守望谷。
+ * 红线自查:无金币/抽卡/签到;奖励路径零 RNG;题中静默。
+ */
+var PROBLEMS = [
+  {
+    id: 'frac-whole', title: '第 1 笔 · 贴纸', barMax: 24,
+    text: 'Sara has 24 stickers. She gives 1/3 of them to her friend. How many stickers does she have left?',
+    terms: { 'stickers': '贴纸', 'gives': '送出', 'left': '剩下' },
+    steps: [
+      { label: 'She gives away', unit: '张', answer: 8, formula: '24 ÷ 3 = ___', why: '1/3 of 24 → 24 ÷ 3 = 8。她送出 8 张。' },
+      { label: 'Stickers left', unit: '张', answer: 16, formula: '24 − ___ = ___', why: '剩下 = 24 − 8 = 16 张。' }
+    ],
+    final: 'Sara has 16 stickers left.'
+  },
+  {
+    id: 'frac-remainder', title: '第 2 笔 · 文具店', barMax: 60,
+    text: 'A shop had 60 pens. It sold 1/2 of them in the morning. In the afternoon, it sold 1/3 of the rest. How many pens were sold in the afternoon?',
+    terms: { 'pens': '钢笔', 'sold': '卖出', 'the rest': '余下的' },
+    steps: [
+      { label: 'Sold in the morning', unit: '支', answer: 30, formula: '60 ÷ 2 = ___', why: '上午卖出 1/2 → 60 ÷ 2 = 30 支。' },
+      { label: 'The rest', unit: '支', answer: 30, formula: '60 − ___ = ___', why: '余下 = 60 − 30 = 30 支。' },
+      { label: 'Sold in the afternoon', unit: '支', answer: 10, formula: '___ ÷ 3 = ___', why: '下午卖余下的 1/3 → 30 ÷ 3 = 10 支。' }
+    ],
+    final: '10 pens were sold in the afternoon.'
+  },
+  {
+    id: 'ratio', title: '第 3 笔 · 弹珠', barMax: 96, ratioSpec: { groups: [{ who: 'Ali', n: 3 }, { who: 'Bala', n: 5 }], unit: 12 },
+    text: 'The ratio of Ali\'s marbles to Bala\'s marbles is 3 : 5. They have 96 marbles altogether. How many more marbles does Bala have than Ali?',
+    terms: { 'ratio': '比', 'marbles': '弹珠', 'altogether': '一共', 'more': '多' },
+    steps: [
+      { label: 'Total units (3+5)', unit: '份', answer: 8, formula: '3 + 5 = ___', why: '3:5 一共 3+5 = 8 份。' },
+      { label: 'One unit', unit: '颗', answer: 12, formula: '96 ÷ 8 = ___', why: '每份 = 96 ÷ 8 = 12 颗。' },
+      { label: 'Bala − Ali (2 units)', unit: '颗', answer: 24, formula: '12 × ___ = ___', why: 'Bala 比 Ali 多 5 − 3 = 2 份 → 12 × 2 = 24 颗。' }
+    ],
+    final: 'Bala has 24 more marbles than Ali.'
+  },
+  {
+    id: 'percent', title: '第 4 笔 · 折扣', barMax: 80,
+    text: 'A bag costs $80. During a sale, it is sold at a discount of 25%. What is the selling price?',
+    terms: { 'costs': '价格是', 'sale': '特卖', 'discount': '折扣', 'selling price': '成交价' },
+    steps: [
+      { label: 'Discount ($)', unit: '元', answer: 20, formula: '80 × 25% = ___', why: '折扣 = 80 × 25% = 80 × 1/4 = 20 元。' },
+      { label: 'Selling price ($)', unit: '元', answer: 60, formula: '80 − ___ = ___', why: '成交价 = 80 − 20 = 60 元。' }
+    ],
+    final: 'The selling price is $60.'
+  },
+  {
+    id: 'average', title: '第 5 笔 · 四个数', barMax: 60,
+    text: 'The average of 4 numbers is 15. Three of the numbers are 12, 18 and 16. What is the fourth number?',
+    terms: { 'average': '平均数', 'fourth': '第四个' },
+    steps: [
+      { label: 'Total of 4 numbers', unit: '', answer: 60, formula: '15 × 4 = ___', why: '总数 = 平均 × 个数 = 15 × 4 = 60。' },
+      { label: 'Total of the 3 known', unit: '', answer: 46, formula: '12 + 18 + 16 = ___', why: '已知三个数之和 = 12 + 18 + 16 = 46。' },
+      { label: 'The fourth number', unit: '', answer: 14, formula: '60 − ___ = ___', why: '第四个数 = 60 − 46 = 14。' }
+    ],
+    final: 'The fourth number is 14.'
+  }
+];
+var TOTAL_BLANKS = PROBLEMS.reduce(function(a, p){ return a + p.steps.length; }, 0);
+
+var idx = 0, stepIdx = 0;
+var tries = 0, firstTry = 0, skipped = 0, solvedSteps = 0, finished = false, advTimer = null;
+var attempts = {};            // stepKey → 错误次数(反馈阶梯)
+var solvedSet = {};           // stepKey → true(供画板)
+var LOG = { t0: Date.now(), inputs: 0, wrong: 0, termLookups: 0 };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function stepKey(pi, si){ return pi + ':' + si; }
+function curStep(){ return PROBLEMS[idx].steps[stepIdx]; }
+
+/* ===== 术语释义(零数字泄露——单测断言) ===== */
+function renderProblem(){
+  var p = PROBLEMS[idx];
+  $('ptitle').textContent = p.title + ' · 题 ' + (idx + 1) + '/' + PROBLEMS.length + ' · 步 ' + (stepIdx + 1) + '/' + p.steps.length;
+  var html = esc(p.text);
+  Object.keys(p.terms).forEach(function(t){
+    var re = new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g');
+    html = html.replace(re, '<u class="term" data-term="' + esc(t) + '">' + esc(t) + '</u>');
+  });
+  $('ptext').innerHTML = html;
+  $('ptext').querySelectorAll('.term').forEach(function(el){
+    el.onclick = function(e){
+      e.stopPropagation();
+      LOG.termLookups++;
+      var g = $('gloss');
+      var t = p.terms[el.dataset.term];
+      g.textContent = el.dataset.term + ' = ' + t;
+      var r = el.getBoundingClientRect();
+      g.style.display = 'block';
+      g.style.position = 'fixed';
+      g.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 200)) + 'px';
+      g.style.top = Math.max(8, r.bottom + 6) + 'px';
+    };
+  });
+  document.addEventListener('click', function(){ $('gloss').style.display = 'none'; });
+}
+
+/* ===== 步骤作答行 ===== */
+function renderSteps(){
+  var p = PROBLEMS[idx];
+  var html = '';
+  p.steps.forEach(function(st, si){
+    var key = stepKey(idx, si);
+    var locked = si < stepIdx;
+    var current = si === stepIdx;
+    html += '<div class="steprow">';
+    html += '<span class="lbl">' + esc(st.label) + (st.unit ? ' <span class="unitlbl">(' + st.unit + ')</span>' : '') + '</span>';
+    if (solvedSet[key] && locked) {
+      html += '<span class="done">= ' + st.answer + (st.unit ? ' ' + st.unit : '') + ' ✓</span>';
+    } else if (current) {
+      html += '<input id="stepInput" inputmode="numeric" autocomplete="off" placeholder="?"><button class="skipb" id="skipStep">🪂 这步先跳过</button>';
+    } else {
+      html += '<span class="done" style="color:#57708f">— 待解 —</span>';
+    }
+    html += '</div>';
+  });
+  $('steps').innerHTML = html;
+  var input = $('stepInput');
+  if (input) {
+    input.focus();
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); submitStep(); }
+      if (e.key === 'Escape') { e.stopPropagation(); }
+    });
+  }
+  var skipB = $('skipStep');
+  if (skipB) skipB.onclick = skipStep;
+}
+
+function submitStep(){
+  if (finished || advTimer) return;
+  var p = PROBLEMS[idx], st = curStep(), key = stepKey(idx, stepIdx);
+  var raw = ($('stepInput').value || '').trim();
+  if (raw === '' || isNaN(Number(raw))) {
+    $('fb').className = 'feedback bad';
+    $('fb').textContent = '先写一个数字(账房只认数字)。';
+    return;
+  }
+  LOG.inputs++;
+  var val = Number(raw);
+  if (val === st.answer) {
+    var first = (attempts[key] || 0) === 0;
+    if (first) firstTry++;
+    solvedSet[key] = true;
+    solvedSteps++;
+    $('fb').className = 'feedback good';
+    $('fb').innerHTML = '✔ 对了!' + (first ? '(一次即中)' : '') + '<div class="why">💡 ' + esc(st.why) + '</div>';
+    drawBoard(true);
+    advance();
+  } else {
+    attempts[key] = (attempts[key] || 0) + 1;
+    LOG.wrong++;
+    tries = attempts[key];
+    var fb = $('fb');
+    fb.className = 'feedback bad';
+    if (tries === 1) {
+      fb.textContent = '✘ 账本对不上。再读一遍题目,这一步能用题里的数字直接算出来。';
+    } else if (tries === 2) {
+      fb.innerHTML = '✘ 还不对。这一步的算式长这样:<span class="tmpl">' + esc(st.formula) + '</span>(___ 是你要算的数)。';
+    } else {
+      fb.innerHTML = '✘ 提示来了:<div class="why">💡 ' + esc(st.why) + '</div>';
+    }
+    if (tries >= 4) { var b = $('skipStep'); if (b) b.style.display = 'inline-block'; }
+  }
+}
+function skipStep(){
+  if (finished || advTimer) return;
+  var p = PROBLEMS[idx], st = curStep(), key = stepKey(idx, stepIdx);
+  skipped++;
+  solvedSet[key] = true;   // 跳过也算"走完"(画板显示但结算如实区分)
+  solvedSet[key + ':skip'] = true;
+  solvedSteps++;           // 计入推进数(结算另分 skipped,不虚增 firstTry)
+  $('fb').className = 'feedback why';
+  $('fb').innerHTML = '🪂 跳过。答案:<b>' + st.answer + '</b><div class="why">💡 ' + esc(st.why) + '</div>';
+  drawBoard(true);
+  advance();
+}
+function advance(){
+  var p = PROBLEMS[idx];
+  if (stepIdx + 1 < p.steps.length) {
+    stepIdx++;
+    advTimer = setTimeout(function(){ advTimer = null; renderProblem(); renderSteps(); clearFbSoon(); }, 900);
+  } else if (idx + 1 < PROBLEMS.length) {
+    // 题间过场:final 句短暂展示(英文完整句=AEIS 答句书写示范),不可点击跳题
+    $('fb').className = 'feedback good';
+    $('fb').innerHTML = '📖 ' + esc(p.final) + '<div class="why">——下一笔账——</div>';
+    advTimer = setTimeout(function(){
+      advTimer = null;
+      idx++; stepIdx = 0;
+      renderProblem(); renderSteps();
+      $('fb').textContent = ''; $('fb').className = 'feedback';
+    }, 2000);
+  } else {
+    advTimer = setTimeout(function(){ advTimer = null; end('win'); }, 1400);
+  }
+}
+function clearFbSoon(){ /* 保留 why 直到下一次输入,无需清除 */ }
+
+/* ===== 结算(如实统计) ===== */
+function end(kind){
+  if (finished) return; finished = true;
+  if (advTimer) { clearTimeout(advTimer); advTimer = null; }
+  try { localStorage.setItem('lm-last-run', JSON.stringify({
+    kind: kind, blanksTotal: TOTAL_BLANKS, firstTry: firstTry, skipped: skipped,
+    inputs: LOG.inputs, wrong: LOG.wrong, termLookups: LOG.termLookups,
+    durationMs: Date.now() - LOG.t0, at: new Date().toISOString()
+  })); } catch (e) {}
+  var cd = STORY_SRC && STORY_SRC.chapters && STORY_SRC.chapters.ledger ? STORY_SRC.chapters.ledger.ch1 : null;
+  var e = $('end');
+  e.style.display = 'flex';
+  e.innerHTML = '<h2>' + (kind === 'quit' ? '👋 今晚到这里' : '🧮 账房今天结清') + '</h2>' +
+    '<div class="s">一次即中 ' + firstTry + '/' + TOTAL_BLANKS + (skipped ? ' · 跳过 ' + skipped + ' 步' : '') + '</div>' +
+    '<div style="font-size:13.5px;color:#c9d6e8">' + (kind === 'quit' ? '账本不会跑。剩下的数字明天再来。' : '维拉的账页重新有了数字。') + '</div>' +
+    '<div class="note" style="color:#FFD84D">' + (cd ? cd.preview : '') + '</div>' +
+    '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="ghost" href="../world/index.html#map">🗺 回守望谷地图</a>' +
+    '<button class="ghost" onclick="location.reload()">再算一轮(同题)</button>' +
+    '<button class="ghost" onclick="document.getElementById(\'end\').innerHTML=\'<h2>👋 今晚结束</h2>\'">今晚结束</button></div>';
+  if (cd && cd.outro && cd.outro[kind === 'quit' ? 'quit' : 'win']) {
+    var lines = cd.outro[kind === 'quit' ? 'quit' : 'win'];
+    storyShow(lines[0].t);
+  }
+}
+$('quit').onclick = function(){ end('quit'); };
+
+/* ===== 画板:bar model 只由正确步骤渲染(防 oracle) ===== */
+var cv = $('board'), cx = cv.getContext('2d');
+var W = 920, H = 270, DPR = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = W * DPR; cv.height = H * DPR; cv.style.aspectRatio = W + '/' + H;
+cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+var fogBits = [];
+for (var i = 0; i < 46; i++) fogBits.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2, a: 0.1 + Math.random() * 0.22, v: 0.1 + Math.random() * 0.3 });
+function drawBoard(animate){
+  cx.clearRect(0, 0, W, H);
+  var bg = cx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#101a15'); bg.addColorStop(1, '#0d1410');
+  cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
+  var p = PROBLEMS[idx];
+  if (p.ratioSpec) drawRatio(p);
+  else drawLedgerRows(p);
+  // 悬雾
+  fogBits.forEach(function(f){ f.y += f.v; if (f.y > H) f.y = -4; cx.globalAlpha = f.a; cx.fillStyle = '#7fa38c'; cx.fillRect(f.x, f.y, f.r, f.r); });
+  cx.globalAlpha = 1;
+}
+function drawLedgerRows(p){
+  var solved = p.steps.filter(function(st, si){ return solvedSet[stepKey(idx, si)]; });
+  if (!solved.length) { hintRow('账页空白——把每一步算出来,数字会回到这里。'); return; }
+  var y = 26;
+  p.steps.forEach(function(st, si){
+    var isSolved = solvedSet[stepKey(idx, si)];
+    var isSkip = solvedSet[stepKey(idx, si) + ':skip'];
+    if (!isSolved) { y += 58; return; }
+    var maxW = W - 260;
+    var w = Math.max(14, (st.answer / (p.barMax || st.answer)) * maxW);
+    cx.fillStyle = isSkip ? '#4a5a50' : (si === p.steps.length - 1 ? '#FFD84D' : '#3E9B4F');
+    cx.strokeStyle = '#0a0f0c'; cx.lineWidth = 2;
+    roundRectB(180, y, w, 26, 6); cx.fill(); cx.stroke();
+    cx.fillStyle = '#cfe9d6'; cx.font = 'bold 13px sans-serif'; cx.textAlign = 'right';
+    cx.fillText(st.label, 170, y + 18);
+    cx.textAlign = 'left';
+    cx.fillStyle = isSkip ? '#8aa596' : '#e6ffe9';
+    cx.fillText('= ' + st.answer + (st.unit ? ' ' + st.unit : '') + (isSkip ? '(跳过)' : ''), 190 + w, y + 18);
+    y += 58;
+  });
+}
+function drawRatio(p){
+  var spec = p.ratioSpec;
+  var solvedUnit = solvedSet[stepKey(idx, 1)]; // One unit 求出后才画单位格
+  var solvedTotal = solvedSet[stepKey(idx, 0)];
+  cx.font = 'bold 13px sans-serif'; cx.textAlign = 'right';
+  cx.fillStyle = '#cfe9d6';
+  cx.fillText('Ali : Bala = 3 : 5', W - 30, 30);
+  if (!solvedTotal) { hintRow('先算总份数(3+5),账房才能开始分格。'); return; }
+  var cell = 44, x = 90, y = 60;
+  spec.groups.forEach(function(g, gi){
+    cx.textAlign = 'center';
+    cx.fillStyle = gi === 0 ? '#8FD0EC' : '#B49CE8';
+    cx.font = 'bold 12px sans-serif';
+    cx.fillText(g.who, x + g.n * cell / 2, y - 8);
+    for (var k = 0; k < g.n; k++) {
+      cx.fillStyle = gi === 0 ? 'rgba(143,208,236,.75)' : 'rgba(180,156,232,.75)';
+      cx.strokeStyle = '#0a0f0c';
+      roundRectB(x, y, cell - 4, 30, 4); cx.fill(); cx.stroke();
+      x += cell;
+    }
+    x += 18;
+  });
+  cx.textAlign = 'left'; cx.fillStyle = '#cfe9d6'; cx.font = 'bold 13px sans-serif';
+  cx.fillText('8 份 = ' + (solvedSet[stepKey(idx, 1)] ? '96 → 每份 12' : '96 颗'), 90, 128);
+  if (solvedSet[stepKey(idx, 2)]) {
+    cx.fillStyle = '#FFD84D';
+    cx.fillText('Bala − Ali = 2 份 = 24 颗', 90, 168);
+  } else {
+    cx.fillStyle = '#57708f';
+    cx.fillText('Bala 比 Ali 多几份? → 差 = 每份 × 2', 90, 168);
+  }
+}
+function hintRow(t){
+  cx.fillStyle = '#57708f'; cx.font = '13px sans-serif'; cx.textAlign = 'center';
+  cx.fillText(t, W / 2, H / 2);
+  cx.textAlign = 'left';
+}
+function roundRectB(x, y, w, h, r){
+  cx.beginPath();
+  cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r);
+  cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath();
+}
+function frame(){ drawBoard(false); requestAnimationFrame(frame); }
+
+/* ===== 叙事(开场 2 屏,首访;结算镜像叠层;题中静默) ===== */
+var STORY_SRC = (typeof STORY !== 'undefined') ? STORY : null;
+var storyEl = $('story');
+function storyShow(text, autoHideMs){
+  if (!text) return;
+  $('storyLine').textContent = text;
+  storyEl.style.display = 'flex';
+  $('storySkip').onclick = function(){ storyEl.style.display = 'none'; };
+  storyEl.onclick = function(e){ if (e.target.id !== 'storySkip') storyEl.style.display = 'none'; };
+  if (autoHideMs) setTimeout(function(){ storyEl.style.display = 'none'; }, autoHideMs);
+}
+(function intro(){
+  var sealed = false;
+  try { sealed = localStorage.getItem('lm-story-seen') === '1'; } catch (e) {}
+  var cd = STORY_SRC && STORY_SRC.chapters && STORY_SRC.chapters.ledger ? STORY_SRC.chapters.ledger.ch1 : null;
+  function begin(){ renderProblem(); renderSteps(); drawBoard(false); }
+  if (sealed || !cd) { begin(); return; }
+  var i = 0;
+  storyShow(cd.intro[i].t);
+  var t1 = setTimeout(function(){ i = 1; storyShow(cd.intro[i].t); }, 6000);
+  var t2 = setTimeout(function(){ storyEl.style.display = 'none'; try { localStorage.setItem('lm-story-seen', '1'); } catch (e) {} begin(); }, 12500);
+  $('storySkip').onclick = function(){ clearTimeout(t1); clearTimeout(t2); storyEl.style.display = 'none'; try { localStorage.setItem('lm-story-seen', '1'); } catch (e) {} begin(); };
+  storyEl.onclick = function(e){ if (e.target.id !== 'storySkip') { clearTimeout(t1); clearTimeout(t2); storyEl.style.display = 'none'; try { localStorage.setItem('lm-story-seen', '1'); } catch (e) {} begin(); } };
+})();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

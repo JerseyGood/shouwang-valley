@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>语法神庙 · 第 3 殿</title>
+<style>
+  html,body{margin:0;height:100%;background:#120e18;font-family:"PingFang SC",sans-serif;touch-action:manipulation}
+  #app{max-width:720px;margin:0 auto;padding:14px;color:#eee}
+  .panel{background:linear-gradient(180deg,#241a36,#1c1428);border:3px solid #000;border-radius:12px;padding:16px;min-height:420px;position:relative;box-shadow:0 0 0 1px #3a2f56, 0 10px 40px rgba(0,0,0,.6);overflow:hidden}
+  .hud{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:10px}
+  .hud .quit{background:transparent;color:#9a8fc0;border:2px solid #4a3f66;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .hud .mapbtn{background:transparent;color:#c9b8ff;border:2px solid #4a3f66;border-radius:6px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:12px;text-decoration:none;transition:transform 160ms cubic-bezier(0.23,1,0.32,1)}
+  .hud .quit:active,.hud .mapbtn:active{transform:scale(0.97)}
+  .cn{font-size:17px;font-weight:800;color:#FFD84D;margin-bottom:4px}
+  .point{font-size:12.5px;color:#a99bd0;margin-bottom:12px;min-height:16px}
+  .slots{min-height:54px;background:rgba(255,255,255,.06);border:2px dashed #7B5CC6;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;min-width:100%}
+  .tile{background:linear-gradient(180deg,#efe9dc,#d8cfb8);color:#2C2C2C;font-weight:700;font-size:16px;padding:10px 14px;border:3px solid #2C2C2C;border-radius:8px;cursor:pointer;box-shadow:3px 3px 0 #000;user-select:none;touch-action:manipulation;transition:transform .1s}
+  .tile:active{transform:translate(2px,2px);box-shadow:none}
+  .tile.slot{background:#FFD84D;box-shadow:none;cursor:pointer;animation:lockin .18s ease-out}
+  @keyframes lockin{from{transform:scale(.85)}to{transform:scale(1)}}
+  .tile.frozen{background:#B6E3A8;cursor:default}
+  .bank{display:flex;flex-wrap:wrap;gap:8px}
+  .submit{width:100%;margin-top:14px;font-size:16px;font-weight:800;padding:12px;background:#7B5CC6;color:#fff;border:3px solid #000;border-radius:8px;box-shadow:3px 3px 0 #000;cursor:pointer}
+  .submit:active{transform:translate(2px,2px);box-shadow:none}
+  .submit:disabled{opacity:.6;transform:none}
+  .skip{width:100%;margin-top:8px;font-size:14px;font-weight:700;padding:10px;background:#241a36;color:#B6E3A8;border:2px dashed #7B5CC6;border-radius:8px;cursor:pointer;display:none}
+  .feedback{min-height:56px;margin-top:10px;font-size:14px;font-weight:600;line-height:1.5}
+  .good{color:#B6E3A8}.bad{color:#FF9B9B}.why{color:#ddd;font-weight:400}
+  .end{position:absolute;inset:0;background:rgba(10,6,18,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
+  .end h2{font-size:26px;margin:0}
+  .end .s{color:#B6E3A8;font-weight:700}
+  .doorglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(255,216,77,.22),transparent 70%);animation:glowfade 1.6s ease-out forwards}
+  @keyframes glowfade{from{opacity:0}to{opacity:1}}
+  button.ghost{background:#F7EDD3;color:#222;border:3px solid #000;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 #000}
+  .note{font-size:11.5px;color:#9a8fc0;margin-top:10px}
+  .story{position:absolute;inset:0;background:rgba(8,4,16,.9);display:flex;align-items:center;justify-content:center;z-index:40;text-align:center;padding:24px}
+  .story .line{font-size:21px;font-weight:700;color:#e8eef7;max-width:30em;line-height:1.6}
+  .story .storyskip{position:absolute;right:14px;bottom:14px;min-width:92px;min-height:44px;padding:10px 18px;background:#2c2144;color:#cfe4ff;border:2px solid #4a3f66;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+  .pillars{position:absolute;top:0;bottom:0;left:0;right:0;pointer-events:none;background:
+    repeating-linear-gradient(90deg, rgba(60,46,96,.16) 0 26px, transparent 26px 90px)}
+  .dust{position:absolute;width:3px;height:3px;border-radius:50%;background:#c9b8ff;opacity:.34;animation:rise 9s linear infinite}
+  @keyframes rise{from{transform:translateY(410px)}to{transform:translateY(-10px)}}
+  .gate{margin:4px 0 10px;padding:10px 14px;background:#2c2144;border:2px solid #4a3f66;border-radius:10px;display:flex;align-items:center;gap:12px}
+  .gate .sigil{font-size:22px}
+  .gate .gt{font-size:13.5px;font-weight:700;color:#e4d9ff}
+  .gate .gs{font-size:11.5px;color:#9a8fc0}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="panel">
+    <div class="pillars"></div>
+    <div class="dust" style="left:12%;animation-delay:0s"></div>
+    <div class="dust" style="left:38%;animation-delay:3s"></div>
+    <div class="dust" style="left:64%;animation-delay:1.5s"></div>
+    <div class="dust" style="left:85%;animation-delay:5s"></div>
+    <div class="hud"><div>🏛 语法神庙</div><div id="prog">1/12</div><a class="mapbtn" href="../world/index.html#map">🗺 谷</a><button class="quit" id="quit">👋 结束</button></div>
+    <div class="gate"><span class="sigil">⛩</span><div><div class="gt" id="cn"></div><div class="gs"><b id="gstars" style="color:#FFD84D"></b> · 机关只认正确词序——句子第一个词永远大写</div></div></div>
+    <div class="point" id="point"></div>
+    <div class="slots" id="slots"></div>
+    <div class="bank" id="bank"></div>
+    <button class="submit" id="submit">✅ 组装完成</button>
+    <button class="skip" id="skip">🪂 跳过本题（如实计入结算，不扣分不奖励）</button>
+    <div class="feedback" id="fb"></div>
+    <div class="story" id="story" style="display:none">
+      <div class="line" id="storyLine"></div>
+      <button class="storyskip" id="storySkip">跳过 ⏭</button>
+    </div>
+    <div class="end" id="end" style="display:none"></div>
+  </div>
+  <div class="note">原型说明：把打乱的词块组装成正确句子——**词序本身就是语法**。规则:句子第一个词永远大写(这也是语法的一部分!)。无金币无计时;反复出错会逐步给出提示。</div>
+</div>
+<script>
+/* 守望谷 · 叙事数据层 R1
+ * 契约依据 design/STORY-CONTRACT.md v1.0:
+ *  - 剂量 D1-D2:开场 ≤30s(可跳过,跳过钮 ≥92×44px);节拍 ≤8s;题中静默
+ *  - 单屏 ≤25 汉字;故事文本不携带任何学习内容(静态字符串集 ∩ 词表 = ∅,单测断言)
+ *  - 失败非惩罚;章末预览 = 一句话、不可点击
+ * 本文件只含数据,不含逻辑;e2e/单测直接断言本文件内容。
+ */
+'use strict';
+var STORY = {
+  version: 1,
+  worldName: '守望谷',
+  keeperTitle: '守望者',
+  mentor: { name: '维拉', role: '最后的图书管理员' },
+  enemy: { name: '雾蚀', hint: '它不毁词,只偷走记忆' },
+  keeperLine: '字没丢,是记忆被拿走了。还没忘光的,只有你。',
+  chapters: {
+    ledger: {
+      ch1: {
+        title: '账房 · 数字的下落',
+        intro: [
+          { t: '雾蚀偷走的不止词语,还有数量。', d: 6000 },
+          { t: '维拉的账本,一页页变空白。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '账页上的数字,回来了。', d: 6000 },
+            { t: '维拉:计量官,今晚辛苦。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:剩下的数字,明天再算。', d: 6000 } ],
+          quit: [ { t: '维拉:账本不会跑。', d: 6000 } ]
+        },
+        preview: '下一本账,明晚见。'
+      }
+    },
+    grammar: {
+      ch1: {
+        title: '第 1 殿 · 石门',
+        intro: [
+          { t: '神庙的门,只用句子开启。', d: 6000 },
+          { t: '维拉:词序错了,机关就锁死。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '三殿石门,全开了。', d: 6000 },
+            { t: '维拉:封印稳了,今晚。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:有几道门今晚没开,没关系。', d: 6000 } ],
+          quit: [ { t: '维拉:殿里安静,随时可回。', d: 6000 } ]
+        },
+        preview: '第 2 殿,明晚见。'
+      }
+    },
+    detective: {
+      ch1: {
+        title: '案卷 001',
+        intro: [
+          { t: '维拉:有人丢了东西,记忆却对不上。', d: 6000 },
+          { t: '去事务所看看证词。', d: 6000 }
+        ],
+        outro: {
+          win: [
+            { t: '案卷合上,墨迹未干。', d: 6000 },
+            { t: '维拉:真相回来了。', d: 6000 }
+          ],
+          lose: [ { t: '维拉:这案子明天再翻一遍。', d: 6000 } ],
+          quit: [ { t: '维拉:案卷不会跑。', d: 6000 } ]
+        },
+        preview: '下一案,明晚见。'
+      }
+    },
+    spell: {
+      ch1: {
+        title: '第 1 章 · 雾起',
+        intro: [
+          { t: '守望谷,今晨起雾了。', d: 6000 },
+          { t: '维拉翻开书。有一页,白了。', d: 7000 },
+          { t: '她说:字没丢,是记忆被拿走了。', d: 7000 },
+          { t: '她递来徽记。光标,闪了一下。', d: 8000 }
+        ],
+        waveBeats: [
+          { t: '雾在退。第一排书架稳住了。', d: 6000 },
+          { t: '维拉又翻过一页,没再变白。', d: 6000 },
+          { t: '最后一排书架,还蒙着雾。', d: 7000 }
+        ],
+        bossBeat: { t: '她递来徽记。光标认得你的手。', d: 6000 },
+        outro: {
+          win: [
+            { t: '最后一箭落下,雾散了。', d: 6000 },
+            { t: '维拉:八个词,都回来了。', d: 6000 },
+            { t: '{w1} 和 {w2} 的那两页,先有了颜色。', d: 6000, mirror: true }
+          ],
+          lose: [
+            { t: '雾退了一半,书还在。', d: 6000 },
+            { t: '维拉:今晚,五个词回家了。', d: 6000 },
+            { t: '{w1} 和 {w2} 安然。剩下的,明天见。', d: 6000, mirror: true }
+          ],
+          quit: [
+            { t: '维拉:今晚守到这里,已经很好。', d: 6000 },
+            { t: '词跑不掉的。晚安,守望者。', d: 6000 }
+          ],
+          vera: {
+            badge: '徽记给你。它认得你的手。',
+            wave: '那头兽驮着空壳。名字,你来给它。',
+            low: '词还没找回来。它们记得你,明天再来。',
+            settle: '颜色回来了。今晚,到这儿。'
+          }
+        },
+        preview: '剩下的词,明晚见。'
+      }
+    }
+  }
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = STORY;
+
+</script>
+<script>
+'use strict';
+/* 语法方块 · 核心循环原型（rev2，依据 rt-grammar 红队报告修复）
+ * 验证假设 H-E2：语法以"词序重组谜题"呈现（内容即玩法），儿童可独立完成并获得可解释反馈。
+ * rev2 修复：
+ *  P0-1 反馈 oracle 移除——永不点名正确词;首次失败只说"还没对";位置信息降级为
+ *       "有 X 个位置正确"的计数黑爻(≥2 次真实提交才给);空提交不计数不泄题;
+ *       why 全文解释 ≥3 次失败才出现。一次即中(firstTry)由此成为不被反馈污染的主指标。
+ *  P1-1 大写由隐形闩改为显式教学点(题面 note + 首败提示);词块未用完拒绝判题(消灭 P7 省略变体误判口)。
+ *  P1-2 失败路径有终点:≥5 次失败出跳过阀;HUD 常驻"👋 结束"可随时自然退出;跳过如实计入结算。
+ *  P1-3 考点改为首次失败后揭示(回忆优先,先提取再对答案)。
+ *  P2-1 submit 重入守卫(solvedThis),双调不再跳题/双计。
+ *  P2-2 移动词块即清空过期反馈文本。
+ *  P3-1/2/3 Fisher-Yates;PUZZLES.length 取代硬编码 8;删除死元素 #tries。
+ * 红线自查：无金币/连击/签到;自然结束(8 题或主动结束);失败不扣血。
+ */
+var PUZZLES = [
+  /* 第一殿(A2 热身,★):2 题——只做手感,不占时间 */
+  { cn:'聚会上有很多人。', point:'there be 过去式 · 复数用 were', stars: 1,
+    words:['There','were','many','people','at','the','party'], answer:'There were many people at the party',
+    why:'people 是复数 → There were（不是 There was）。' },
+  { cn:'他昨天没有去上学。', point:'过去否定 · didn\'t + 动词原形', stars: 1,
+    words:['He','didn\'t','go','to','school','yesterday'], answer:"He didn't go to school yesterday",
+    why:'didn\'t 后面接动词原形 go（不是 went）。' },
+  /* 第二殿(A2+/B1 主体,★★):5 题 */
+  { cn:'她从 2019 年起住在这里。', point:'现在完成时 + since', stars: 2,
+    words:['She','has','lived','here','since','2019'], answer:'She has lived here since 2019',
+    why:'从过去持续到现在 → has lived；since + 时间起点。' },
+  { cn:'如果明天下雨，我们就待在家里。', point:'条件句 · 主将从现', stars: 2,
+    words:['If','it','rains','tomorrow','we','will','stay','at','home'], answer:'If it rains tomorrow we will stay at home',
+    why:'if 从句用一般现在时（rains），主句用 will。' },
+  { cn:'这本书比那本更有趣。', point:'多音节比较级 + than', stars: 2,
+    words:['This','book','is','more','interesting','than','that','one'], answer:'This book is more interesting than that one',
+    why:'多音节形容词 interesting 的比较级 = more interesting，比较对象用 than。' },
+  { cn:'这座桥是 1990 年建的。', point:'过去被动 · be + 过去分词', stars: 2,
+    words:['The','bridge','was','built','in','1990'], answer:'The bridge was built in 1990',
+    why:'主语 bridge 是"被建"的 → 用 was + built（过去分词）。' },
+  { cn:'我弟弟喜欢放学后踢足球。', point:'enjoy + 动名词(doing)', stars: 2,
+    words:['My','brother','enjoys','playing','football','after','school'], answer:'My brother enjoys playing football after school',
+    why:'enjoy 后面的动词要加 -ing → enjoys playing。' },
+  /* 第三殿(B1 拉伸,★★★):5 题——为 A2+ 儿童的挑战区(firstTry 目标带 50-70%) */
+  { cn:'赢得奖品的那个男孩是我表哥。', point:'定语从句 · who 指人', stars: 3,
+    words:['The','boy','who','won','the','prize','is','my','cousin'], answer:'The boy who won the prize is my cousin',
+    why:'先行词 boy 是人，从句用 who；won 是 win 的过去式。' },
+  { cn:'我们到的时候，电影已经开始十分钟了。', point:'过去完成时 · had + 过去分词', stars: 3,
+    words:['When','we','arrived','the','film','had','already','started'], answer:'When we arrived the film had already started',
+    why:'到达之前电影就开演了——更早的动作用 had started。' },
+  { cn:'房间必须每天打扫。', point:'情态动词被动 · must be + 过去分词', stars: 3,
+    words:['The','room','must','be','cleaned','every','day'], answer:'The room must be cleaned every day',
+    why:'房间是"被打扫"的 → must + be + cleaned。' },
+  { cn:'如果 Tom 有更多时间，他就会学钢琴。', point:'虚拟语气 · If + 过去式, would + 原形', stars: 3,
+    words:['If','Tom','had','more','time','he','would','learn','the','piano'], answer:'If Tom had more time he would learn the piano',
+    why:'与现在事实相反的假设（他其实没有时间）→ If + had，主句 would + 动词原形。' },
+  { cn:'她说她非常累。', point:'间接引语 · 时态后移', stars: 3,
+    words:['She','said','that','she','was','very','tired'], answer:'She said that she was very tired',
+    why:'原话是 "I am tired"；转述给别人时 am → was（时态后移）。' }
+];
+/* 题池 v2(用户反馈"太简单没挑战"):12 题三殿曲线 A2×2 → A2+/B1×5 → B1×5;
+ * stars=可见难度(P8 难度可见递进,学习科学审计建议);拉伸区 firstTry 设计目标 50-70%。 */
+/* 题序 = CEFR 结构难度升序(A1 → A2 → A2~B1 → B1),依据 rt-grammar/rt-educverify 逐题评级(过去被动经 EGP 核实为 A2);难度有坡度,开局是可胜任的题 */
+var TOTAL = PUZZLES.length;
+var STORY_SRC = (typeof STORY !== 'undefined') ? STORY : null;
+var storyEl = $('story');
+function storyShow(text, autoHideMs){
+  if (!STORY_SRC || !text) return;
+  $('storyLine').textContent = text;
+  storyEl.style.display = 'flex';
+  $('storySkip').onclick = function(){ storyEl.style.display = 'none'; };
+  storyEl.onclick = function(e){ if (e.target.id !== 'storySkip') storyEl.style.display = 'none'; };
+  if (autoHideMs) setTimeout(function(){ storyEl.style.display = 'none'; }, autoHideMs);
+}
+var idx = 0, tries = 0, solvedAll = 0, firstTry = 0, skipped = 0;
+var slots = [], bank = [], solvedThis = false, pointShown = false, finished = false, advTimer = null;
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; } // Fisher-Yates
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function correctCount(p){ var n = 0, target = p.answer.split(' '); for (var i = 0; i < slots.length; i++) if (slots[i] === target[i]) n++; return n; }
+
+function show(){
+  var p = PUZZLES[idx];
+  tries = 0; slots = []; bank = shuffle(p.words);
+  solvedThis = false; pointShown = false;
+  $('cn').textContent = '📝 ' + p.cn;
+  var hall = p.stars === 1 ? '第一殿' : p.stars === 2 ? '第二殿' : '第三殿 · 试炼';
+  $('gstars').textContent = '★'.repeat(p.stars) + '☆'.repeat(3 - p.stars) + ' ' + hall;
+  $('point').textContent = ''; // P1-3：考点首次失败后才揭示
+  $('prog').textContent = (idx + 1) + '/' + TOTAL;
+  $('fb').textContent = ''; $('fb').className = 'feedback';
+  $('skip').style.display = 'none';
+  render();
+}
+function render(){
+  var p = PUZZLES[idx];
+  $('slots').innerHTML = slots.map(function(w,i){ return '<div class="tile slot" data-i="'+i+'">'+esc(w)+'</div>'; }).join('') ||
+    '<span style="color:#7B5CC6;font-weight:700">点击下方词块，按顺序放入…</span>';
+  $('bank').innerHTML = bank.map(function(w,i){ return '<div class="tile" data-b="'+i+'">'+esc(w)+'</div>'; }).join('') || '<span style="color:#a99bd0">（词块用完了，点组装或点槽退回）</span>';
+  $('slots').querySelectorAll('.slot').forEach(function(t){
+    t.onclick = function(){ if (solvedThis) return; var i = +t.dataset.i; bank.push(slots[i]); slots.splice(i,1); clearFb(); render(); };
+  });
+  $('bank').querySelectorAll('.tile').forEach(function(t){
+    t.onclick = function(){ if (solvedThis) return; var i = +t.dataset.b; slots.push(bank[i]); bank.splice(i,1); clearFb(); render(); };
+  });
+}
+function clearFb(){ $('fb').textContent = ''; $('fb').className = 'feedback'; } // P2-2：棋盘一动,过期反馈即清
+function revealPoint(){ if (!pointShown) { pointShown = true; $('point').textContent = '考点：' + PUZZLES[idx].point; } }
+
+function submit(){
+  if (solvedThis) return; // P2-1：重入守卫
+  var p = PUZZLES[idx];
+  if (slots.length === 0) { $('fb').className = 'feedback bad'; $('fb').textContent = '先把词块放进槽位再组装。'; return; } // 不计数,不泄题
+  if (bank.length > 0) { $('fb').className = 'feedback bad'; $('fb').textContent = '还有 ' + bank.length + ' 块石砖没用上——句子还不完整。'; return; } // P1-1：堵省略变体误判口
+  var attempt = slots.join(' ');
+  if (attempt === p.answer) {
+    solvedThis = true;
+    solvedAll++;
+    var first = tries === 0;
+    if (first) firstTry++;
+    $('fb').className = 'feedback good';
+    $('fb').innerHTML = '✔ 正确！' + (first ? '（一次即中）' : '') + '<div class="why">💡 ' + esc(p.why) + '</div>';
+    $('submit').disabled = true;
+    advTimer = setTimeout(function(){ idx++; if (idx >= TOTAL) return end('win'); $('submit').disabled = false; show(); }, 1600);
+  } else {
+    tries++;
+    $('fb').className = 'feedback bad';
+    if (tries === 1) {
+      // P0-1：首次失败零位置信息(保护回忆测量),只给通用规则提示
+      $('fb').innerHTML = '⛩ 门纹丝不动。提示：句子第一个词永远大写，想想整句的结构。';
+    } else if (tries === 2) {
+      revealPoint();
+      // 计数黑爻：只报数量，不指位置、不报词
+      $('fb').innerHTML = '符文亮起 <b>' + correctCount(p) + '</b> 枚——那么多词块位置正确。再调整。';
+    } else {
+      revealPoint();
+      $('fb').innerHTML = '符文亮起 <b>' + correctCount(p) + '</b> 枚。<div class="why">💡 ' + esc(p.why) + '</div>';
+    }
+    if (tries >= 5) $('skip').style.display = 'block'; // P1-2：卡题跳过阀
+  }
+}
+function skipPuzzle(){
+  if (solvedThis) return;
+  skipped++;
+  solvedThis = true;
+  $('fb').className = 'feedback why';
+  $('fb').innerHTML = '已跳过。答案：<b>' + esc(PUZZLES[idx].answer) + '</b><div class="why">💡 ' + esc(PUZZLES[idx].why) + '</div>';
+  $('submit').disabled = true;
+  advTimer = setTimeout(function(){ idx++; if (idx >= TOTAL) return end('win'); $('submit').disabled = false; show(); }, 1600);
+}
+function end(kind){
+  if (finished) return; finished = true; // rev3:重入守卫,quit 结算屏不再被 pending 推进覆盖
+  if (advTimer) { clearTimeout(advTimer); advTimer = null; }
+  var e = $('end');
+  e.style.display = 'flex';
+  var allSkipped = skipped >= TOTAL;
+  e.innerHTML = '<h2>' + (kind === 'quit' ? '👋 今晚到这里' : allSkipped ? '🪂 这次先到这里' : '🏛 神庙三殿全通') + '</h2>' +
+    '<div class="s">一次即中 ' + firstTry + '/' + TOTAL + (skipped ? ' · 跳过 ' + skipped + ' 题' : '') + '</div>' +
+    '<div>今晚到这里就好——试着把其中一句说给爸爸/妈妈听（纸笔衔接）</div>' +
+    '<div style="display:flex;gap:10px"><button class="ghost" onclick="location.reload()">再玩一轮（同题重排·检验记忆）</button>' +
+    '<button class="ghost" onclick="document.getElementById(\'end\').innerHTML=\'<h2>👋 今晚结束</h2>\'">今晚结束</button>' +
+    '<a class="ghost" style="text-decoration:none" href="../world/index.html#map">🗺 回守望谷</a></div>';
+}
+$('submit').onclick = submit;
+$('skip').onclick = skipPuzzle;
+$('quit').onclick = function(){ end('quit'); }; // P1-2：中途可自然退出
+(function intro(){
+  var sealed = false;
+  try { sealed = localStorage.getItem('gb-story-seen') === '1'; } catch (e) {}
+  var cd = STORY_SRC && STORY_SRC.chapters && STORY_SRC.chapters.grammar ? STORY_SRC.chapters.grammar.ch1 : null;
+  if (sealed || !cd) { show(); return; }
+  var i = 0;
+  storyShow(cd.intro[i].t);
+  var t1 = setTimeout(function(){ i = 1; storyShow(cd.intro[i].t); }, 6000);
+  var t2 = setTimeout(function(){ storyEl.style.display = 'none'; try { localStorage.setItem('gb-story-seen', '1'); } catch (e) {} show(); }, 12500);
+  $('storySkip').onclick = function(){ clearTimeout(t1); clearTimeout(t2); storyEl.style.display = 'none'; try { localStorage.setItem('gb-story-seen', '1'); } catch (e) {} show(); };
+  storyEl.onclick = function(e){ if (e.target.id !== 'storySkip') { clearTimeout(t1); clearTimeout(t2); storyEl.style.display = 'none'; try { localStorage.setItem('gb-story-seen', '1'); } catch (e) {} show(); } };
+})();
+// 说明:show() 延后到开场结束——题中静默
+/* rev3 汇总:end 重入守卫/quit 覆盖修复;skip-all 标题诚实化;题池 8→11(A1 起点+同型轮换,支撑重玩的重测效度) */
+</script>
+</body>
+</html>
