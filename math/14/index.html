@@ -1,0 +1,383 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第14讲 · 计数综合动态课堂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#162e41;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1080px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}header b{font-size:20px}button,select{font:inherit;font-size:15px;border:1px solid #d2dfdb;border-radius:11px;padding:9px 14px;background:white;color:inherit;cursor:pointer}button:disabled{opacity:.4}button:hover{border-color:#12786e}.on,#next{background:#106e65;color:white}nav{margin:16px 0}nav button{flex:auto;padding:7px}article{border:1px solid #dbe2dc;border-radius:20px;background:white;overflow:hidden}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:22px;line-height:1.4;margin:9px 0}section{padding:18px 24px}#question{margin-top:5px}.lesson{display:grid;grid-template-columns:58% 42%;align-items:center;background:#f6faf9}svg{display:block;width:100%;max-height:46vh}aside{padding:22px}small{color:#116f64;font-weight:700}#prompt{background:#fff2d7;color:#745119;border-radius:12px;padding:11px 15px;margin-top:16px}footer{padding:15px 20px}input{width:100%;accent-color:#12786e}#next{flex:1}details{margin:12px 0;padding:10px 16px;background:#fff;border-radius:12px}summary{cursor:pointer;font-weight:650}#notes{margin-top:8px}svg text{font-weight:600;font-family:system-ui,sans-serif}.pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.8)}}.draw{stroke-dasharray:1;animation:draw .65s ease-out both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:740px){main{padding:9px}nav{gap:4px;margin:9px 0}nav button{font-size:13px;flex:1 0 17%;padding:5px 1px}section,aside,footer{padding:11px 14px}.lesson{display:block}svg{max-height:35vh}h1,h2,header b{font-size:18px}h2{margin:3px 0}body{font-size:15px}#prompt{margin-top:8px;padding:7px}footer button,select{padding:8px;font-size:14px}footer{gap:5px}}
+#prompt button{padding:6px 11px;margin:5px 2px 1px}#stage svg{touch-action:manipulation}#stage [data-edge]:hover{fill:#11796b22}
+@media(max-width:430px){#prompt button{padding:6px 9px}#stage svg{max-height:none}}
+</style><main><header><b>第 14 讲　计数综合</b><select id="menu" aria-label="选题"></select></header><nav></nav>
+<article><section><h1></h1><p id="question"></p></section><div class="lesson"><div id="stage"></div><aside aria-live="polite"><small id="count"></small><h2></h2><p id="explain"></p><div id="prompt"></div></aside></div>
+<footer><input type="range" min="0" value="0" id="seek" aria-label="步骤"><button id="prev">上一步</button><button id="play">▶ 播放</button><select id="speed" aria-label="每步时间"><option value="8">8 秒</option><option value="4">4 秒</option><option value="13">13 秒</option></select><button id="next">下一步 →</button><button id="reset">重来</button></footer></article>
+<details><summary>家长备课 · 为什么这样算？</summary><p id="notes"></p></details></main>
+<script>
+const $=s=>document.querySelector(s),ink='#19374c',teal='#06786c',orange='#ba521b',red='#c13d40',gray='#aec5c5',mint='#d3f1e8',sand='#ffe6b8';
+const range=n=>Array.from({length:n},(_,i)=>i);
+const txt=(x,y,t,size=21,c=ink)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" fill="'+c+'">'+t+'</text>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const line=(x,y,a,b,c=gray,w=2,anim=false)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" '+(anim?'pathLength="1" class="draw"':'')+'/>';
+const pop=(s,d=0)=>'<g class="pop" style="animation-delay:'+d+'s">'+s+'</g>';
+const box=(x,y,w,h,t,c=mint,size=22,color=ink)=>'<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="9" fill="'+c+'"/>'+txt(x,y,t,size,color);
+const row=(items,y,spacing=70,focus=-1)=>items.map((a,i)=>box(300+(i-(items.length-1)/2)*spacing,y,spacing-6,46,a,i===focus?sand:a==='·'?'#e2eae9':mint)).join('');
+const lessons=[];let current;
+function lesson(short,title,question,notes){current={short,title,question,notes,steps:[]};lessons.push(current)}
+function step(title,body,ask,svg){current.steps.push({title,body,ask,svg})}
+lesson('圆桌','双胞胎怎样坐圆桌？','4 对双胞胎围坐，每对必须相邻。只看每个人左边是谁，有多少种坐法？','八个人都能分辨。把同一圈人一起转动，左邻关系完全一样。把顺序反过来，左邻会变，所以不能再除以 2。固定的是 A 这对所在的位置，A 对内部仍能交换。')
+function table(order,flip='',group=false){
+let s=dot(300,173,110,'#d6ece6')+dot(300,173,98,'#fff')+txt(300,173,group?'4 个小组':'顺时针看',22,teal);
+[...order].forEach((a,i)=>{let t=i*Math.PI/2-Math.PI/2;
+if(group)s+=box(300+135*Math.cos(t),173+135*Math.sin(t),86,47,a+' 组',a==='A'?sand:mint);
+else for(let k of [0,1]){let b=t+(k-.5)*.54;s+=pop(box(300+136*Math.cos(b),173+136*Math.sin(b),60,43,a+(flip.includes(a)?2-k:k+1),[sand,mint,'#dce6ff','#f9dbd7']['ABCD'.indexOf(a)]),i*.07)}});return s}
+step('把相邻的两人绑成一组','沿圆桌看一圈，同一对的两人挨在一起。把这两张椅子想成一条双人长凳。','8 个人变成了几条长凳？',table('ABCD'))
+step('固定 A 组，消掉旋转重复','把 A 转到正上方，所有人的左邻都没变。接下来只需给右、下、左三个位置安排 B、C、D。','右边先坐 B，另外两组有几种排法？',table('ABCD','',true))
+step('三个位置依次有 3、2、1 种选法','沿顺时针读。第一个位置有 3 种选择，选完剩 2 种，最后只剩 1 种。共 6 种。','为什么不用再给 A 选位置？',['ABCD','ABDC','ACBD','ACDB','ADBC','ADCB'].map((a,i)=>pop(row([...a],43+52*i,77,0),i*.16)).join(''))
+step('同一条长凳上的两人还能交换','看橙色 A 组，A1 和 A2 交换后，两人的左邻发生了变化。每一对都能独立地选择换或不换。','只让 A、B 两组交换，能出现几种情况？',table('ABCD','A'))
+step('每种组序都有 16 种坐法','四组各有 2 种方向，合起来是 2 × 2 × 2 × 2 = 16。前面有 6 种组序，所以一共 96 种。','让孩子解释式子里每一个 2 代表谁。',range(16).map(i=>pop(box(105+i%4*130,48+Math.floor(i/4)*61,118,47,[...i.toString(2).padStart(4,'0')].map(v=>v==='0'?'→':'←').join(' '),mint,18),i*.06)).join('')+txt(300,285,'每个小框内依次是 A、B、C、D 的方向',18)+txt(300,326,'6 × 16 = 96',26,teal))
+function board(top,bottom,focus=-1){
+return txt(300,42,'从左往右，数字越来越大 →',20,teal)+row(top,119,86,focus)+row(bottom,178,86,focus)+txt(300,257,'每一列都要上小下大',21,teal)}
+function grid(n,m,xName,yName,x,y,final=false){
+let dx=Math.min(65,418/n),dy=Math.min(58,241/m),ox=315-n*dx/2,oy=286;
+let count=Array.from({length:m+1},()=>range(n+1).map(()=>0)),s=txt(110,16,'↑ '+yName,17,teal)+txt(456,327,xName+' →',18,teal);
+for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+let a=ox+i*dx,b=oy-j*dy;
+if(i)s+=line(a-dx,b,a,b);if(j)s+=line(a,b+dy,a,b);
+count[j][i]=j>i?0:i+j===0?1:count[j][i-1]+(j?count[j-1][i]:0)}
+for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
+let a=ox+i*dx,b=oy-j*dy,active=i===x&&j===y,source=(i===x-1&&j===y||i===x&&j===y-1)&&j<=i;
+if(j>i){s+=txt(a,b,'×',19,red);continue}
+if(!final&&(j>y||j===y&&i>x))continue;
+let target=final&&i+j===7;
+let node=box(a,b,Math.min(dx-3,51),Math.min(33,dy-2),count[j][i],target||active?sand:source?'#94dfcc':mint,19);
+s+=active||target?pop(node):node}
+return s}
+lesson('填数','把 1～6 填进两排','两行三列，每行从左到右变大，每列从上到下变大。一共有多少种填法？','按 1 到 6 依次填，每次只能占某一排最左边的空格。下排第 k 格要比上排第 k 格晚填。因此每一步下排格数都不能超过上排。反过来，只要一直遵守这条规则，每个下排数字落下时，上面必有一个更小的数。')
+step('1 能放在哪里？','1 最小。它左边和上面都不能有数字，所以只能放左上角。接下来 2 可以紧挨着 1 放，也可以放在它下面。','如果 2 放在下面，3 能继续放下面吗？',board([1,'·','·'],['·','·','·']))
+step('试一次会失败的填法','如果 3 放在下排第二格，它上方只能补 4、5 或 6，都会比 3 大。下排一旦比上排多，就救不回来了。','把 3 移到上面，能解决问题吗？',board([1,'？','·'],[2,3,'·'],1)+txt(300,309,'上面必须小于 3，剩下的数却都大于 3',19,red))
+for(let k=3;k<=6;k++)step('填入 '+k+'，记录它在哪一排','按顺序把数字放进每排最左边的空格。这里演示其中一种填法。上排记为向右，下排记为向上。','数一数，向上的次数有没有超过向右？',board([1,3,4].map(v=>v<=k?v:'·'),[2,5,6].map(v=>v<=k?v:'·'))+pop(txt(300,307,['→','↑','→','→','↑','↑'].slice(0,k).join('  '),27,orange)))
+step('换成路线图，每个点记走法数','从左下角出发。最底下一排表示还没填下排，只能一直向右，所以每点都写 1。红叉表示下排已经超过上排。','向右一次、向上一次，能有几种合法顺序？',grid(3,3,'上排格数','下排格数',3,0))
+step('第一个 2 是怎么来的？','橙色点表示上排填了 2 个，下排填了 1 个。最后一步从左来有 1 种，从下来也有 1 种。两类合起来是 2 种。','把两条路线读出来。可以是右右上，也可以是右上右。',grid(3,3,'上排格数','下排格数',2,1))
+step('遇到红叉，就当它是 0','先算右边的 3，再看橙色点。两排各填 2 个时，左边是红叉，只能从下面来，所以这里写 2。','右边下一个点，该把哪两个数相加？',grid(3,3,'上排格数','下排格数',2,2))
+step('最后一步只能往上','上排 3 个、下排 2 个，一共有 2 + 3 = 5 种。剩下的 6 只能填右下角，所以还是 5 种。','下一步把这 5 种逐一核对。',grid(3,3,'上排格数','下排格数',3,3))
+step('把 5 种填法都摆出来','每个小表的上下两排都递增，每一列也上小下大。每个小表都能还原为一条路线。','找一找，刚才演示的是哪一个？',['123456','124356','125346','134256','135246'].map((a,i)=>pop('<g transform="translate('+(i<3?112+188*i:205+188*(i-3))+' '+(i<3?88:240)+')">'+[...a].map((v,k)=>box((k%3-1)*48,Math.floor(k/3)*49-24,44,44,v,k<3?mint:sand)).join('')+'</g>',i*.18)).join(''))
+function walk(x,y,names,formula,title,body,ask){step(title,body,ask,grid(...names,x,y)+txt(300,327,formula,17,orange))}
+lesson('围棋','乐维和思思下围棋','乐维赢 3 局，思思赢 4 局。过程中乐维从未领先。按 7 局都有胜负计算，胜负顺序有多少种？','平局比分允许出现，例如 1 比 1。题目只计算每局谁赢，按讲义忽略和棋。最后一步如果思思赢，之前两人是 3 比 3。如果乐维赢，之前是思思 4 比 2 领先。')
+step('先看两种开局','第一局如果乐维赢，他立即领先。思思先赢，乐维再赢，比分只是打平，符合要求。','如果打成平手，下一局谁必须赢？',row(['乐','思','思','乐'],79,80,0)+txt(300,130,'第一局乐维就领先了 ×',21,red)+row(['思','乐','思','思'],216,80,0)+txt(300,270,'1∶0 → 1∶1 → 2∶1 → 3∶1  ✓',21,teal))
+const go=[4,3,'思思胜局','乐维胜局'];
+walk(4,0,go,'','横向记思思，纵向记乐维','每行从左往右填。最下方只有思思赢，所以全是 1。每一个红叉都表示乐维领先。','平手的点要不要打叉？')
+walk(4,1,go,'3 + 1 = 4','乐维只赢一局时','第一局必须思思赢。乐维赢的那一局可以排在第 2、3、4 或 5 局，共 4 种。','用左边加下面再算一次。')
+walk(4,2,go,'5 + 4 = 9','思思 4 胜，乐维 2 胜','最后一局思思赢，从左边来有 5 种。乐维赢，从下面来有 4 种。所以有 9 种。','如果双方各赢 3 局，对应上一题的哪个点？')
+walk(4,3,go,'5 + 9 = 14','按第七局的赢家分类','前六局打平有 5 种，最后思思赢。前六局思思 4 比 2 领先有 9 种，最后乐维赢。一共 14 种。','为什么这两类比赛不会重复？')
+
+lesson('气球','十枪打完四串气球','四串气球分别有 1、2、3、4 只。每枪打破一只，每串都要从下往上打。共有多少种顺序？','把每一枪写成绳子编号。即使同一串的气球颜色不同，第几次打这串就决定了打哪一只。选枪位时不用给它们再排序。组合数 C(9,2) 可以用 9 × 8 ÷ 2 算出，因为先选甲再选乙与先选乙再选甲占用同一对枪位。')
+const shots=[4,2,3,1,4,3,2,4,3,4],colors=['',orange,teal,'#6360a1','#2864a6'];
+function balloons(k,chosen=4){
+let s=line(75,24,525,24,ink,3);
+for(let i=1;i<=4;i++){
+let x=i*113+18,left=i-shots.slice(0,k).filter(a=>a===i).length;
+s+=line(x,24,x,30+left*43);
+for(let j=0;j<left;j++)s+=dot(x,53+43*j,18,colors[i])+txt(x,53+43*j,i,18,'white');
+s+=txt(x,222,i+' 号绳',17,colors[i])}
+return s+shots.map((a,j)=>pop(box(52+55*j,279,47,42,a<=chosen?a:'·',j===k-1?sand:'#e2eeee',21,colors[a]),.04*j)+txt(52+55*j,317,'第'+(j+1)+'枪',13)).join('')}
+step('给每一枪找一个位置','把十枪画成十个空格，格子里只写打几号绳。例如写 4，就打第 4 串最下面剩下的那只。','1 号绳只出现一次，可以放在哪一枪？',balloons(0,0))
+for(let i=1;i<=4;i++)step(['','先给 1 号绳选一枪','再给 2 号绳选两枪','给 3 号绳选三枪','剩下四枪都打 4 号绳'][i],['','十个位置任选一个，有 10 种。图中示范选第 4 枪。','剩 9 个位置，选 2 个。先后选到同一对位置算一次，所以是 9 × 8 ÷ 2 = 36 种。','剩 7 个位置，任选 3 个。同一组三个位置有 6 种挑选顺序，得到 7 × 6 × 5 ÷ 6 = 35 种。','最后只有 1 种。每一步都要完成，选择数相乘，10 × 36 × 35 × 1 = 12600 种。'][i],i<4?'数一数，现在还剩几个空格？':'下一步播放这十枪，看看为什么绳号就够了。',balloons(0,i))
+step('一组枪位只对应一种打法','每次都打指定绳子最下面的一只。即使相同绳号出现好几次，哪只先破也已确定。','看 2 号绳，它的两只气球分别在第几枪打破？',range(11).map(i=>'<g visibility="hidden"><set attributeName="visibility" to="visible" begin="'+(i*.57)+'s" dur="'+(i===10?'indefinite':'0.57s')+'"/>'+balloons(i).replaceAll('class="pop"','')+'</g>').join(''))
+lesson('六位数','三个相同的 2','用 2、2、2、4、5、6 组成不同的六位数，每个数字用一次。能组成多少个？','另一种算法是先给三个 2 分别贴上甲、乙、丙，此时有 6 × 5 × 4 × 3 × 2 × 1 = 720 种。去掉标签，每个结果都被数了 3 × 2 × 1 = 6 次，得到 720 ÷ 6 = 120。')
+step('三个 2 换位置会怎样？','把甲、乙、丙三个标签擦掉，两行读出来都是 242526。交换相同数字不产生新的六位数。','先放哪三个数字，最容易区分？',row(['2甲',4,'2乙',5,'2丙',6],100,83)+row(['2丙',4,'2甲',5,'2乙',6],180,83)+txt(300,261,'都读作 242526',24,teal))
+for(let i=0;i<4;i++)step(['给 4 找座位','给 5 找座位','给 6 找座位','空位全部补 2'][i],['4 能放在六个位置中的任意一个。图里选第二格。','4 占了一格，5 还能从五个位置中选一个。每种放 4 的办法都有 5 种后续。','还剩四个空位。因为 4、5、6 互不相同，交换它们会得到新数。','剩下的三个位置只有一种补法。因此总数是 6 × 5 × 4 = 120 个。'][i],i<3?'现在有几个空位？':'最后三个 2 为什么不用再乘 6？',row([2,4,2,5,2,6].map(v=>v===2&&i<3||v>4+i?'·':v),137,80,[1,3,5,-1][i])+pop(txt(300,238,['6','6 × 5','6 × 5 × 4','6 × 5 × 4 × 1 = 120'][i],27,teal)))
+lesson('四边形','七个点能组成多少个四边形？','正方形 ACEG 的三条边上分别有 B、D、F。选 4 个点作顶点，能组成多少个不同的四边形？','按边界顺序连线。正方形是凸的，四个边界点只要没有三个共线，就能围成四边形。直线如果不沿正方形的边，最多在边界上穿过两点，因此只有图中三组需要排除。')
+function shape(chosen,bad=''){
+let p={A:[180,45],B:[180,162],C:[180,285],D:[248,285],E:[420,285],F:[420,224],G:[420,45]},s='';
+for(let a of ['AC','CE','EG','GA'])s+=line(...p[a[0]],...p[a[1]],gray,3);
+[...chosen].forEach((v,i)=>s+=line(...p[v],...p[chosen[(i+1)%4]],teal,5,true));
+if(bad)s+=line(...p[bad[0]],...p[bad[2]],red,6,true);
+for(let [v,[x,y]] of Object.entries(p))s+=dot(x,y,8,bad.includes(v)?red:chosen.includes(v)?teal:gray)+txt(x+(x===180?-25:x===420?25:0),y+(x===248?25:0),v);
+return s}
+step('先圈四个点','例如圈出 A、B、D、G，沿边界顺序相连。它们有四个拐角。选点时先不管能否围成四边形。','选 4 个留下，等于选几个去掉？',shape('ABDG'))
+step('从 7 个点里去掉 3 个','依次挑有 7 × 6 × 5 种。去掉同样三个点有 6 种先后次序，所以共有 7 × 6 × 5 ÷ 6 = 35 组。','如果偏偏选到了 A、B、C，B 还是拐角吗？',shape('ACEG')+txt(300,169,'去掉 B、D、F',19))
+for(let [bad,pick] of [['ABC','ABCE'],['CDE','ACDE'],['EFG','AEFG']])step('排除 '+bad+' 三点共线','红线中间的点没有拐弯。只要包含这三个点，第四点无论选 '+[...'ABCDEFG'].filter(a=>!bad.includes(a)).join('、')+' 中的哪一个，都会退化成三角形。','这一条边会导致几组无效选点？',shape(pick,bad))
+step('三条边各排除 4 组','两组共线三点最多共用一个角，至少需要 5 个点才能同时选中两组。我们只选 4 个，所以没有重复扣除。','换一个第四点试试，三角形会变成四边形吗？',shape('BDFG')+txt(300,316,'35 − 3 × 4 = 23 个',22,teal))
+lesson('贺卡','五张贺卡全部装错','思思给五位同学各做一张贺卡。每人收到一张，谁都没收到自己的卡。有多少种情况？','用“卡片原主人 → 实际收到的人”表示。每人发出和收到各一条箭头，沿箭头走必定绕回起点。一个人单独成圈意味着收到自己的卡，所以只能是五人一圈或两人一圈加三人一圈。讲义的递推也成立。固定 A 的卡给 B，若 B 给 A，剩 3 人全错有 2 种。若 B 不给 A，把指向 A 的箭头改指 B，删掉 A 后得到 4 人全错，反过来在指向 B 的箭头中插回 A 即可。4 人全错有 6 个大圈和 3 种两两互换，共 9 种。总数 4 × (2 + 9) = 44。')
+function cards(groups){
+let s='';
+groups.forEach((g,j)=>{
+let r=g.length===5?114:86,cx=groups.length===1?300:155+j*290;
+let pts=[...g].map((a,i)=>[cx+r*Math.sin(i*2*Math.PI/g.length),159-r*Math.cos(i*2*Math.PI/g.length)]);
+pts.forEach(([x,y],i)=>{let [u,v]=pts[(i+1)%g.length],d=Math.hypot(u-x,v-y),a=(u-x)/d,b=(v-y)/d,h=g.length===2?12:0;
+let X=u-32*a-h*b,Y=v-32*b+h*a;
+s+=pop(line(x+30*a-h*b,y+30*b+h*a,X,Y,teal,4)+line(X,Y,X-11*a-6*b,Y-11*b+6*a,teal,4)+line(X,Y,X-11*a+6*b,Y-11*b-6*a,teal,4),i*.24)+dot(x,y,25,j?sand:mint)+txt(x,y,g[i])})});
+return s+txt(300,317,'箭头从卡片原主人指向收卡人',18)}
+step('跟着 A 的贺卡走一圈','A 的卡给 B，B 的给 C，C 的给 D，D 的给 E，E 的给 A。每人都收到别人的卡。','如果 B 的卡直接给 A，剩下三人怎么办？',cards(['ABCDE']))
+step('还有两个小圈的情况','A 和 B 互换。C、D、E 三个人绕成一圈，也能保证所有人都拿错。','四人绕一圈，剩下那一个人能拿谁的卡？',cards(['AB','CDE']))
+step('只有两类，而且不会重叠','每人只收一张也只送一张，沿箭头走一定成圈。单人圈会拿到自己的卡，所以每圈至少 2 人。5 只能拆成 5 或 2 + 3。','先算五人一个圈。从 A 开始，下一位有几种选择？',row(['A','B','C','D','E'],75)+txt(300,125,'五人圈 ✓',20,teal)+row(['A','B','＋','C','D','E'],192,66)+txt(300,246,'两人圈 ＋ 三人圈 ✓',20,teal)+txt(300,308,'4 ＋ 1  和  2 ＋ 2 ＋ 1  都有人落单',18,red))
+step('五人一圈，固定从 A 读','A 后面的人有 4 种选择，再有 3、2、1 种，最后一人把卡给 A。共 4 × 3 × 2 × 1 = 24 种。','为什么从 B 开始重读同一个圈不能再算一次？',cards(['ACBED']))
+step('先选互换的两人','从 5 人里选 2 人，有 5 × 4 ÷ 2 = 10 对。AB 和 BA 是同一对。选好后，两人只能互换。','剩下三人从 C 开始，有几个绕圈方向？', ['AB','AC','AD','AE','BC','BD','BE','CD','CE','DE'].map((a,i)=>pop(box(96+i%5*102,115+Math.floor(i/5)*72,86,48,a,i===0?sand:mint),i*.1)).join('')+txt(300,265,'10 对任选其一',23,teal))
+step('三人圈有两个方向','C 可以给 D，也可以给 E。每一对互换搭档都对应 2 种三人圈，共 10 × 2 = 20 种。两类合计 24 + 20 = 44 种。','让孩子沿左右两个圈各读一次收卡顺序。',cards(['CDE','CED']))
+
+lesson('排队','十二人分成两列','12 人身高各不相同。左右两列从前到后都由矮到高，并排时左边比右边高。有多少种排法？','把身高从矮到高编号 1～12。右列相当于第 2 题的上排，左列相当于下排。每列内从前到后顺序唯一。任何时候左列人数不超过右列，就能保证每一对左边的人更晚入队，也一定更高。')
+function queue(left,right){
+let s=txt(213,25,'左列 · 高',19)+txt(383,25,'右列 · 矮',19)+txt(85,65,'前',19)+txt(85,295,'后',19);
+for(let i=0;i<6;i++)s+=box(213,65+46*i,116,39,left[i]||'·',left[i]?sand:'#e2eaea',19)+box(383,65+46*i,116,39,right[i]||'·',right[i]?mint:'#e2eaea',19)+txt(298,65+46*i,'＞',18);
+return s}
+step('从最矮的人开始叫号','1 号最矮，如果站左列，右边需要一个比他更矮的人。因此他一定站右列第一位。','2 号能站哪里？能站右列第二位吗？',queue([],[1]))
+step('左右两列一样长时','2 号可以站左列第一位。此时若 3 号站左列第二位，他右边只能站 4 号或更高的人，就违反了条件。','3 号应该去哪一列？',queue([2],[1]))
+step('右列先多站几个人也可以','例如 3、4 号先站右列，5、6 号再站左列。只要左列的人数一直不超过右列，每位左侧同学入队时，右边已经有个更矮的人。','把这个例子读作右、左、右、右、左、左。',queue([2,5,6],[1,3,4]))
+const team=[6,6,'右列人数','左列人数'];
+for(let j=0;j<=6;j++)walk(6,j,team,['','5 + 1 = 6','14 + 6 = 20','28 + 20 = 48','42 + 48 = 90','42 + 90 = 132','0 + 132 = 132'][j],j===6?'两列都满了，共 132 种':'左列已有 '+j+' 人',[
+'向右表示加入右列，向上表示加入左列。先把最下面一行都写成 1。','先写对角线上的 1，再依次把左边和下面相加，得到 2、3、4、5、6。','对角线上只能从下面来，先写 2。再往右得到 5、9、14、20。','从 5 开始，5 + 9 = 14，14 + 14 = 28，28 + 20 = 48。','从 14 开始，14 + 28 = 42，42 + 48 = 90。','两列各 5 人时有 42 种。右列 6 人、左列 4 人时有 90 种。两边相加得 132。','最高的人只能进左列最后一位。终点只能从下面到达。'][j],j<6?'试着算下一行的第一个数。':'为什么最后一步没有增加新的排法？')
+lesson('唱票','七张选票，乙从未领先','甲乙共得 7 票。逐张唱票，每一刻乙的票数都没有超过甲。共有多少种唱票过程？','每次唱票只区分甲、乙。表格中的横坐标加纵坐标就是已唱票数。第 3 题固定 4 比 3，这里只固定总票数，因此第 3 题的 14 只占其中一部分。')
+step('先找唱完时的比分','甲至少有 4 票，否则乙就更多。甲可以有 7、6、5、4 票。四种结果都可以先唱完甲再唱乙。','如果甲有 6 票，乙那一票能排第一吗？',['甲 7　乙 0','甲 6　乙 1','甲 5　乙 2','甲 4　乙 3'].map((a,i)=>pop(box(300,63+i*72,280,51,a,mint),i*.2)).join(''))
+for(let j=0;j<=3;j++){
+let x=7-j,s=txt(125,25,'↑ 乙的票数',18)+txt(471,317,'甲的票数 →',18);
+for(let b=0;b<4;b++)for(let a=0;a<=7-b;a++){
+let u=74+a*65,v=263-b*63;
+if(a)s+=line(u-65,v,u,v);if(b)s+=line(u,v+63,u,v)}
+let counts=[[1,1,1,1,1,1,1,1],[0,1,2,3,4,5,6],[0,0,2,5,9,14],[0,0,0,5,14]];
+counts.forEach((r,b)=>r.forEach((v,a)=>{if(b<=j)s+=pop(box(74+a*65,263-b*63,49,40,v||'×',a+b===7?sand:mint,20,v?ink:red),b===j?.07*a:0)}));
+step('甲 '+x+' 票，乙 '+j+' 票',['七张全是甲，只有一种。橙色格表示刚好唱完七张。','乙不能第一个出现，可以排第 2 到第 7，共 6 种。表格里也能算出 5 + 1 = 6。','甲 5 乙 2 的前一步，可能是甲 4 乙 2，也可能是甲 5 乙 1。两者相加是 9 + 5 = 14。','甲 4 乙 3 有 5 + 9 = 14 种。沿橙色斜线把四个终点相加，1 + 6 + 14 + 14 = 35 种。'][j],j<3?'下一个橙色格应该在什么位置？':'为什么本题要加四个终点，围棋题只看一个？',s)}
+lesson('蜂窝','蜂窝里的连线','沿虚线选一些边画成实线，让每个点都恰好碰到一条实线。一共有多少种不同的画法？','按原讲义第 11 页，从下到上把四条锯齿链称为四层。每道缝独立从左到右编号 1～5。若中间层下接第 a 根、上接第 b 根，沿本层从左数，两个被占的点分别在第 2a−1 和第 2b 个。若 b＜a，左段有 2b−1 个点，必定落单。若 b≥a，三段分别有 2a−2、2(b−a)、10−2b 个点，均为偶数，逐段从端点配对，唯一可行。底层和顶层的竖线都接在第 1、3、5、7、9 个点，左右段也总是偶数。因此每个不下降的三元组恰好对应一种连法。原图（2）是 1、2、3。走格子时记住右移只换候选位置，上移才选竖线。这里没有禁区。')
+const sizes=[9,10,10,9],edges=[],verts=[];
+const idOf=(r,i)=>[0,9,19,29][r]+i;
+for(let r=0;r<4;r++){
+ for(let i=0;i<sizes[r];i++){
+  const high=i%2===Number(r>0);
+  verts.push({r,i,high,x:70+46*(i+Math.max(0,r-1)),y:297-82*r+(high?-13:13)});
+  if(i)edges.push({u:idOf(r,i-1),v:idOf(r,i),r});
+ }
+ if(r<3)for(let k=0;k<5;k++)edges.push({u:idOf(r,k*2+Number(r>0)),v:idOf(r+1,2*k),r,k:k+1});
+}
+function matching(picks,levels){
+ const chosen=new Set(),used=new Set();
+ function add(e){if(used.has(e.u)||used.has(e.v))throw Error('一个点被使用两次');chosen.add(e);used.add(e.u);used.add(e.v)}
+ for(const e of edges)if(e.k&&picks[e.r]===e.k)add(e);
+ for(const e of edges)if(!e.k&&e.r<levels&&!used.has(e.u)&&!used.has(e.v))add(e);
+ return chosen
+}
+function honey(picks=[],levels=0,labels=false,options={}){
+ let lines='',front='',dots='',used=new Set(),n=0;
+ const selected=options.manual||matching(picks,levels);
+ for(const e of edges){
+  let a=verts[e.u],b=verts[e.v],chosen=selected.has(e);
+  const highlight=options.layer===e.r&&!e.k;
+  let guide=line(a.x,a.y,b.x,b.y,highlight?'#73978d':'#93aaaa',highlight?3:2).replace('<line','<line stroke-dasharray="4 6"');
+  lines+=guide;
+  if(chosen){
+   used.add(e.u);used.add(e.v);
+   const color=options.black?ink:e.k?orange:teal;
+   let solid=line(a.x,a.y,b.x,b.y,color,6,!options.manual);
+   front+=solid.replace('class="draw"','class="draw" style="animation-delay:'+(.09*n++)+'s"')
+  }
+  if(e.k&&labels&&(labels===true||labels.includes(e.r)))dots+=txt(a.x-15,a.y-29,e.k,18,chosen?orange:ink)
+ }
+ verts.forEach(({x,y,high,r},i)=>{
+  let mark=r===options.layer;
+  if(mark)dots+=dot(x,y,12,high?sand:'#cdecff');
+  dots+=dot(x,y,mark?6:5,options.manual&&used.has(i)?teal:ink)
+ });
+ if(options.numbers)for(let j=0;j<4;j++)dots+=txt(24,297-j*82,'①②③④'[j],23,teal)
+ if(options.manual)edges.forEach((e,i)=>{let a=verts[e.u],b=verts[e.v];dots+='<circle data-edge="'+i+'" cx="'+(a.x+b.x)/2+'" cy="'+(a.y+b.y)/2+'" r="23" fill="transparent" style="cursor:pointer"/>'})
+ return lines+front+dots
+}
+function activity(type){current.steps.at(-1).activity=type}
+step('每个点都要找到一个伙伴','试着点两点之间的虚线。两个点配好后就不能再用。再点一次实线，可以撤销。','先试一小块。一个点能同时牵两个伙伴吗？',honey())
+activity('try')
+step('看题目给的图（2）','这是一种合格的连法。挑一个角点、一个中间的点，分别数一数连着它的实线。','要是逐条斜线去试，怎么知道有没有重复？先找一找图里方向相同的边。',honey([1,2,3],4,false,{black:true}))
+step('先盯住竖着的边','把图（2）的竖实线标成橙色，斜实线标成绿色。橙线把上下两条锯齿线连起来。','图中有几条橙线？换一种连法，数量还会一样吗？',honey([1,2,3],4))
+function layers(){
+ let s='';
+ for(let r=0;r<4;r++){
+  let y=297-r*82;
+  s+=txt(30,y,'①②③④'[r],25,teal);
+  for(let i=0;i<sizes[r];i++){
+   let v=verts[idOf(r,i)];
+   if(i){let a=verts[idOf(r,i-1)];s+=line(a.x,a.y,v.x,v.y,teal,3)}
+   s+=pop(dot(v.x,v.y,6,ink),r*.15)
+  }
+ }
+ return s
+}
+step('暂时把所有竖边藏起来','从最下面开始，用手指顺着每条折线走一遍。折线上的每个黑点都要数，包括两端。','第①层有几个点？第②层呢？',layers())
+step('先研究最下面的 9 个点','四层从下到上有 9、10、10、9 个点。把第①层的小山尖和小山谷分开数。','蓝圈里的点能往下连吗？它们只能找谁？',honey([],0,false,{numbers:true,layer:0}))
+function bottom(k,done=false){
+ let s=txt(300,30,'第①层　5 个高点，4 个低点',22);
+ for(let i=0;i<9;i++){
+  let x=64+59*i,y=i%2?215:170;
+  if(i<8)s+=line(x,y,x+59,385-y);
+  if(i%2===0){let j=i/2+1;
+   s+=line(x,y,x,92,j===k?orange:gray,j===k?6:2,j===k)+txt(x,69,j,20);
+  }
+  if(done&&i%2===1){let dir=i<2*k-2?-1:1;s+=pop(line(x,y,x+dir*59,170,teal,6),i*.12)}
+ }
+ for(let i=0;i<9;i++)s+=dot(64+59*i,i%2?215:170,13,i%2?'#98ceef':sand)+dot(64+59*i,i%2?215:170,5,ink);
+ return s+txt(300,286,k?'左边 '+(2*k-2)+' 个点　｜　右边 '+(10-2*k)+' 个点':'每个蓝点都要配一个不同的黄点',21,teal)
+}
+step('为什么恰好要一条竖线？','每个蓝点只有左右两条斜边可选。4 个蓝点必须各牵一个不同的黄点。5 个黄点用去 4 个，余下 1 个只能往上连。','假如画 3 条竖线，还剩几个黄点给 4 个蓝点？',bottom(0))
+step('挑第 3 根竖线试试','这根竖线占了中间的黄点，左右各剩 4 个点。看看左端第一个点，它还可以跟谁连？','先从最左边开始，自己在空中画出剩下的斜线。',bottom(3))
+step('从端点开始，斜线就定了','最左端只能和旁边的点连。拿走这一对，新端点也只有一个选择。右边同理。换根竖线，看看两边是否总是偶数。','点 1～5 试试。竖线选好后，斜线还有第二种画法吗？',bottom(3,true))
+activity('bottom')
+step('现在轮到第②层','下面的第 3 根竖线已经牵住第②层的一个低点。第②层原来有 5 个低点、5 个高点。','还剩几个低点？它们要占几个高点？最后有几个高点需要向上连？',honey([3],1,[0],{layer:1,numbers:true}))
+step('第②、③层各向上连一次','第②层剩下 4 个低点。往下的名额已经用完，只能各占一个高点。还剩 1 个高点向上连。第③层情况相同。','第④层一共 9 个点，接住一条竖线后，两边能配完吗？',honey([3,3,4],3,true,{numbers:true,layer:3}))
+step('最上面不再往上连','顶层能接竖线的点，从左数是第 1、3、5、7、9 个。无论占用哪一个，它两旁都剩偶数个点，都能从端点开始配完。','每道缝有 5 个位置，能随便选 3 次吗？',honey([3,3,4],4,true,{numbers:true}))
+function middle(a,b,reveal=true){
+ const first=2*a-2,second=2*b-1,blocked=[first,second].sort((x,y)=>x-y);
+ let s=txt(300,20,'第②层　下接 '+a+'，上接 '+b,22),dots='';
+ const X=i=>48+56*i,Y=i=>i%2?136:182;
+ for(let i=0;i<10;i++){
+  if(i<9)s+=line(X(i),Y(i),X(i+1),Y(i+1),gray,2);
+  const pick=blocked.includes(i),y=i%2?81:237;
+  s+=line(X(i),Y(i),X(i),y,pick?orange:gray,pick?6:2);
+  dots+=txt(X(i),i%2?59:259,Math.floor(i/2)+1,18,pick?orange:ink)+dot(X(i),Y(i),pick?9:6,pick?orange:ink)
+ }
+ if(!reveal)return s+dots+txt(300,309,'先看看橙点左边有几个点',20);
+ let lengths=[];
+ for(let [lo,hi] of [[0,blocked[0]],[blocked[0]+1,blocked[1]],[blocked[1]+1,10]]){
+  lengths.push(hi-lo);
+  for(let i=lo;i+1<hi;i+=2)s+=line(X(i),Y(i),X(i+1),Y(i+1),teal,6,true);
+  if((hi-lo)%2)dots+=dot(X(hi-1),Y(hi-1),13,red)+txt(X(hi-1),Y(hi-1),'×',18,'white')
+ }
+ return s+dots+txt(300,307,'三段剩 '+lengths.join('、')+' 个点　'+(b<a?'有点落单':'全部配完'),20,b<a?red:teal)
+}
+step('把第②层单独放大','每道缝都从左到右重新编号 1～5。下面的第 3 根接在第 3 个低点。现在试着往上选第 2 根。','从左往右看，第一个橙点把几个黑点挡在左边？',middle(3,2,false))
+step('为什么不能往回选？','左侧 3 个点只能配成 1 对，必有一个落单。右侧 5 个点也一样。即使换个配对顺序，奇数个点总配不完。','把上接改为 3，两个橙点之间还剩几个点？',middle(3,2))
+step('同一个编号可以再用','下接 3、上接 3 占的是相邻的两个点，一个低、一个高。中间没有空点，左右各 4 个，正好。','再把上面那根换到第 4 个位置，行不行？',middle(3,3))
+step('自己试两根竖线','先选下接，再选上接。看左起第一个橙点。它若是高点，左边就会多出一个低点。它若是低点，左边恰好成对。','试试下接 4。上接哪些位置能成功？',middle(3,4))
+activity('middle')
+step('什么时候一定配得完？','从左数，低点排第 1、3、5、7、9，高点排第 2、4、6、8、10。先遇到下接的低点，再遇到上接的高点，左、中、右三段就全是偶数。反过来，左段一定是奇数。','用编号说一遍这条规律。下接 4 时，上接只能是 4 或 5。',middle(4,5))
+step('看回题目给的图（2）','由下往上，每道缝都从左数。三根竖线分别是第 1、第 2、第 3 根。只要编号不减，每层都能配完，斜线的画法也只有一种。','试想 1、3、3 能不能画？它和图（2）哪里不同？',honey([1,2,3],4,true,{numbers:true}))
+step('现在只要数三次选择','1、3、3 也可以。每个合格的连法都能读出唯一的三个编号。反过来，每组不下降的编号也只能画出一张图。','能不能用只向右、向上走的路线，记下三个编号？',honey([1,3,3],4,true))
+
+function lattice(path='',until=-1){
+ const X=i=>112+95*i,Y=j=>271-j*70;
+ let s='';
+ for(let i=0;i<=4;i++)s+=line(X(i),Y(0),X(i),Y(3))+txt(X(i),310,i+1,21,ink);
+ const numbers=[];
+ for(let j=0;j<4;j++){
+  s+=line(X(0),Y(j),X(4),Y(j))+txt(50,Y(j),['起点层','选了1根','选了2根','选了3根'][j],17,teal);
+  numbers.push([]);
+  for(let i=0;i<=4;i++){
+   let n=i&&j?numbers[j][i-1]+numbers[j-1][i]:1;
+   numbers[j].push(n);
+   let k=j*5+i;
+   if(until>=0&&(i===0||j===0||k<=until)){
+    let active=k===until;
+    let source=until>0&&(k===until-5||k===until-1&&i<4);
+    let node=box(X(i),Y(j),56,42,n,active?sand:source?'#93e0cd':mint,22);
+    s+=active?pop(node):node
+   }
+  }
+ }
+ if(until<0){
+  let x=0,y=0;
+  s+=dot(X(0),Y(0),8,ink);
+  [...path].forEach((v,i)=>{
+   let a=x,b=y;if(v==='↑')y++;else x++;
+   let u=X(a),w=Y(b),cx=X(x),cy=Y(y),color=v==='↑'?orange:teal;
+   let head=v==='↑'?[[cx-7,cy+13],[cx+7,cy+13]]:[[cx-13,cy-7],[cx-13,cy+7]];
+   s+=pop(line(u,w,cx,cy,color,6)+head.map(p=>line(cx,cy,...p,color,4)).join(''),i*.25)
+  });
+  s+=txt(301,21,'向右换编号　　向上选中当前编号',18,ink)
+ }else s+=txt(300,20,'每个点写到这里的路线数',18,ink)
+ return s
+}
+step('五个位置之间只有四格','看横轴的 1～5。从 1 走到 5 只需要向右走 4 步。每次向上走 1 步，就把脚下的编号记下来。三道缝要记三次。','从左下角出发，先往上走，第一根选的是几号？',lattice())
+step('图（2）的第一根在 1 号','站在 1 号就向上走。这个动作把第一根竖线记成了 1。','下一根选 2 号，先往哪边走？',lattice('↑'))
+step('第二根在 2 号','右移到 2 号，再向上走一步。现在已经记下 1、2。','第三根选 3 号，接下来两步怎么走？',lattice('↑→↑'))
+step('第三根在 3 号','再右移一次，再向上一次。三个编号已经选完。为了让每条路线都在右上角结束，剩下两步只往右走。','最后两步会不会再选竖线？',lattice('↑→↑→↑'))
+step('每种连法变成一条路线','图（2）得到上、右、上、右、上、右、右。反过来，只要读出三次向上所在的列，就能还原蜂窝图。每次都能向上，所以这里不用画红叉。','如果连续两次向上，记录的两个编号会怎样？',lattice('↑→↑→↑→→'))
+step('按答案里的方格图来数','最下面一行只能一直往右，最左边一列只能一直往上，所以都是 1。左下角的 1 表示站在起点，什么都不做也算一种。','第 2 列从底部往上一格，最后一步可以从哪里来？',lattice('',0))
+for(const [k,formula,ask] of [
+ [6,'1 ＋ 1 = 2','同一行再往右一格，要加哪两个数？'],
+ [7,'2 ＋ 1 = 3','这行最后两个点能自己填吗？'],
+ [8,'3 ＋ 1 = 4','下一格还要再加几？'],
+ [9,'4 ＋ 1 = 5','选第一根有几个位置？和这一行最后的数一样吗？'],
+ [11,'1 ＋ 2 = 3','下一格左边是 3，下面是几？'],
+ [12,'3 ＋ 3 = 6','沿着这一行试算后面两格。'],
+ [13,'6 ＋ 4 = 10','这一行最后一格是多少？'],
+ [14,'10 ＋ 5 = 15','最后一行开头是 1。紧挨着它的数是多少？'],
+ [16,'1 ＋ 3 = 4','继续用左边加下面，算出接下来的两个数。'],
+ [17,'4 ＋ 6 = 10','下一个点的两条来路各有几种？'],
+ [18,'10 ＋ 10 = 20','右上角左边有 20 种，下面有 15 种，合起来呢？'],
+ [19,'20 ＋ 15 = 35','回头说说，为什么每条路线都只对应一种连法？']
+]){
+ step(k===19?'共有 35 种连法':'看橙色格子的最后一步',formula+'。'+(k===6?'从左边来的路线和从下面来的路线，最后一步不同，合并时不会重复。':k===19?'三次上楼选好三根竖线，四次右移走完五个位置。斜线都已确定。':'浅绿底是已知数，深绿底标出橙色点的两个来源。'),ask,lattice('',k))
+}
+const allHoney=[];
+for(let a=1;a<=5;a++)for(let b=a;b<=5;b++)for(let c=b;c<=5;c++)allHoney.push([a,b,c]);
+step('核对你的连法','拖动下面的滑块。看看哪些斜线跟着竖线改变，再把三个编号读出来。','',honey([1,1,1],4,true))
+function attachActivity(type){
+ const panel=$('#prompt');
+ const add=(title,action)=>{
+  const b=document.createElement('button');b.textContent=title;b.onclick=()=>{stop();action()};panel.append(b);return b
+ };
+ const br=()=>panel.append(document.createElement('br'));
+ br();
+ if(type==='try'){
+  const selection=new Set(),feedback=document.createElement('div');
+  panel.append(feedback);
+  function update(){
+   stage(honey([],0,false,{manual:selection}));
+   feedback.textContent=selection.size===19?'全部配对成功！':'已牵手 '+selection.size*2+' 个点';
+   $('#stage svg').onclick=event=>{
+    const code=event.target.getAttribute('data-edge');if(code===null)return;
+    stop();let e=edges[Number(code)];
+    if(selection.has(e))selection.delete(e);
+    else if([...selection].some(p=>p.u===e.u||p.u===e.v||p.v===e.u||p.v===e.v)){
+     feedback.textContent='这个点已经牵过手了。先点原来的实线松开。';return
+    }else selection.add(e);
+    update()
+   }
+  }
+  add('清空重试',()=>{selection.clear();update()});update();return
+ }
+ let a=3,b=type==='bottom'?3:4;
+ const buttons=[];
+ function refresh(){
+  buttons.forEach(({el,which,n})=>el.classList.toggle('on',n===(which?a:b)));
+  stage(type==='bottom'?bottom(b,true):middle(a,b))
+ }
+ for(let which of type==='bottom'?[0]:[1,0]){
+  panel.append(document.createTextNode(type==='bottom'?'位置 ':which?'下接 ':'上接 '));
+  for(let n=1;n<=5;n++){
+   let el=add(n,()=>{if(which)a=n;else b=n;refresh()});
+   buttons.push({el,which,n})
+  }
+  br()
+ }
+ refresh()
+}
+lesson('加练','回到原题 · 两排数字怎么选？','把 1～8 填入两行四列，向右、向下都变大。按你的思路，先只规定 8 在下排，看看 35 组里哪些能保留。','只固定 8 在下排，等价于从 1 到 7 选 3 个放下排。若 1 在这三个数里，还需从 2 到 7 选 2 个，有 15 种。若 1 留在上排，从 2 到 7 选 3 个放下排，有 20 种。两类互补。检验组合数时，先说清楚选的是哪一排、几个空位、哪些数字可以选。')
+step('只固定 8，先让 1 自由选择','下排还有三个空位，从 1～7 中任选三个。上排放余下四个数，两排都按从小到大排。共有 7 × 6 × 5 ÷ 6 = 35 种。','如果下排选到 1、4、6，排好后会怎样？',board(['·','·','·','·'],['·','·','·',8]))
+step('看 35 − 20 得到的那 15 种','下排包含 1 时，另外两个数从 2～7 中选，共 6 × 5 ÷ 2 = 15 种。每一种左下角都是 1，上方必然比它大。','第一列就出错，这 15 种应该保留还是去掉？',board([2,3,5,7],[1,4,6,8],0))
+step('保留下排没有 1 的 20 种','现在才推出 1 必须在左上角。下排从 2～7 中选 3 个，有 6 × 5 × 4 ÷ 6 = 20 种。第 1 列和第 4 列都过关了。','第 2 列、第 3 列还会出错吗？',board([1,'·','·','·'],['·','·','·',8])+txt(300,307,'35 − 15 = 20',25,teal))
+function mini(list){
+return list.map((a,i)=>pop('<g transform="translate('+(i%2?438:160)+' '+(94+Math.floor(i/2)*150)+')">'+[...a].map((v,k)=>box((k%4-1.5)*52,Math.floor(k/4)*48-24,47,43,v,a[k%4]>a[k%4+4]?'#ffd3cf':mint,21)).join('')+'</g>',.17*i)).join('')}
+step('第二列出错的有 4 种','上排第二个数如果至少是 4，2 和 3 就都在下排，第二列必错。上排另外三个数从 4、5、6、7 中选，漏掉其中一个即可，共 4 种。','有的表两列都错，扣掉一张表就够了。',mini(['14562378','14572368','14672358','15672348']))
+step('第二列过关，第三列还可能错','上排第二格是 2 或 3。第三格若是 6，第四格只能是 7，下排第三格就是 5。第三格若至多是 5，比它小的数最多只有两个在下排，就不会出错。','两张表的红色列分别是哪个数字比哪个数字大？',mini(['12673458','13672458'])+txt(300,225,'20 − 4 − 2 = 14 种',28,teal))
+step('和走格子的方法对照','上排记向右，下排记向上。每一步都要保证下排格数不超过上排。终点左侧不合法，只能从下方的 14 走来。','让孩子指出 35、15、20、14 各数的是哪一类表。',grid(4,4,'上排格数','下排格数',4,4))
+let topic=9,index=0,timer=null;
+const menu=$('#menu'),nav=$('nav'),seek=$('#seek');
+lessons.forEach((l,i)=>{
+let label=i<10?(i+1)+' '+l.short:l.short+' 2×4';
+menu.add(new Option(label,i));let button=document.createElement('button');button.textContent=label;button.onclick=()=>choose(i);nav.append(button)})
+function stage(svg){$('#stage').innerHTML='<svg viewBox="0 0 600 345" xmlns="http://www.w3.org/2000/svg">'+svg+'</svg>'}
+function draw(){
+const l=lessons[topic],s=l.steps[index],last=index===l.steps.length-1;
+menu.value=topic;[...nav.children].forEach((b,i)=>b.classList.toggle('on',i===topic));
+$('h1').textContent=l.title;$('#question').textContent=l.question;$('#notes').textContent=l.notes;
+$('#count').textContent=(topic<10?'讲义第 '+(topic+2)+' 页':'补充练习')+'　·　第 '+(index+1)+' / '+l.steps.length+' 步';
+$('h2').textContent=s.title;$('#explain').textContent=s.body;$('#prompt').textContent=s.ask;
+if(topic===3&&last){
+let replay=document.createElement('button');replay.textContent='再看十枪';replay.onclick=()=>stage(s.svg);$('#prompt').append(replay)}
+seek.max=l.steps.length-1;seek.value=index;$('#prev').disabled=!index;
+$('#next').textContent=last?(topic===10?'回第一题':'下一题 →'):'下一步 →';stage(s.svg);
+if(s.activity)attachActivity(s.activity);
+if(topic===9&&last){
+$('#prompt').innerHTML='<label id="choice"></label><input type="range" min="1" max="35" value="1" aria-label="蜂窝连法">';
+let slider=$('#prompt input');slider.oninput=()=>{let p=allHoney[slider.value-1];$('#choice').textContent='第 '+slider.value+' / 35 种　竖线 '+p.join('、');stage(honey(p,4,true))};slider.oninput()}
+if(last)stop()}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='▶ 播放'}
+function choose(i){stop();topic=i;index=0;$('details').open=false;draw()}
+function move(i){stop();if(i>=lessons[topic].steps.length)return choose((topic+1)%lessons.length);index=Math.max(0,i);draw()}
+function play(){if(timer){stop();return}if(index===lessons[topic].steps.length-1)move(0);
+$('#play').textContent='Ⅱ 暂停';timer=setInterval(()=>{index++;draw()},Number($('#speed').value)*1000)}
+menu.onchange=()=>choose(+menu.value);seek.oninput=()=>move(+seek.value);$('#reset').onclick=()=>move(0);$('#next').onclick=()=>move(index+1);$('#prev').onclick=()=>move(index-1);$('#play').onclick=play;$('#speed').onchange=()=>{if(timer){stop();play()}};
+document.onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')move(index-1);if(e.key==='ArrowRight')move(index+1)};
+draw()
+</script></html>
